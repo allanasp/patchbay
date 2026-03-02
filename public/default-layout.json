@@ -1,0 +1,2091 @@
+{
+  "_v": 19,
+  "name": "STUDIO",
+  "bays": [
+    {
+      "id": "u1_jhz",
+      "name": "BAY 1 — MIC LEVEL · STAGEBOX · PREAMP INPUTS",
+      "rows": [
+        {
+          "id": "u2_hx9",
+          "desc": "TOP — STAGEBOX + MIC-LEVEL SOURCES · FULL NORMAL ↓ PREAMP INPUTS",
+          "points": [
+            {
+              "id": "u3_rt4",
+              "label": "STGBX 01",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u4_73e",
+              "label": "STGBX 02",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u5_g59",
+              "label": "STGBX 03",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u6_pun",
+              "label": "STGBX 04",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u7_j7u",
+              "label": "STGBX 05",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u8_ig1",
+              "label": "STGBX 06",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u9_p7v",
+              "label": "STGBX 07",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u10_wvs",
+              "label": "STGBX 08",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u11_n2z",
+              "label": "STGBX 09",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u12_z04",
+              "label": "STGBX 10",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u13_oy5",
+              "label": "STGBX 11",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u14_sdn",
+              "label": "STGBX 12",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u15_nav",
+              "label": "STGBX 13",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u16_fq2",
+              "label": "STGBX 14",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u17_gge",
+              "label": "STGBX 15",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u18_bk3",
+              "label": "STGBX 16",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u19_0lp",
+              "label": "STGBX 17",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u20_521",
+              "label": "STGBX 18",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u21_dax",
+              "label": "STGBX 19",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u22_coq",
+              "label": "STGBX 20",
+              "sig": "mic",
+              "norm": "full",
+              "notes": ""
+            },
+            {
+              "id": "u23_tgb",
+              "label": "SUM OUT L",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "DIY passive summer out L — all A16 outs summed to mic level."
+            },
+            {
+              "id": "u24_r5w",
+              "label": "SUM OUT R",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "DIY passive summer out R."
+            },
+            {
+              "id": "u25_fc2",
+              "label": "PAD OUT L",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "DIY pad box out L — line→mic converter, appears at Bay 1 full-normal target."
+            },
+            {
+              "id": "u26_x30",
+              "label": "PAD OUT R",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "DIY pad box out R."
+            },
+            {
+              "id": "u4_vqn",
+              "label": "SPARE",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "Stagebox ch24."
+            },
+            {
+              "id": "u1_uy4",
+              "label": "SPARE",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "Stagebox ch21."
+            },
+            {
+              "id": "u2_fdx",
+              "label": "SPARE",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "Stagebox ch22."
+            },
+            {
+              "id": "u3_6p5",
+              "label": "SPARE",
+              "sig": "mic",
+              "norm": "full",
+              "notes": "Stagebox ch23."
+            },
+            {
+              "id": "u1_8t5",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u2_6rm",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u3_hqr",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u4_66u",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u5_i1v",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u6_2fw",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u7_yqb",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u8_lfx",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u9_lox",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u10_8et",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u11_n1w",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u12_y23",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u13_0ca",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u14_d19",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u15_coq",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u16_ngz",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u17_owy",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u18_dxb",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u19_uml",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u20_k73",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            }
+          ],
+          "sec1": "STAGEBOX RETURNS",
+          "sec2": "SUM · PAD · SPARE"
+        },
+        {
+          "id": "u27_2kz",
+          "desc": "BOTTOM — PREAMP INPUTS",
+          "points": [
+            {
+              "id": "u1_5qs",
+              "label": "JOE 1 IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Joe Meek VC1 ch1 mic/inst input."
+            },
+            {
+              "id": "u2_3h0",
+              "label": "JOE 2 IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Joe Meek VC1 ch2 mic/inst input."
+            },
+            {
+              "id": "u3_393",
+              "label": "SPL L IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "SPL Gold Mike 9844 ch1."
+            },
+            {
+              "id": "u4_29v",
+              "label": "SPL R IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "SPL Gold Mike 9844 ch2."
+            },
+            {
+              "id": "u5_5oy",
+              "label": "TWIN MIC1",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Apollo Twin ch1 rear XLR/TRS."
+            },
+            {
+              "id": "u6_q20",
+              "label": "TWIN MIC2",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Apollo Twin ch2 rear XLR/TRS."
+            },
+            {
+              "id": "u7_i3z",
+              "label": "710D 1 IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "API 4-710D ch1."
+            },
+            {
+              "id": "u8_i0b",
+              "label": "710D 2 IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "API 4-710D ch2."
+            },
+            {
+              "id": "u9_vqa",
+              "label": "710D 3 IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "API 4-710D ch3."
+            },
+            {
+              "id": "u10_n0n",
+              "label": "710D 4 IN",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "API 4-710D ch4."
+            },
+            {
+              "id": "u11_vqe",
+              "label": "FP32 IN1",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Shure FP32 ch1."
+            },
+            {
+              "id": "u12_czf",
+              "label": "FP32 IN2",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Shure FP32 ch2."
+            },
+            {
+              "id": "u13_y2e",
+              "label": "FP32 IN3",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Shure FP32 ch3."
+            },
+            {
+              "id": "u148_cmw",
+              "label": "SPARE",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex aux return 1 — mono."
+            },
+            {
+              "id": "u155_804",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u156_atz",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u157_1qs",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u158_hcy",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u159_v32",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u160_at3",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u161_gf1",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u22_6uf",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u23_ym7",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u24_spf",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u25_9vd",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u26_kx4",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u27_5fm",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u28_df3",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u29_u11",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u30_rkb",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u31_up7",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u32_8xy",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u33_zf1",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u34_v4g",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u35_517",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u36_wkh",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u37_s1l",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u38_rpi",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u39_wjw",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u40_ksi",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u41_2wy",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u42_kas",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u43_bu4",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u44_ntj",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u45_jbb",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u46_00i",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u47_4vx",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u48_wh3",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            }
+          ],
+          "sec1": "PREAMP INPUTS",
+          "sec2": "STAGEBOX INSERTS"
+        }
+      ],
+      "name2": "MIC SOURCES + UTILITY"
+    },
+    {
+      "id": "u52_gf6",
+      "name": "BAY 2 — LINE LEVEL HIGHWAY · DAW I/O · TAPE MACHINES · SYNTHS",
+      "rows": [
+        {
+          "id": "u53_7t5",
+          "desc": "TOP — PREAMP OUTS · TAPE OUTS · SYNTHS · HALF-NORMALS ↓",
+          "points": [
+            {
+              "id": "u54_n15",
+              "label": "JOE 1 OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Joe Meek ch1 out → A16 IN 1."
+            },
+            {
+              "id": "u55_b0e",
+              "label": "JOE 2 OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Joe Meek ch2 out → A16 IN 2."
+            },
+            {
+              "id": "u56_azv",
+              "label": "SPL L OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "SPL ch1 out → A16 IN 3."
+            },
+            {
+              "id": "u57_2ff",
+              "label": "SPL R OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "SPL ch2 out → A16 IN 4."
+            },
+            {
+              "id": "u58_2qb",
+              "label": "710D 1 OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "API ch1 out → A16 IN 5."
+            },
+            {
+              "id": "u59_7ce",
+              "label": "710D 2 OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "API ch2 out → A16 IN 6."
+            },
+            {
+              "id": "u60_oxx",
+              "label": "710D 3 OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "API ch3 out → A16 IN 7."
+            },
+            {
+              "id": "u61_52p",
+              "label": "710D 4 OUT",
+              "sig": "line",
+              "norm": "half",
+              "notes": "API ch4 out → A16 IN 8."
+            },
+            {
+              "id": "u62_xrh",
+              "label": "REVOX OUT L",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Revox B77 main out L → A16 IN 9. Tape delay return / master capture."
+            },
+            {
+              "id": "u63_f81",
+              "label": "REVOX OUT R",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Revox B77 main out R → A16 IN 10."
+            },
+            {
+              "id": "u64_pe0",
+              "label": "FP32 OUT L",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Shure FP32 out L → A16 IN 11."
+            },
+            {
+              "id": "u65_jwc",
+              "label": "FP32 OUT R",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Shure FP32 out R → A16 IN 12."
+            },
+            {
+              "id": "u66_b9f",
+              "label": "FSTX T1",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex direct tape out ch1 — bypasses internal mixer."
+            },
+            {
+              "id": "u67_svi",
+              "label": "FSTX T2",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex direct tape out ch2."
+            },
+            {
+              "id": "u68_gdl",
+              "label": "FSTX T3",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex direct tape out ch3."
+            },
+            {
+              "id": "u69_ctz",
+              "label": "FSTX T4",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex direct tape out ch4."
+            },
+            {
+              "id": "u70_oh0",
+              "label": "FSTX MIX L",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Fostex stereo mix bus L → REVOX IN L. Default bounce chain. Break to split or redirect."
+            },
+            {
+              "id": "u71_un2",
+              "label": "FSTX MIX R",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Fostex stereo mix bus R → REVOX IN R."
+            },
+            {
+              "id": "u72_hxf",
+              "label": "JUNO L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Roland Juno-106 out L."
+            },
+            {
+              "id": "u73_8gq",
+              "label": "JUNO R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Roland Juno-106 out R."
+            },
+            {
+              "id": "u74_k0b",
+              "label": "RACK L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Roland rack synth out L."
+            },
+            {
+              "id": "u75_n09",
+              "label": "RACK R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Roland rack synth out R."
+            },
+            {
+              "id": "u76_afd",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u77_efg",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u105_nb3",
+              "label": "FSTX AUX SND 1",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Fostex aux send 1 → DYNACD IN. Cassette into tape echo default."
+            },
+            {
+              "id": "u106_mxj",
+              "label": "FSTX AUX SND 2",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Fostex aux send 2 → EKDAHL IN. Fostex into spring reverb default."
+            },
+            {
+              "id": "u107_m5q",
+              "label": "DYNACD WET",
+              "sig": "line",
+              "norm": "half",
+              "notes": "Dynacord 100% wet out → KP1 IN L."
+            },
+            {
+              "id": "u108_i0l",
+              "label": "EKDAHL OUT",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Ekdahl Moisturizer output — mono, wet/dry set by Reverb + Filter Mixture knobs."
+            },
+            {
+              "id": "u109_p76",
+              "label": "KP1 OUT L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Kaoss Pad 1 out L."
+            },
+            {
+              "id": "u110_esy",
+              "label": "KP1 OUT R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Kaoss Pad 1 out R."
+            },
+            {
+              "id": "u111_r96",
+              "label": "KP2 OUT L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Kaoss Pad 2 out L."
+            },
+            {
+              "id": "u112_csk",
+              "label": "KP2 OUT R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Kaoss Pad 2 out R."
+            },
+            {
+              "id": "u113_4o5",
+              "label": "A16 OUT 1",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u114_g2w",
+              "label": "A16 OUT 2",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u115_qk2",
+              "label": "A16 OUT 3",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u116_9qo",
+              "label": "A16 OUT 4",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u117_l6j",
+              "label": "A16 OUT 5",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u118_wpy",
+              "label": "A16 OUT 6",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u119_67h",
+              "label": "A16 OUT 7",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u120_ti6",
+              "label": "A16 OUT 8",
+              "sig": "line",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u129_wlk",
+              "label": "ADR CMP OUT",
+              "sig": "line",
+              "norm": "free",
+              "notes": "ADR Vocal Stresser CH2 out — Compex (compressor/limiter/expander) output."
+            },
+            {
+              "id": "u130_wta",
+              "label": "ADR EQ OUT",
+              "sig": "line",
+              "norm": "free",
+              "notes": "ADR Vocal Stresser CH1 out — EQ section output, only active when EQ switched to independent mode."
+            },
+            {
+              "id": "u133_4hg",
+              "label": "PDL SEND",
+              "sig": "inst",
+              "norm": "free",
+              "notes": "Pedal chain send — instrument level."
+            },
+            {
+              "id": "u134_yla",
+              "label": "PAD IN L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "DIY pad box input L — line→mic converter, appears at Bay 1 PAD OUT L."
+            },
+            {
+              "id": "u135_d0z",
+              "label": "PAD IN R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "DIY pad box input R."
+            },
+            {
+              "id": "u149_iby",
+              "label": "SPARE",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex aux return 2 — mono."
+            },
+            {
+              "id": "u131_x60",
+              "label": "SPARE",
+              "sig": "inst",
+              "norm": "free",
+              "notes": "Reamp box 1 — DAW line→inst level for live room amp."
+            },
+            {
+              "id": "u132_sxa",
+              "label": "SPARE",
+              "sig": "inst",
+              "norm": "free",
+              "notes": "Reamp box 2."
+            }
+          ],
+          "sec1": "PREAMP OUTS + TAPE MACHINES",
+          "sec2": "FX SENDS · A16 OUTS · ADR · REAMP"
+        },
+        {
+          "id": "u78_2fr",
+          "desc": "BOTTOM — A16 IN 1–16 (cols 1–16) · REVOX IN (cols 17–18) · FSTX IN 1–4",
+          "points": [
+            {
+              "id": "u79_qh0",
+              "label": "A16 IN 1",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives JOE 1 OUT."
+            },
+            {
+              "id": "u80_apm",
+              "label": "A16 IN 2",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives JOE 2 OUT."
+            },
+            {
+              "id": "u81_vct",
+              "label": "A16 IN 3",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives SPL L OUT."
+            },
+            {
+              "id": "u82_dig",
+              "label": "A16 IN 4",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives SPL R OUT."
+            },
+            {
+              "id": "u83_xtb",
+              "label": "A16 IN 5",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives 710D 1 OUT."
+            },
+            {
+              "id": "u84_dlj",
+              "label": "A16 IN 6",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives 710D 2 OUT."
+            },
+            {
+              "id": "u85_tnb",
+              "label": "A16 IN 7",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives 710D 3 OUT."
+            },
+            {
+              "id": "u86_ytm",
+              "label": "A16 IN 8",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives 710D 4 OUT."
+            },
+            {
+              "id": "u87_tqj",
+              "label": "A16 IN 9",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives REVOX OUT L."
+            },
+            {
+              "id": "u88_abh",
+              "label": "A16 IN 10",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives REVOX OUT R."
+            },
+            {
+              "id": "u89_qwt",
+              "label": "A16 IN 11",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives FP32 OUT L."
+            },
+            {
+              "id": "u90_dxk",
+              "label": "A16 IN 12",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives FP32 OUT R."
+            },
+            {
+              "id": "u91_y0t",
+              "label": "A16 IN 13",
+              "sig": "line",
+              "norm": "free",
+              "notes": "FX return."
+            },
+            {
+              "id": "u92_vz4",
+              "label": "A16 IN 14",
+              "sig": "line",
+              "norm": "free",
+              "notes": "FX return."
+            },
+            {
+              "id": "u93_nyy",
+              "label": "A16 IN 15",
+              "sig": "line",
+              "norm": "free",
+              "notes": "FX return."
+            },
+            {
+              "id": "u94_n1b",
+              "label": "A16 IN 16",
+              "sig": "line",
+              "norm": "free",
+              "notes": "FX return."
+            },
+            {
+              "id": "u95_fyz",
+              "label": "REVOX IN L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives FSTX MIX L — default tape bounce target."
+            },
+            {
+              "id": "u96_xec",
+              "label": "REVOX IN R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives FSTX MIX R."
+            },
+            {
+              "id": "u97_wgq",
+              "label": "FSTX IN 1",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch1 — mic/line, armable to tape track 1."
+            },
+            {
+              "id": "u98_o4g",
+              "label": "FSTX IN 2",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch2 — armable to tape track 2."
+            },
+            {
+              "id": "u99_8q9",
+              "label": "FSTX IN 3",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch3 — armable to tape track 3."
+            },
+            {
+              "id": "u100_gqf",
+              "label": "FSTX IN 4",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch4 — armable to tape track 4."
+            },
+            {
+              "id": "u101_0rw",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u102_9pa",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u138_l1w",
+              "label": "DYNACD IN",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives FSTX AUX SND 1 by half-normal. Dynacord tape echo input."
+            },
+            {
+              "id": "u139_cfb",
+              "label": "EKDAHL IN",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives FSTX AUX SND 2 by half-normal. Ekdahl spring reverb + filter input."
+            },
+            {
+              "id": "u140_nxe",
+              "label": "KP1 IN L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Receives DYNACD WET by half-normal. Kaoss Pad 1 input L."
+            },
+            {
+              "id": "u141_kbj",
+              "label": "KP1 IN R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Kaoss Pad 1 input R."
+            },
+            {
+              "id": "u142_92s",
+              "label": "KP2 IN L",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Kaoss Pad 2 input L."
+            },
+            {
+              "id": "u143_ycs",
+              "label": "KP2 IN R",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Kaoss Pad 2 input R."
+            },
+            {
+              "id": "u144_yen",
+              "label": "JOE 1 LINE",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Joe Meek ch1 line in — after preamp stage, before compressor."
+            },
+            {
+              "id": "u145_zxr",
+              "label": "JOE 2 LINE",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Joe Meek ch2 line in."
+            },
+            {
+              "id": "u146_lt9",
+              "label": "ADR CMP IN",
+              "sig": "line",
+              "norm": "free",
+              "notes": "ADR Vocal Stresser CH2 in — Compex input. Main signal path."
+            },
+            {
+              "id": "u147_iny",
+              "label": "ADR EQ IN",
+              "sig": "line",
+              "norm": "free",
+              "notes": "ADR Vocal Stresser CH1 in — EQ input, only active when EQ switched to independent mode."
+            },
+            {
+              "id": "u150_wr2",
+              "label": "PDL RTN",
+              "sig": "inst",
+              "norm": "free",
+              "notes": "Pedal chain return."
+            },
+            {
+              "id": "u151_0wa",
+              "label": "FSTX IN 5",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch5 — LINE ONLY, mix bus only. Not armable to tape."
+            },
+            {
+              "id": "u152_2yv",
+              "label": "FSTX IN 6",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch6 — line + mix bus only."
+            },
+            {
+              "id": "u153_nqp",
+              "label": "FSTX IN 7",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch7 — line + mix bus only."
+            },
+            {
+              "id": "u154_b0y",
+              "label": "FSTX IN 8",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Fostex ch8 — line + mix bus only."
+            },
+            {
+              "id": "u136_75l",
+              "label": "HALL SND 1",
+              "sig": "line",
+              "norm": "free",
+              "notes": "Stairhall reverb send — interrupts hardwired A16 OUT 7 path to stairwell amp."
+            },
+            {
+              "id": "u14_m3w",
+              "label": "STGBX IN 1",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 1 — patch any stagebox send into a preamp."
+            },
+            {
+              "id": "u15_79j",
+              "label": "STGBX IN 2",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 2."
+            },
+            {
+              "id": "u16_oud",
+              "label": "STGBX IN 3",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 3."
+            },
+            {
+              "id": "u17_9fk",
+              "label": "STGBX IN 4",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 4."
+            },
+            {
+              "id": "u18_prb",
+              "label": "STGBX IN 5",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 5."
+            },
+            {
+              "id": "u19_oxr",
+              "label": "STGBX IN 6",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 6."
+            },
+            {
+              "id": "u20_7ys",
+              "label": "STGBX IN 7",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 7."
+            },
+            {
+              "id": "u21_m7j",
+              "label": "STGBX IN 8",
+              "sig": "mic",
+              "norm": "free",
+              "notes": "Stagebox insert return 8."
+            }
+          ],
+          "sec1": "APOLLO 16 INPUTS",
+          "sec2": "FX DESTINATIONS · JOE LINE · FSTX 5–8"
+        }
+      ],
+      "name2": "SYNTHS + SPARE"
+    },
+    {
+      "id": "u103_ufp",
+      "name": "BAY 3 — FX SENDS · REAMP · UTILITY · FX RETURNS",
+      "rows": [
+        {
+          "id": "u104_8fw",
+          "desc": "TOP — FSTX AUX SENDS · DYNACORD WET · EKDAHL OUT · KP OUTS · A16 OUTS · ADR OUTS · REAMP · UTILITY",
+          "points": [
+            {
+              "id": "s9900",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9901",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9902",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9903",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9904",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9905",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9906",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9907",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9908",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9909",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9910",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9911",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9912",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9913",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9914",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9915",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9916",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9917",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9918",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9919",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9920",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9921",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9922",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9923",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u97_m8y",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u98_59j",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u99_1cb",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u100_ktj",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u101_okk",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u102_kh9",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u103_4pu",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u104_mf3",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u105_2zl",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u106_po6",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u107_9gv",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u108_g6u",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u109_2ko",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u110_v6e",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u111_uum",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u112_iws",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9000",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9001",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9002",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9003",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9004",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9005",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9006",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "fx9007",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            }
+          ],
+          "sec1": "FX SENDS + OUTS",
+          "sec2": "REAMP · ADR · UTILITY"
+        },
+        {
+          "id": "u137_tca",
+          "desc": "BOTTOM — DYNACD IN · EKDAHL IN · KP INs · JOE LINE INs · ADR INs · FX RETURNS · FSTX 5–8",
+          "points": [
+            {
+              "id": "s9924",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9925",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9926",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9927",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9928",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9929",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9930",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9931",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9932",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9933",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9934",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9935",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9936",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9937",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9938",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9939",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9940",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9941",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9942",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9943",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9944",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9945",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9946",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "s9947",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u113_r32",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u114_k2f",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u115_vc8",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u116_kr3",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u117_i9r",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u118_5yu",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u119_g0a",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u120_0cc",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u121_a0x",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u122_w5t",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u123_fxf",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u124_tt0",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u125_sgw",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u126_kyx",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u127_7q2",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u128_do2",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u129_mlv",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u130_hyv",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u131_484",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u132_foj",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u133_e2j",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u134_ntx",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u135_xdb",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            },
+            {
+              "id": "u136_s0y",
+              "label": "SPARE",
+              "sig": "none",
+              "norm": "free",
+              "notes": ""
+            }
+          ],
+          "sec1": "FX DESTINATIONS",
+          "sec2": "JOE LINE · RTN · FOSTEX 5–8"
+        }
+      ],
+      "name2": "REAMP · ADR · UTILITY"
+    }
+  ]
+}

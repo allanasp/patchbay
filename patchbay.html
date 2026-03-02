@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patchbay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a1a1a;
+  --chassis: #2a2a2a;
+  --faceplate: #d4cfc6;
+  --jack-bg: #1c1c1c;
+  --jack-hole: #080808;
+  --jack-ring: #3a3a3a;
+  --border: #3a3a3a;
+  --text: #e8e4dc;
+  --text-dim: #888880;
+  --label: #181816;
+  --label-dim: #5a5652;
+  --full: #e0820a;
+  --half: #2a8ab8;
+  --mic-dot: #cc4444;
+  --line-dot: #44aacc;
+  --inst-dot: #88cc44;
+  --cv-dot: #cc88ff;
+  --red: #cc3030;
+  --ok: #44aa66;
+  --warn: #cc8822;
+  --mono: 'IBM Plex Mono', monospace;
+}
+/* ── PHOSPHOR GREEN ── */
+body.t-green {
+  --bg: #0a0f0a;
+  --chassis: #0f1a0f;
+  --faceplate: #1a2a1a;
+  --jack-bg: #0c120c;
+  --jack-hole: #040804;
+  --jack-ring: #1e3a1e;
+  --border: #1e3a1e;
+  --text: #7fff7f;
+  --text-dim: #3a7a3a;
+  --label: #3fff3f;
+  --label-dim: #2a5a2a;
+  --full: #00ff88;
+  --half: #00ccff;
+  --mic-dot: #ff4444;
+  --line-dot: #00ff88;
+  --inst-dot: #ffff00;
+  --cv-dot: #ff88ff;
+  --red: #ff3030;
+  --ok: #00ff66;
+  --warn: #aaff00;
+}
+/* ── BLUE SLATE ── */
+body.t-blue {
+  --bg: #0d1117;
+  --chassis: #161b22;
+  --faceplate: #c8d6e8;
+  --jack-bg: #0d1117;
+  --jack-hole: #060a10;
+  --jack-ring: #2a3a4a;
+  --border: #2a3a4a;
+  --text: #cdd9e5;
+  --text-dim: #6a8aa8;
+  --label: #1a2a3a;
+  --label-dim: #4a6a8a;
+  --full: #4da6ff;
+  --half: #ff9f43;
+  --mic-dot: #ff6b6b;
+  --line-dot: #4da6ff;
+  --inst-dot: #55efc4;
+  --cv-dot: #cc88ff;
+  --red: #ff4444;
+  --ok: #55efc4;
+  --warn: #ffd166;
+}
+/* ── WARM TAPE ── */
+body.t-tape {
+  --bg: #1c1208;
+  --chassis: #2a1e0e;
+  --faceplate: #c8a87a;
+  --jack-bg: #1a1008;
+  --jack-hole: #080402;
+  --jack-ring: #3a2a14;
+  --border: #3a2a14;
+  --text: #f0d8a8;
+  --text-dim: #8a6a3a;
+  --label: #2a1808;
+  --label-dim: #6a4a20;
+  --full: #ff8c00;
+  --half: #e05a00;
+  --mic-dot: #cc3322;
+  --line-dot: #d4a030;
+  --inst-dot: #88cc44;
+  --cv-dot: #cc88ff;
+  --red: #cc2200;
+  --ok: #88aa44;
+  --warn: #cc7700;
+}
+/* ── LIGHT PAPER ── */
+body.t-paper {
+  --bg: #f0ece4;
+  --chassis: #e0dbd0;
+  --faceplate: #faf8f4;
+  --jack-bg: #2a2520;
+  --jack-hole: #080604;
+  --jack-ring: #3a3530;
+  --border: #c8c0b0;
+  --text: #2a2520;
+  --text-dim: #8a8070;
+  --label: #1a1510;
+  --label-dim: #6a6050;
+  --full: #c05a00;
+  --half: #1a6a9a;
+  --mic-dot: #bb3322;
+  --line-dot: #1a6a9a;
+  --inst-dot: #4a8a2a;
+  --cv-dot: #8844bb;
+  --red: #bb2200;
+  --ok: #3a8a4a;
+  --warn: #aa6600;
+}
+.theme-btn {
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent;
+  cursor: pointer; flex-shrink: 0; transition: border-color 0.1s, transform 0.1s;
+}
+.theme-btn:hover { transform: scale(1.2); }
+.theme-btn.active { border-color: var(--text); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg); font-family: var(--mono); color: var(--text);
+  min-height: 100vh; padding: 20px 20px 120px; user-select: none;
+}
+.topbar {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 12px;
+}
+.studio-name {
+  font-size: 14px; font-weight: 600; letter-spacing: 0.18em;
+  color: var(--full); cursor: pointer; text-transform: uppercase;
+}
+.studio-name:hover { opacity: 0.75; }
+.pt-count { font-size: 9px; color: var(--text-dim); letter-spacing: 0.12em; }
+.topbar-right { margin-left: auto; display: flex; gap: 5px; align-items: center; }
+.btn {
+  background: var(--chassis); border: 1px solid var(--border);
+  color: var(--text-dim); font-family: var(--mono); font-size: 9px;
+  font-weight: 500; letter-spacing: 0.1em; padding: 5px 11px;
+  cursor: pointer; text-transform: uppercase; transition: border-color 0.1s, color 0.1s;
+}
+.btn:hover { border-color: var(--full); color: var(--full); }
+.btn.danger:hover { border-color: var(--red); color: var(--red); }
+.btn.active { border-color: var(--full); color: var(--full); }
+.legend {
+  display: flex; gap: 14px; margin-bottom: 14px;
+  flex-wrap: wrap; align-items: center;
+}
+.leg { display: flex; align-items: center; gap: 5px; font-size: 8px; letter-spacing: 0.1em; color: var(--text-dim); text-transform: uppercase; }
+.leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink:0; }
+.leg-sep { width: 1px; height: 12px; background: var(--border); margin: 0 2px; }
+.bays { display: flex; flex-direction: column; gap: 8px; }
+.bay { border-radius: 2px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+.bay-header {
+  background: var(--chassis); border-bottom: 2px solid #111;
+  padding: 7px 12px; display: flex; align-items: center; gap: 10px;
+}
+.bay-id { font-size: 8px; color: var(--text-dim); letter-spacing: 0.22em; font-weight: 600; white-space: nowrap; }
+.bay-title-input {
+  background: transparent; border: none; border-bottom: 1px solid transparent;
+  color: #bbb; font-family: var(--mono); font-size: 10px; font-weight: 400;
+  letter-spacing: 0.08em; width: 480px; text-transform: uppercase; padding: 0;
+}
+.bay-title-input:focus { outline: none; border-bottom-color: var(--full); color: #fff; }
+.bay-header-right { margin-left: auto; display: flex; gap: 5px; }
+.faceplate {
+  background: var(--faceplate); padding: 8px 12px 12px;
+  border-top: 1px solid rgba(255,255,255,0.5);
+}
+.faceplate-scroll { overflow-x: auto; display: flex; flex-direction: column; }
+.row-section { margin-bottom: 0; }
+.row-divider {
+  display: flex; align-items: center; gap: 8px; padding: 3px 0;
+}
+.div-line { flex: 1; height: 1px; background: rgba(0,0,0,0.15); }
+.div-label { font-size: 7px; color: var(--label-dim); letter-spacing: 0.15em; white-space: nowrap; }
+.row-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.row-tag { font-size: 7px; font-weight: 700; letter-spacing: 0.2em; color: var(--label-dim); white-space: nowrap; }
+.row-count {
+  font-size: 7px; font-weight: 600; letter-spacing: 0.07em;
+  padding: 1px 7px; border-radius: 10px; white-space: nowrap; border: 1px solid; flex-shrink:0;
+}
+.row-count.ok   { color: var(--ok);   border-color: var(--ok);   background: rgba(68,170,102,0.12); }
+.row-count.warn { color: var(--warn); border-color: var(--warn); background: rgba(204,136,34,0.12); }
+.row-count.over { color: var(--red);  border-color: var(--red);  background: rgba(204,48,48,0.12); }
+.section-label-strip {
+  display: flex; flex-shrink: 0; gap: 0;
+  margin-bottom: 3px;
+}
+.section-label-input {
+  width: calc(24 * 50px - 2px); flex-shrink: 0;
+  background: rgba(0,0,0,0.06); border: none; border-bottom: 1px solid rgba(0,0,0,0.12);
+  color: var(--label); font-family: var(--mono); font-size: 8px; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; text-align: center;
+  padding: 3px 6px; outline: none; cursor: text;
+}
+.section-label-input::placeholder { color: var(--label-dim); opacity: 0.5; font-weight: 400; }
+.section-label-input:focus { background: rgba(0,0,0,0.1); border-bottom-color: var(--label-dim); }
+.section-label-gap { width: 10px; flex-shrink: 0; }
+
+.jack-strip { display: flex; gap: 2px; flex-wrap: nowrap; padding-bottom: 1px; min-height: 64px; }
+.jack-mid-divider {
+  width: 6px; flex-shrink: 0; align-self: stretch;
+  background: var(--chassis);
+  border-left: 1px solid rgba(0,0,0,0.4);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  margin: 0 2px;
+}
+.jack-unit {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  flex-shrink: 0; width: 48px; cursor: pointer; border-radius: 2px;
+  transition: background 0.08s; padding: 2px 1px 1px;
+}
+.jack-unit:hover { background: rgba(0,0,0,0.07); }
+.jack-unit.selected { background: rgba(224,130,10,0.18); }
+.jack-unit { cursor: grab; }
+.jack-unit:active { cursor: grabbing; }
+.jack-unit.drag-over .jack { border-color: var(--full) !important; box-shadow: 0 0 0 2px var(--full), inset 0 2px 5px rgba(0,0,0,0.9); }
+.jack-unit.dragging { opacity: 0.25; outline: 2px dashed var(--full); }
+.jack-unit.is-spare .jack { opacity: 0.4; }
+.jack-unit.is-spare .jack-label { opacity: 0.4; }
+.jack {
+  width: 46px; height: 36px; background: var(--jack-bg); border-radius: 2px;
+  border: 1px solid #111; cursor: pointer; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.18);
+  transition: border-color 0.08s;
+}
+.jack:hover { border-color: #484848; }
+.jack-unit.selected .jack { border-color: rgba(224,130,10,0.8); }
+.jack-hole {
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--jack-hole); border: 2px solid var(--jack-ring);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,1); position: relative; z-index: 2;
+}
+.jack-num {
+  position: absolute; top: 3px; left: 4px;
+  font-size: 6px; font-weight: 600; color: #555;
+  line-height: 1; letter-spacing: 0; font-family: var(--mono);
+  z-index: 3;
+}
+.jack-unit.selected .jack-num { color: rgba(224,130,10,0.8); }
+.jack-sig { position: absolute; top: 3px; right: 4px; width: 5px; height: 5px; border-radius: 50%; }
+@keyframes march-full { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -12; } }
+@keyframes march-half { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
+.norm-full {
+  stroke: rgba(224,130,10,0.85); stroke-width: 1.5;
+  stroke-dasharray: 4 2; fill: none;
+  animation: march-full 0.4s linear infinite;
+}
+.norm-half {
+  stroke: rgba(42,138,184,0.75); stroke-width: 1.2;
+  stroke-dasharray: 7 5; fill: none;
+  animation: march-half 0.8s linear infinite;
+}
+.sig-mic  { background: var(--mic-dot); }
+.sig-line { background: var(--line-dot); }
+.sig-inst { background: var(--inst-dot); }
+.sig-cv   { background: var(--cv-dot); }
+.jack-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; border-radius: 0 0 2px 2px; }
+.n-full .jack-bar { background: var(--full); }
+.n-half .jack-bar { background: var(--half); }
+.n-free .jack-bar { background: transparent; }
+.jack-label {
+  font-size: 7px; font-weight: 500; color: var(--label);
+  text-align: center; letter-spacing: 0.02em; line-height: 1.2;
+  word-break: break-all; max-width: 48px; text-transform: uppercase;
+}
+.sel-bar {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: #222; border: 1px solid #444; padding: 7px 14px;
+  display: none; align-items: center; gap: 9px;
+  font-size: 9px; color: var(--text-dim); letter-spacing: 0.1em;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.8); z-index: 200;
+}
+.sel-bar.visible { display: flex; }
+#overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.72); z-index: 300;
+  align-items: center; justify-content: center;
+}
+#overlay.open { display: flex; }
+.modal {
+  background: #232323; border: 1px solid #3a3a3a;
+  width: 380px; max-width: 96vw;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.85);
+}
+.modal-head {
+  background: #2a2a2a; border-bottom: 1px solid #333;
+  padding: 10px 14px; font-size: 8px; letter-spacing: 0.18em;
+  color: var(--text-dim); text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.modal-close { background: none; border: none; color: var(--text-dim); cursor: pointer; font-size: 15px; }
+.modal-close:hover { color: var(--red); }
+.modal-body { padding: 16px 14px; display: flex; flex-direction: column; gap: 12px; }
+.mfield label { display: block; font-size: 7px; letter-spacing: 0.15em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 4px; }
+.mfield input, .mfield textarea {
+  width: 100%; background: #181818; border: 1px solid #3a3a3a;
+  color: var(--text); font-family: var(--mono); font-size: 11px;
+  padding: 6px 9px; letter-spacing: 0.04em; text-transform: uppercase; resize: none;
+}
+.mfield input:focus, .mfield textarea:focus { outline: none; border-color: var(--full); }
+.mfield textarea { height: 65px; font-size: 9px; text-transform: none; }
+.pill-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.pill {
+  background: #181818; border: 1px solid #3a3a3a; color: var(--text-dim);
+  font-family: var(--mono); font-size: 8px; letter-spacing: 0.1em;
+  padding: 3px 9px; cursor: pointer; text-transform: uppercase; transition: all 0.08s;
+}
+.pill:hover { border-color: #666; color: var(--text); }
+.pill.on-mic  { border-color: var(--mic-dot);  color: var(--mic-dot); }
+.pill.on-line { border-color: var(--line-dot); color: var(--line-dot); }
+.pill.on-inst { border-color: var(--inst-dot); color: var(--inst-dot); }
+.pill.on-cv   { border-color: var(--cv-dot);   color: var(--cv-dot); }
+.pill.on-none { border-color: #444; color: #555; }
+.pill.on-full { border-color: var(--full); color: var(--full); }
+.pill.on-half { border-color: var(--half); color: var(--half); }
+.pill.on-free { border-color: #444; color: #555; }
+.modal-foot { border-top: 1px solid #333; padding: 9px 14px; display: flex; justify-content: flex-end; gap: 5px; }
+::-webkit-scrollbar { height: 4px; width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="studio-name" id="studioName" onclick="editName()">STUDIO</div>
+  <div class="pt-count"><span id="ptCount">0</span> POINTS</div>
+  <div class="topbar-right">
+    <div style="display:flex;gap:5px;align-items:center;margin-right:6px">
+      <div class="theme-btn active" id="tb-amber" title="Amber" style="background:#d4cfc6;box-shadow:inset 0 0 0 3px #2a2a2a" onclick="setTheme('')"></div>
+      <div class="theme-btn" id="tb-green" title="Phosphor" style="background:#1a2a1a;box-shadow:inset 0 0 0 3px #00ff88" onclick="setTheme('t-green')"></div>
+      <div class="theme-btn" id="tb-blue" title="Slate" style="background:#c8d6e8;box-shadow:inset 0 0 0 3px #0d1117" onclick="setTheme('t-blue')"></div>
+      <div class="theme-btn" id="tb-tape" title="Warm Tape" style="background:#c8a87a;box-shadow:inset 0 0 0 3px #2a1e0e" onclick="setTheme('t-tape')"></div>
+      <div class="theme-btn" id="tb-paper" title="Paper" style="background:#faf8f4;box-shadow:inset 0 0 0 3px #2a2520" onclick="setTheme('t-paper')"></div>
+    </div>
+    <button class="btn" onclick="addBay()">+ BAY</button>
+    <button class="btn" onclick="exportData()">EXPORT JSON</button>
+    <button class="btn" onclick="importData()">IMPORT JSON</button>
+    <button class="btn danger" onclick="resetLayout()">RESET</button>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="leg"><div class="leg-dot" style="background:var(--mic-dot)"></div>MIC</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--line-dot)"></div>LINE</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--inst-dot)"></div>INST</div>
+  <div class="leg"><div class="leg-dot" style="background:var(--cv-dot)"></div>CV</div>
+  <div class="leg-sep"></div>
+  <div class="leg"><div style="width:18px;height:2px;background:var(--full)"></div>FULL NORMAL</div>
+  <div class="leg"><div style="width:18px;height:1px;border-top:2px dashed var(--half)"></div>HALF NORMAL</div>
+  <div class="leg-sep"></div>
+  <div class="leg" style="color:var(--ok)">■ FULL</div>
+  <div class="leg" style="color:var(--warn)">■ HAS SPARES</div>
+  <div class="leg" style="color:var(--red)">■ OVER 24</div>
+  <div class="leg-sep"></div>
+  <div class="leg">CLICK=SELECT · DBLCLICK=EDIT · DRAG=SWAP</div>
+</div>
+
+<div class="bays" id="bays"></div>
+
+<div class="sel-bar" id="selBar">
+  <span id="selCount">0 selected</span>
+  <button class="btn" onclick="moveSelLeft()">◀ MOVE</button>
+  <button class="btn" onclick="moveSelRight()">MOVE ▶</button>
+  <button class="btn danger" onclick="clearSel()">CLEAR</button>
+</div>
+
+<div id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="mHead">EDIT POINT</span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="mfield"><label>Label</label><input id="mLabel" type="text" maxlength="14"></div>
+      <div class="mfield">
+        <label>Signal Type</label>
+        <div class="pill-row">
+          <div class="pill" data-g="sig" data-v="mic"  onclick="pick(this)">MIC</div>
+          <div class="pill" data-g="sig" data-v="line" onclick="pick(this)">LINE</div>
+          <div class="pill" data-g="sig" data-v="inst" onclick="pick(this)">INST</div>
+          <div class="pill" data-g="sig" data-v="cv"   onclick="pick(this)">CV</div>
+          <div class="pill" data-g="sig" data-v="none" onclick="pick(this)">—</div>
+        </div>
+      </div>
+      <div class="mfield">
+        <label>Normal</label>
+        <div class="pill-row">
+          <div class="pill" data-g="norm" data-v="full" onclick="pick(this)">FULL</div>
+          <div class="pill" data-g="norm" data-v="half" onclick="pick(this)">HALF</div>
+          <div class="pill" data-g="norm" data-v="free" onclick="pick(this)">FREE</div>
+        </div>
+      </div>
+      <div class="mfield"><label>Notes</label><textarea id="mNotes" placeholder="signal path notes..."></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal()">CANCEL</button>
+      <button class="btn active" onclick="savePoint()">SAVE</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let _uid=0;
+function uid(){return'u'+(++_uid)+'_'+Math.random().toString(36).slice(2,5);}
+function p(label,sig,norm,notes=''){return{id:uid(),label,sig,norm,notes};}
+function sp(n){return Array.from({length:n},()=>p('SPARE','none','free',''));}
+
+const MAX=48;
+
+function buildDefault(){return {"_v":19,"name":"STUDIO","bays":[{"id":"u1_jhz","name":"BAY 1 — MIC LEVEL · STAGEBOX · PREAMP INPUTS","rows":[{"id":"u2_hx9","desc":"TOP — STAGEBOX + MIC-LEVEL SOURCES · FULL NORMAL ↓ PREAMP INPUTS","points":[{"id":"u3_rt4","label":"STGBX 01","sig":"mic","norm":"full","notes":""},{"id":"u4_73e","label":"STGBX 02","sig":"mic","norm":"full","notes":""},{"id":"u5_g59","label":"STGBX 03","sig":"mic","norm":"full","notes":""},{"id":"u6_pun","label":"STGBX 04","sig":"mic","norm":"full","notes":""},{"id":"u7_j7u","label":"STGBX 05","sig":"mic","norm":"full","notes":""},{"id":"u8_ig1","label":"STGBX 06","sig":"mic","norm":"full","notes":""},{"id":"u9_p7v","label":"STGBX 07","sig":"mic","norm":"full","notes":""},{"id":"u10_wvs","label":"STGBX 08","sig":"mic","norm":"full","notes":""},{"id":"u11_n2z","label":"STGBX 09","sig":"mic","norm":"full","notes":""},{"id":"u12_z04","label":"STGBX 10","sig":"mic","norm":"full","notes":""},{"id":"u13_oy5","label":"STGBX 11","sig":"mic","norm":"full","notes":""},{"id":"u14_sdn","label":"STGBX 12","sig":"mic","norm":"full","notes":""},{"id":"u15_nav","label":"STGBX 13","sig":"mic","norm":"full","notes":""},{"id":"u16_fq2","label":"STGBX 14","sig":"mic","norm":"full","notes":""},{"id":"u17_gge","label":"STGBX 15","sig":"mic","norm":"full","notes":""},{"id":"u18_bk3","label":"STGBX 16","sig":"mic","norm":"full","notes":""},{"id":"u19_0lp","label":"STGBX 17","sig":"mic","norm":"full","notes":""},{"id":"u20_521","label":"STGBX 18","sig":"mic","norm":"full","notes":""},{"id":"u21_dax","label":"STGBX 19","sig":"mic","norm":"full","notes":""},{"id":"u22_coq","label":"STGBX 20","sig":"mic","norm":"full","notes":""},{"id":"u23_tgb","label":"SUM OUT L","sig":"mic","norm":"full","notes":"DIY passive summer out L — all A16 outs summed to mic level."},{"id":"u24_r5w","label":"SUM OUT R","sig":"mic","norm":"full","notes":"DIY passive summer out R."},{"id":"u25_fc2","label":"PAD OUT L","sig":"mic","norm":"full","notes":"DIY pad box out L — line→mic converter, appears at Bay 1 full-normal target."},{"id":"u26_x30","label":"PAD OUT R","sig":"mic","norm":"full","notes":"DIY pad box out R."},{"id":"u4_vqn","label":"SPARE","sig":"mic","norm":"full","notes":"Stagebox ch24."},{"id":"u1_uy4","label":"SPARE","sig":"mic","norm":"full","notes":"Stagebox ch21."},{"id":"u2_fdx","label":"SPARE","sig":"mic","norm":"full","notes":"Stagebox ch22."},{"id":"u3_6p5","label":"SPARE","sig":"mic","norm":"full","notes":"Stagebox ch23."},{"id":"u1_8t5","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u2_6rm","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u3_hqr","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u4_66u","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u5_i1v","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u6_2fw","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u7_yqb","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u8_lfx","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u9_lox","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u10_8et","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u11_n1w","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u12_y23","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u13_0ca","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u14_d19","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u15_coq","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u16_ngz","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u17_owy","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u18_dxb","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u19_uml","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u20_k73","label":"SPARE","sig":"none","norm":"free","notes":""}],"sec1":"STAGEBOX RETURNS","sec2":"SUM · PAD · SPARE"},{"id":"u27_2kz","desc":"BOTTOM — PREAMP INPUTS","points":[{"id":"u1_5qs","label":"JOE 1 IN","sig":"mic","norm":"free","notes":"Joe Meek VC1 ch1 mic/inst input."},{"id":"u2_3h0","label":"JOE 2 IN","sig":"mic","norm":"free","notes":"Joe Meek VC1 ch2 mic/inst input."},{"id":"u3_393","label":"SPL L IN","sig":"mic","norm":"free","notes":"SPL Gold Mike 9844 ch1."},{"id":"u4_29v","label":"SPL R IN","sig":"mic","norm":"free","notes":"SPL Gold Mike 9844 ch2."},{"id":"u5_5oy","label":"TWIN MIC1","sig":"mic","norm":"free","notes":"Apollo Twin ch1 rear XLR/TRS."},{"id":"u6_q20","label":"TWIN MIC2","sig":"mic","norm":"free","notes":"Apollo Twin ch2 rear XLR/TRS."},{"id":"u7_i3z","label":"710D 1 IN","sig":"mic","norm":"free","notes":"API 4-710D ch1."},{"id":"u8_i0b","label":"710D 2 IN","sig":"mic","norm":"free","notes":"API 4-710D ch2."},{"id":"u9_vqa","label":"710D 3 IN","sig":"mic","norm":"free","notes":"API 4-710D ch3."},{"id":"u10_n0n","label":"710D 4 IN","sig":"mic","norm":"free","notes":"API 4-710D ch4."},{"id":"u11_vqe","label":"FP32 IN1","sig":"mic","norm":"free","notes":"Shure FP32 ch1."},{"id":"u12_czf","label":"FP32 IN2","sig":"mic","norm":"free","notes":"Shure FP32 ch2."},{"id":"u13_y2e","label":"FP32 IN3","sig":"mic","norm":"free","notes":"Shure FP32 ch3."},{"id":"u148_cmw","label":"SPARE","sig":"line","norm":"free","notes":"Fostex aux return 1 — mono."},{"id":"u155_804","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u156_atz","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u157_1qs","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u158_hcy","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u159_v32","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u160_at3","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u161_gf1","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u22_6uf","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u23_ym7","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u24_spf","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u25_9vd","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u26_kx4","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u27_5fm","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u28_df3","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u29_u11","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u30_rkb","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u31_up7","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u32_8xy","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u33_zf1","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u34_v4g","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u35_517","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u36_wkh","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u37_s1l","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u38_rpi","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u39_wjw","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u40_ksi","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u41_2wy","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u42_kas","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u43_bu4","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u44_ntj","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u45_jbb","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u46_00i","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u47_4vx","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u48_wh3","label":"SPARE","sig":"none","norm":"free","notes":""}],"sec1":"PREAMP INPUTS","sec2":"STAGEBOX INSERTS"}],"name2":"MIC SOURCES + UTILITY"},{"id":"u52_gf6","name":"BAY 2 — LINE LEVEL HIGHWAY · DAW I/O · TAPE MACHINES · SYNTHS","rows":[{"id":"u53_7t5","desc":"TOP — PREAMP OUTS · TAPE OUTS · SYNTHS · HALF-NORMALS ↓","points":[{"id":"u54_n15","label":"JOE 1 OUT","sig":"line","norm":"half","notes":"Joe Meek ch1 out → A16 IN 1."},{"id":"u55_b0e","label":"JOE 2 OUT","sig":"line","norm":"half","notes":"Joe Meek ch2 out → A16 IN 2."},{"id":"u56_azv","label":"SPL L OUT","sig":"line","norm":"half","notes":"SPL ch1 out → A16 IN 3."},{"id":"u57_2ff","label":"SPL R OUT","sig":"line","norm":"half","notes":"SPL ch2 out → A16 IN 4."},{"id":"u58_2qb","label":"710D 1 OUT","sig":"line","norm":"half","notes":"API ch1 out → A16 IN 5."},{"id":"u59_7ce","label":"710D 2 OUT","sig":"line","norm":"half","notes":"API ch2 out → A16 IN 6."},{"id":"u60_oxx","label":"710D 3 OUT","sig":"line","norm":"half","notes":"API ch3 out → A16 IN 7."},{"id":"u61_52p","label":"710D 4 OUT","sig":"line","norm":"half","notes":"API ch4 out → A16 IN 8."},{"id":"u62_xrh","label":"REVOX OUT L","sig":"line","norm":"half","notes":"Revox B77 main out L → A16 IN 9. Tape delay return / master capture."},{"id":"u63_f81","label":"REVOX OUT R","sig":"line","norm":"half","notes":"Revox B77 main out R → A16 IN 10."},{"id":"u64_pe0","label":"FP32 OUT L","sig":"line","norm":"half","notes":"Shure FP32 out L → A16 IN 11."},{"id":"u65_jwc","label":"FP32 OUT R","sig":"line","norm":"half","notes":"Shure FP32 out R → A16 IN 12."},{"id":"u66_b9f","label":"FSTX T1","sig":"line","norm":"free","notes":"Fostex direct tape out ch1 — bypasses internal mixer."},{"id":"u67_svi","label":"FSTX T2","sig":"line","norm":"free","notes":"Fostex direct tape out ch2."},{"id":"u68_gdl","label":"FSTX T3","sig":"line","norm":"free","notes":"Fostex direct tape out ch3."},{"id":"u69_ctz","label":"FSTX T4","sig":"line","norm":"free","notes":"Fostex direct tape out ch4."},{"id":"u70_oh0","label":"FSTX MIX L","sig":"line","norm":"half","notes":"Fostex stereo mix bus L → REVOX IN L. Default bounce chain. Break to split or redirect."},{"id":"u71_un2","label":"FSTX MIX R","sig":"line","norm":"half","notes":"Fostex stereo mix bus R → REVOX IN R."},{"id":"u72_hxf","label":"JUNO L","sig":"line","norm":"free","notes":"Roland Juno-106 out L."},{"id":"u73_8gq","label":"JUNO R","sig":"line","norm":"free","notes":"Roland Juno-106 out R."},{"id":"u74_k0b","label":"RACK L","sig":"line","norm":"free","notes":"Roland rack synth out L."},{"id":"u75_n09","label":"RACK R","sig":"line","norm":"free","notes":"Roland rack synth out R."},{"id":"u76_afd","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u77_efg","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u105_nb3","label":"FSTX AUX SND 1","sig":"line","norm":"half","notes":"Fostex aux send 1 → DYNACD IN. Cassette into tape echo default."},{"id":"u106_mxj","label":"FSTX AUX SND 2","sig":"line","norm":"half","notes":"Fostex aux send 2 → EKDAHL IN. Fostex into spring reverb default."},{"id":"u107_m5q","label":"DYNACD WET","sig":"line","norm":"half","notes":"Dynacord 100% wet out → KP1 IN L."},{"id":"u108_i0l","label":"EKDAHL OUT","sig":"line","norm":"free","notes":"Ekdahl Moisturizer output — mono, wet/dry set by Reverb + Filter Mixture knobs."},{"id":"u109_p76","label":"KP1 OUT L","sig":"line","norm":"free","notes":"Kaoss Pad 1 out L."},{"id":"u110_esy","label":"KP1 OUT R","sig":"line","norm":"free","notes":"Kaoss Pad 1 out R."},{"id":"u111_r96","label":"KP2 OUT L","sig":"line","norm":"free","notes":"Kaoss Pad 2 out L."},{"id":"u112_csk","label":"KP2 OUT R","sig":"line","norm":"free","notes":"Kaoss Pad 2 out R."},{"id":"u113_4o5","label":"A16 OUT 1","sig":"line","norm":"free","notes":""},{"id":"u114_g2w","label":"A16 OUT 2","sig":"line","norm":"free","notes":""},{"id":"u115_qk2","label":"A16 OUT 3","sig":"line","norm":"free","notes":""},{"id":"u116_9qo","label":"A16 OUT 4","sig":"line","norm":"free","notes":""},{"id":"u117_l6j","label":"A16 OUT 5","sig":"line","norm":"free","notes":""},{"id":"u118_wpy","label":"A16 OUT 6","sig":"line","norm":"free","notes":""},{"id":"u119_67h","label":"A16 OUT 7","sig":"line","norm":"free","notes":""},{"id":"u120_ti6","label":"A16 OUT 8","sig":"line","norm":"free","notes":""},{"id":"u129_wlk","label":"ADR CMP OUT","sig":"line","norm":"free","notes":"ADR Vocal Stresser CH2 out — Compex (compressor/limiter/expander) output."},{"id":"u130_wta","label":"ADR EQ OUT","sig":"line","norm":"free","notes":"ADR Vocal Stresser CH1 out — EQ section output, only active when EQ switched to independent mode."},{"id":"u133_4hg","label":"PDL SEND","sig":"inst","norm":"free","notes":"Pedal chain send — instrument level."},{"id":"u134_yla","label":"PAD IN L","sig":"line","norm":"free","notes":"DIY pad box input L — line→mic converter, appears at Bay 1 PAD OUT L."},{"id":"u135_d0z","label":"PAD IN R","sig":"line","norm":"free","notes":"DIY pad box input R."},{"id":"u149_iby","label":"SPARE","sig":"line","norm":"free","notes":"Fostex aux return 2 — mono."},{"id":"u131_x60","label":"SPARE","sig":"inst","norm":"free","notes":"Reamp box 1 — DAW line→inst level for live room amp."},{"id":"u132_sxa","label":"SPARE","sig":"inst","norm":"free","notes":"Reamp box 2."}],"sec1":"PREAMP OUTS + TAPE MACHINES","sec2":"FX SENDS · A16 OUTS · ADR · REAMP"},{"id":"u78_2fr","desc":"BOTTOM — A16 IN 1–16 (cols 1–16) · REVOX IN (cols 17–18) · FSTX IN 1–4","points":[{"id":"u79_qh0","label":"A16 IN 1","sig":"line","norm":"free","notes":"Receives JOE 1 OUT."},{"id":"u80_apm","label":"A16 IN 2","sig":"line","norm":"free","notes":"Receives JOE 2 OUT."},{"id":"u81_vct","label":"A16 IN 3","sig":"line","norm":"free","notes":"Receives SPL L OUT."},{"id":"u82_dig","label":"A16 IN 4","sig":"line","norm":"free","notes":"Receives SPL R OUT."},{"id":"u83_xtb","label":"A16 IN 5","sig":"line","norm":"free","notes":"Receives 710D 1 OUT."},{"id":"u84_dlj","label":"A16 IN 6","sig":"line","norm":"free","notes":"Receives 710D 2 OUT."},{"id":"u85_tnb","label":"A16 IN 7","sig":"line","norm":"free","notes":"Receives 710D 3 OUT."},{"id":"u86_ytm","label":"A16 IN 8","sig":"line","norm":"free","notes":"Receives 710D 4 OUT."},{"id":"u87_tqj","label":"A16 IN 9","sig":"line","norm":"free","notes":"Receives REVOX OUT L."},{"id":"u88_abh","label":"A16 IN 10","sig":"line","norm":"free","notes":"Receives REVOX OUT R."},{"id":"u89_qwt","label":"A16 IN 11","sig":"line","norm":"free","notes":"Receives FP32 OUT L."},{"id":"u90_dxk","label":"A16 IN 12","sig":"line","norm":"free","notes":"Receives FP32 OUT R."},{"id":"u91_y0t","label":"A16 IN 13","sig":"line","norm":"free","notes":"FX return."},{"id":"u92_vz4","label":"A16 IN 14","sig":"line","norm":"free","notes":"FX return."},{"id":"u93_nyy","label":"A16 IN 15","sig":"line","norm":"free","notes":"FX return."},{"id":"u94_n1b","label":"A16 IN 16","sig":"line","norm":"free","notes":"FX return."},{"id":"u95_fyz","label":"REVOX IN L","sig":"line","norm":"free","notes":"Receives FSTX MIX L — default tape bounce target."},{"id":"u96_xec","label":"REVOX IN R","sig":"line","norm":"free","notes":"Receives FSTX MIX R."},{"id":"u97_wgq","label":"FSTX IN 1","sig":"line","norm":"free","notes":"Fostex ch1 — mic/line, armable to tape track 1."},{"id":"u98_o4g","label":"FSTX IN 2","sig":"line","norm":"free","notes":"Fostex ch2 — armable to tape track 2."},{"id":"u99_8q9","label":"FSTX IN 3","sig":"line","norm":"free","notes":"Fostex ch3 — armable to tape track 3."},{"id":"u100_gqf","label":"FSTX IN 4","sig":"line","norm":"free","notes":"Fostex ch4 — armable to tape track 4."},{"id":"u101_0rw","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u102_9pa","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u138_l1w","label":"DYNACD IN","sig":"line","norm":"free","notes":"Receives FSTX AUX SND 1 by half-normal. Dynacord tape echo input."},{"id":"u139_cfb","label":"EKDAHL IN","sig":"line","norm":"free","notes":"Receives FSTX AUX SND 2 by half-normal. Ekdahl spring reverb + filter input."},{"id":"u140_nxe","label":"KP1 IN L","sig":"line","norm":"free","notes":"Receives DYNACD WET by half-normal. Kaoss Pad 1 input L."},{"id":"u141_kbj","label":"KP1 IN R","sig":"line","norm":"free","notes":"Kaoss Pad 1 input R."},{"id":"u142_92s","label":"KP2 IN L","sig":"line","norm":"free","notes":"Kaoss Pad 2 input L."},{"id":"u143_ycs","label":"KP2 IN R","sig":"line","norm":"free","notes":"Kaoss Pad 2 input R."},{"id":"u144_yen","label":"JOE 1 LINE","sig":"line","norm":"free","notes":"Joe Meek ch1 line in — after preamp stage, before compressor."},{"id":"u145_zxr","label":"JOE 2 LINE","sig":"line","norm":"free","notes":"Joe Meek ch2 line in."},{"id":"u146_lt9","label":"ADR CMP IN","sig":"line","norm":"free","notes":"ADR Vocal Stresser CH2 in — Compex input. Main signal path."},{"id":"u147_iny","label":"ADR EQ IN","sig":"line","norm":"free","notes":"ADR Vocal Stresser CH1 in — EQ input, only active when EQ switched to independent mode."},{"id":"u150_wr2","label":"PDL RTN","sig":"inst","norm":"free","notes":"Pedal chain return."},{"id":"u151_0wa","label":"FSTX IN 5","sig":"line","norm":"free","notes":"Fostex ch5 — LINE ONLY, mix bus only. Not armable to tape."},{"id":"u152_2yv","label":"FSTX IN 6","sig":"line","norm":"free","notes":"Fostex ch6 — line + mix bus only."},{"id":"u153_nqp","label":"FSTX IN 7","sig":"line","norm":"free","notes":"Fostex ch7 — line + mix bus only."},{"id":"u154_b0y","label":"FSTX IN 8","sig":"line","norm":"free","notes":"Fostex ch8 — line + mix bus only."},{"id":"u136_75l","label":"HALL SND 1","sig":"line","norm":"free","notes":"Stairhall reverb send — interrupts hardwired A16 OUT 7 path to stairwell amp."},{"id":"u14_m3w","label":"STGBX IN 1","sig":"mic","norm":"free","notes":"Stagebox insert return 1 — patch any stagebox send into a preamp."},{"id":"u15_79j","label":"STGBX IN 2","sig":"mic","norm":"free","notes":"Stagebox insert return 2."},{"id":"u16_oud","label":"STGBX IN 3","sig":"mic","norm":"free","notes":"Stagebox insert return 3."},{"id":"u17_9fk","label":"STGBX IN 4","sig":"mic","norm":"free","notes":"Stagebox insert return 4."},{"id":"u18_prb","label":"STGBX IN 5","sig":"mic","norm":"free","notes":"Stagebox insert return 5."},{"id":"u19_oxr","label":"STGBX IN 6","sig":"mic","norm":"free","notes":"Stagebox insert return 6."},{"id":"u20_7ys","label":"STGBX IN 7","sig":"mic","norm":"free","notes":"Stagebox insert return 7."},{"id":"u21_m7j","label":"STGBX IN 8","sig":"mic","norm":"free","notes":"Stagebox insert return 8."}],"sec1":"APOLLO 16 INPUTS","sec2":"FX DESTINATIONS · JOE LINE · FSTX 5–8"}],"name2":"SYNTHS + SPARE"},{"id":"u103_ufp","name":"BAY 3 — FX SENDS · REAMP · UTILITY · FX RETURNS","rows":[{"id":"u104_8fw","desc":"TOP — FSTX AUX SENDS · DYNACORD WET · EKDAHL OUT · KP OUTS · A16 OUTS · ADR OUTS · REAMP · UTILITY","points":[{"id":"s9900","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9901","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9902","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9903","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9904","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9905","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9906","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9907","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9908","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9909","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9910","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9911","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9912","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9913","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9914","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9915","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9916","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9917","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9918","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9919","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9920","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9921","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9922","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9923","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u97_m8y","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u98_59j","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u99_1cb","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u100_ktj","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u101_okk","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u102_kh9","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u103_4pu","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u104_mf3","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u105_2zl","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u106_po6","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u107_9gv","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u108_g6u","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u109_2ko","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u110_v6e","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u111_uum","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u112_iws","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9000","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9001","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9002","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9003","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9004","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9005","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9006","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"fx9007","label":"SPARE","sig":"none","norm":"free","notes":""}],"sec1":"FX SENDS + OUTS","sec2":"REAMP · ADR · UTILITY"},{"id":"u137_tca","desc":"BOTTOM — DYNACD IN · EKDAHL IN · KP INs · JOE LINE INs · ADR INs · FX RETURNS · FSTX 5–8","points":[{"id":"s9924","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9925","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9926","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9927","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9928","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9929","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9930","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9931","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9932","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9933","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9934","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9935","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9936","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9937","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9938","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9939","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9940","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9941","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9942","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9943","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9944","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9945","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9946","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"s9947","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u113_r32","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u114_k2f","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u115_vc8","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u116_kr3","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u117_i9r","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u118_5yu","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u119_g0a","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u120_0cc","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u121_a0x","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u122_w5t","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u123_fxf","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u124_tt0","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u125_sgw","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u126_kyx","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u127_7q2","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u128_do2","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u129_mlv","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u130_hyv","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u131_484","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u132_foj","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u133_e2j","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u134_ntx","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u135_xdb","label":"SPARE","sig":"none","norm":"free","notes":""},{"id":"u136_s0y","label":"SPARE","sig":"none","norm":"free","notes":""}],"sec1":"FX DESTINATIONS","sec2":"JOE LINE · RTN · FOSTEX 5–8"}],"name2":"REAMP · ADR · UTILITY"}]};}
+// ═══════ STATE ═══════
+let S=null,mSig='none',mNorm='free',eb=null,er=null,ep=null;
+let selected=new Set(),dragSrc=null,brushing=false;
+document.addEventListener('mouseup',()=>{brushing=false;});
+
+const SAVE_KEY='pb';
+const SAVE_VER=19;
+function load(){
+  try{
+    const d=localStorage.getItem(SAVE_KEY);
+    if(d){const p=JSON.parse(d);if(p._v===SAVE_VER){S=p;return;}}
+  }catch(e){}
+  S=buildDefault();
+}
+function save(){S._v=SAVE_VER;localStorage.setItem(SAVE_KEY,JSON.stringify(S));}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+
+function badge(points){
+  const real=points.filter(pt=>pt.label&&pt.label!=='SPARE').length;
+  const total=points.length;
+  let cls,lbl;
+  if(total>MAX){cls='over';lbl=`${total}/${MAX} ▲ OVER`;}
+  else if(real===MAX){cls='ok';lbl=`${real}/${MAX} ✓`;}
+  else{cls='warn';lbl=`${real}/${MAX} · ${total-real} SPARE`;}
+  return`<span class="row-count ${cls}">${lbl}</span>`;
+}
+
+// ═══════ RENDER ═══════
+// Jack unit: width 48px, gap 2px → stride 50px, center at i*50+24
+const JACK_W=48, JACK_GAP=2, JACK_STRIDE=JACK_W+JACK_GAP;
+const SVG_H=24;
+const MID_DIV_W=10; // 6px beam + 2px margins each side — inserted after col 24
+
+function colX(i){
+  // x center of jack at index i, accounting for mid-divider after col 24
+  return i*JACK_STRIDE + JACK_W/2 + (i>=24 ? MID_DIV_W : 0);
+}
+
+function buildNormSVG(points, nCols){
+  const W = nCols * JACK_STRIDE + (nCols > 24 ? MID_DIV_W : 0);
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('width',W);
+  svg.setAttribute('height',SVG_H);
+  svg.setAttribute('aria-hidden','true');
+  svg.style.display='block';
+  svg.style.flexShrink='0';
+
+  points.forEach((pt,i)=>{
+    if(!pt.norm||pt.norm==='free')return;
+    const x=colX(i);
+    const path=document.createElementNS(NS,'path');
+    path.setAttribute('d',`M${x},0 C${x},${SVG_H/2} ${x},${SVG_H/2} ${x},${SVG_H}`);
+    path.setAttribute('class',pt.norm==='full'?'norm-full':'norm-half');
+    svg.appendChild(path);
+  });
+  return svg;
+}
+
+function render(){
+  document.getElementById('studioName').textContent=S.name;
+  let total=0;
+  const baysEl=document.getElementById('bays');
+  baysEl.innerHTML='';
+
+  S.bays.forEach((bay,bi)=>{
+    const el=document.createElement('div');
+    el.className='bay';
+    el.innerHTML=`<div class="bay-header"><span class="bay-id">BAY ${bi+1}</span><input class="bay-title-input" value="${esc(bay.name)}" oninput="S.bays[${bi}].name=this.value;save()"><div class="bay-header-right"><button class="btn danger" onclick="removeBay(${bi})">REMOVE</button></div></div><div class="faceplate"><div class="faceplate-scroll" id="fs${bi}"></div></div>`;
+    baysEl.appendChild(el);
+    const fs=el.querySelector('#fs'+bi);
+
+    bay.rows.forEach((row,ri)=>{
+      // Between rows: label divider + inline norm SVG
+      if(ri>0){
+        const dv=document.createElement('div');
+        dv.className='row-divider';
+        dv.innerHTML='<div class="div-line"></div><div class="div-label">▲ TOP · BOTTOM ▼</div><div class="div-line"></div>';
+        fs.appendChild(dv);
+
+        if(bay.rows.length>=2){
+          // SVG gap: one vertical line per normed point in top row
+          const topPts=bay.rows[0].points;
+          const nCols=Math.max(...bay.rows.map(r=>r.points.length));
+          const normSvg=buildNormSVG(topPts, nCols);
+          fs.appendChild(normSvg);
+        }
+      }
+
+      const sec=document.createElement('div');sec.className='row-section';
+      const meta=document.createElement('div');meta.className='row-meta';
+      meta.innerHTML=`<span class="row-tag">${ri===0?'TOP':'BTM'}</span>${badge(row.points)}`;
+      sec.appendChild(meta);
+
+      const strip=document.createElement('div');strip.className='jack-strip';
+
+      // Section label strip — two editable labels, one per 24-col half, aligned with beam
+      const labelStrip=document.createElement('div');
+      labelStrip.className='section-label-strip';
+      const lb1=document.createElement('input');
+      lb1.className='section-label-input'; lb1.type='text'; lb1.maxLength=48;
+      lb1.placeholder='SECTION 1'; lb1.value=row.sec1||'';
+      lb1.addEventListener('mousedown',e=>e.stopPropagation());
+      lb1.addEventListener('input',()=>{S.bays[bi].rows[ri].sec1=lb1.value;save();});
+      const lbGap=document.createElement('div'); lbGap.className='section-label-gap';
+      const lb2=document.createElement('input');
+      lb2.className='section-label-input'; lb2.type='text'; lb2.maxLength=48;
+      lb2.placeholder='SECTION 2'; lb2.value=row.sec2||'';
+      lb2.addEventListener('mousedown',e=>e.stopPropagation());
+      lb2.addEventListener('input',()=>{S.bays[bi].rows[ri].sec2=lb2.value;save();});
+      labelStrip.appendChild(lb1); labelStrip.appendChild(lbGap); labelStrip.appendChild(lb2);
+      sec.appendChild(labelStrip);
+      row.points.forEach((pt,pi)=>{
+        total++;
+        const key=`${bi}-${ri}-${pi}`;
+        const nc=pt.norm==='full'?'n-full':pt.norm==='half'?'n-half':'n-free';
+        const sc=pt.sig&&pt.sig!=='none'?`<div class="jack-sig sig-${pt.sig}"></div>`:'';
+        const isSp=!pt.label||pt.label==='SPARE';
+        const u=document.createElement('div');
+        u.className='jack-unit'+(selected.has(key)?' selected':'')+(isSp?' is-spare':'');
+        u.dataset.bi=bi;u.dataset.ri=ri;u.dataset.pi=pi;
+        u.draggable=true;
+        u.title=pt.notes?`${pt.label} — ${pt.notes}`:pt.label;
+        u.innerHTML=`<div class="jack ${nc}"><div class="jack-num">${pi+1}</div>${sc}<div class="jack-hole"></div><div class="jack-bar"></div></div><div class="jack-label">${esc(pt.label)}</div>`;
+        u.addEventListener('mousedown',e=>{
+          if(e.button!==0)return;
+          if(e.target.tagName==='INPUT')return;
+          if(e.shiftKey){
+            // shift: toggle this jack into/out of selection
+            toggleSel(key,u);
+            brushing=true;
+            e.preventDefault();
+          } else if(selected.has(key)){
+            // clicking an already-selected jack: keep selection intact for dragging
+            brushing=false; // don't brush-wipe the selection
+          } else {
+            // clicking an unselected jack: start fresh selection
+            clearSel();
+            addSel(key,u);
+            brushing=true;
+            e.preventDefault();
+          }
+        });
+        u.addEventListener('mouseover',e=>{
+          if(!brushing||e.buttons!==1)return;
+          addSel(key,u);
+        });
+        u.addEventListener('dblclick',e=>{
+          clearSel();openModal(bi,ri,pi);
+        });
+        u.addEventListener('dragstart',e=>{
+          if(!selected.has(key)){clearSel();addSel(key,u);}
+          dragSrc={bi,ri,pi};e.dataTransfer.effectAllowed='move';
+          setTimeout(()=>u.classList.add('dragging'),0);
+        });
+        u.addEventListener('dragend',()=>{u.classList.remove('dragging');document.querySelectorAll('.jack-unit').forEach(x=>x.classList.remove('drag-over'));dragSrc=null;});
+        u.addEventListener('dragover',e=>{e.preventDefault();document.querySelectorAll('.jack-unit').forEach(x=>x.classList.remove('drag-over'));u.classList.add('drag-over');});
+        u.addEventListener('drop',e=>{
+          e.preventDefault();u.classList.remove('drag-over');if(!dragSrc)return;
+          const db=+u.dataset.bi,dr=+u.dataset.ri,dp=+u.dataset.pi;
+          selected.size>0?swapSelTo(db,dr,dp):swap(dragSrc.bi,dragSrc.ri,dragSrc.pi,db,dr,dp);
+        });
+        strip.appendChild(u);
+        if(pi===23){
+          const div=document.createElement('div');
+          div.className='jack-mid-divider';
+          strip.appendChild(div);
+        }
+      });
+      sec.appendChild(strip);
+      fs.appendChild(sec);
+    });
+  });
+
+  document.getElementById('ptCount').textContent=total;
+  updateSelBar();
+}
+
+
+// ═══════ SELECT ═══════
+function addSel(key,el){selected.add(key);el.classList.add('selected');updateSelBar();}
+function toggleSel(key,el){selected.has(key)?(selected.delete(key),el.classList.remove('selected')):(selected.add(key),el.classList.add('selected'));updateSelBar();}
+function clearSel(){selected.clear();document.querySelectorAll('.jack-unit.selected').forEach(x=>x.classList.remove('selected'));updateSelBar();}
+function updateSelBar(){const bar=document.getElementById('selBar');selected.size>0?(bar.classList.add('visible'),document.getElementById('selCount').textContent=selected.size+' selected'):bar.classList.remove('visible');}
+
+// ═══════ DRAG ═══════
+function swap(abi,ari,api,dbi,dri,dpi){const s=S.bays[abi].rows[ari].points,d=S.bays[dbi].rows[dri].points;[s[api],d[dpi]]=[d[dpi],s[api]];save();render();}
+function swapSelTo(dbi,dri,dpi){
+  // Sort selected keys by position
+  const keys=Array.from(selected).sort((a,b)=>{
+    const[ab,ar,ap]=a.split('-').map(Number),[bb,br,bp]=b.split('-').map(Number);
+    return ab!==bb?ab-bb:ar!==br?ar-br:ap-bp;
+  });
+  const n=keys.length;
+  // Collect selected points and their locations
+  const selItems=keys.map(k=>{const[bi,ri,pi]=k.split('-').map(Number);return{bi,ri,pi,pt:S.bays[bi].rows[ri].points[pi]};});
+  // Collect destination points (same count, starting at drop target)
+  const dstRow=S.bays[dbi].rows[dri].points;
+  const dstItems=[];
+  for(let i=0;i<n;i++){
+    const dp=dpi+i;
+    if(dp<dstRow.length) dstItems.push({bi:dbi,ri:dri,pi:dp,pt:dstRow[dp]});
+  }
+  // Do the swap: put dst pts at sel positions, sel pts at dst positions
+  // First snapshot both sides to avoid stomping mid-swap
+  const selPts=selItems.map(x=>x.pt);
+  const dstPts=dstItems.map(x=>x.pt);
+  selItems.forEach((loc,i)=>{S.bays[loc.bi].rows[loc.ri].points[loc.pi]=dstPts[i]||{id:uid(),label:'SPARE',sig:'none',norm:'free',notes:''};});
+  dstItems.forEach((loc,i)=>{S.bays[loc.bi].rows[loc.ri].points[loc.pi]=selPts[i];});
+  selected.clear();save();render();
+}
+function moveSelLeft(){Array.from(selected).sort((a,b)=>+a.split('-')[2]-+b.split('-')[2]).forEach(k=>{const[bi,ri,pi]=k.split('-').map(Number);if(pi>0){const r=S.bays[bi].rows[ri].points;[r[pi],r[pi-1]]=[r[pi-1],r[pi]];}});save();render();}
+function moveSelRight(){Array.from(selected).sort((a,b)=>+b.split('-')[2]-+a.split('-')[2]).forEach(k=>{const[bi,ri,pi]=k.split('-').map(Number);const r=S.bays[bi].rows[ri].points;if(pi<r.length-1)[r[pi],r[pi+1]]=[r[pi+1],r[pi]];});save();render();}
+
+// ═══════ MODAL ═══════
+function openModal(bi,ri,pi){
+  eb=bi;er=ri;ep=pi;
+  const pt=S.bays[bi].rows[ri].points[pi];
+  document.getElementById('mHead').textContent=`B${bi+1} · ${ri===0?'TOP':'BTM'} · COL ${pi+1} — ${pt.label}`;
+  document.getElementById('mLabel').value=pt.label;
+  document.getElementById('mNotes').value=pt.notes||'';
+  mSig=pt.sig||'none';mNorm=pt.norm||'free';syncPills();
+  document.getElementById('overlay').classList.add('open');
+  setTimeout(()=>document.getElementById('mLabel').select(),50);
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');eb=er=ep=null;}
+function savePoint(){if(eb===null)return;const pt=S.bays[eb].rows[er].points[ep];pt.label=document.getElementById('mLabel').value.toUpperCase()||'SPARE';pt.notes=document.getElementById('mNotes').value;pt.sig=mSig;pt.norm=mNorm;save();render();closeModal();}
+function pick(el){el.dataset.g==='sig'?mSig=el.dataset.v:mNorm=el.dataset.v;syncPills();}
+function syncPills(){
+  document.querySelectorAll('.pill[data-g=sig]').forEach(pl=>{pl.className='pill'+(pl.dataset.v===mSig?' on-'+mSig:'');});
+  document.querySelectorAll('.pill[data-g=norm]').forEach(pl=>{pl.className='pill'+(pl.dataset.v===mNorm?' on-'+mNorm:'');});
+}
+
+// ═══════ BAY MGMT ═══════
+function addBay(){S.bays.push({id:uid(),name:'NEW BAY',rows:[{id:uid(),desc:'TOP ROW',points:sp(24)},{id:uid(),desc:'BOTTOM ROW',points:sp(24)}]});save();render();}
+function removeBay(bi){if(!confirm(`Remove Bay ${bi+1}?`))return;S.bays.splice(bi,1);save();render();}
+function editName(){const n=prompt('Studio name:',S.name);if(n!==null){S.name=n.toUpperCase();save();render();}}
+function resetLayout(){if(!confirm('Reset to default layout? Current layout will be lost.'))return;S=buildDefault();save();render();}
+function exportData(){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='patchbay_layout.json';a.click();}
+function importData(){const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=e=>{const r=new FileReader();r.onload=ev=>{try{S=JSON.parse(ev.target.result);save();render();}catch(e){alert('Invalid JSON.');}};r.readAsText(e.target.files[0]);};i.click();}
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();clearSel();}
+  if(e.key==='Enter'&&document.getElementById('overlay').classList.contains('open')&&document.activeElement.tagName!=='TEXTAREA')savePoint();
+});
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target===document.getElementById('overlay'))closeModal();});
+document.getElementById('bays').addEventListener('mousedown',e=>{
+  // Clear selection when clicking on background, not on a jack or input
+  if(!e.target.closest('.jack-unit')&&!e.target.closest('input')&&!e.target.closest('button')){
+    clearSel();
+  }
+});
+
+// ═══════ THEMES ═══════
+const THEMES={'':{id:'tb-amber'},'t-green':{id:'tb-green'},'t-blue':{id:'tb-blue'},'t-tape':{id:'tb-tape'},'t-paper':{id:'tb-paper'}};
+function setTheme(t){
+  document.body.className=t;
+  localStorage.setItem('pb-theme',t);
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById(THEMES[t]?.id);
+  if(btn)btn.classList.add('active');
+}
+(function(){const t=localStorage.getItem('pb-theme')||'';setTheme(t);})();
+
+load();render();
+</script>
+</body>
+</html>
