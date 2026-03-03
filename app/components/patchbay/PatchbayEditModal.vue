@@ -10,6 +10,7 @@ const target = computed(() => {
 })
 
 const label = ref('')
+const shorthand = ref('')
 const sig = ref<SignalType>('none')
 const norm = ref<NormalType>('free')
 const notes = ref('')
@@ -20,6 +21,7 @@ watch(
     if (!t || !store.layout) return
     const pt = store.layout.bays[t.bi].rows[t.ri].points[t.pi]
     label.value = pt.label
+    shorthand.value = pt.shorthand
     sig.value = pt.sig
     norm.value = pt.norm
     notes.value = pt.notes ?? ''
@@ -36,7 +38,8 @@ function save() {
   const t = store.editTarget
   if (!t) return
   store.updatePoint(t.bi, t.ri, t.pi, {
-    label: label.value.toUpperCase() || 'SPARE',
+    label: label.value,
+    shorthand: shorthand.value.toUpperCase() || 'SPARE',
     sig: sig.value,
     norm: norm.value,
     notes: notes.value,
@@ -57,7 +60,7 @@ const normOptions: NormalType[] = ['full', 'half', 'free']
 const modalTitle = computed(() => {
   if (!target.value) return 'EDIT POINT'
   const { bi, ri, pi, point } = target.value
-  return `B${bi + 1} · ${ri === 0 ? 'TOP' : 'BTM'} · COL ${pi + 1} — ${point.label}`
+  return `B${bi + 1} · ${ri === 0 ? 'TOP' : 'BTM'} · COL ${pi + 1} — ${point.shorthand}`
 })
 </script>
 
@@ -75,11 +78,18 @@ const modalTitle = computed(() => {
         </template>
 
         <div class="flex flex-col gap-3">
-          <UFormField label="Label">
+          <UFormField label="Label (full name)">
             <UInput
               v-model="label"
-              maxlength="14"
+              placeholder="e.g. Stagebox Channel 01"
+            />
+          </UFormField>
+          <UFormField label="Shorthand (max 8 chars)">
+            <UInput
+              v-model="shorthand"
+              maxlength="8"
               class="uppercase"
+              placeholder="e.g. STGBX 01"
             />
           </UFormField>
           <UFormField label="Signal Type">

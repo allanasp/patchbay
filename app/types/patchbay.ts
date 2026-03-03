@@ -4,17 +4,38 @@ export type PatchbayTheme = '' | 't-green' | 't-blue' | 't-tape' | 't-paper'
 
 export interface PatchPoint {
   id: string
-  label: string
+  label: string       // Full name (e.g. "Stagebox Channel 01")
+  shorthand: string   // Max 8 chars, shown on jack (e.g. "STGBX 01")
   sig: SignalType
   norm: NormalType
   notes: string
 }
 
+export interface PatchGroup {
+  id: string
+  from: number    // 0-based pin index (inclusive)
+  to: number      // 0-based pin index (inclusive)
+  label: string
+  color: string   // hex color
+}
+
+export const GROUP_PALETTE = [
+  '#e0820a', // amber
+  '#2a8ab8', // blue
+  '#cc4444', // red
+  '#88cc44', // green
+  '#cc88ff', // purple
+  '#44aacc', // cyan
+  '#cc8822', // orange
+  '#aa4488', // magenta
+]
+
 export interface PatchRow {
   id: string
   desc?: string
-  sec1?: string
-  sec2?: string
+  sec1?: string   // deprecated, migrate to groups
+  sec2?: string   // deprecated, migrate to groups
+  groups?: PatchGroup[]
   points: PatchPoint[]
 }
 

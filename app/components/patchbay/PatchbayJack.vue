@@ -14,7 +14,16 @@ const { addSel, toggleSel, clearSel } = usePatchbaySelection()
 const { onDragStart, onDragEnd, onDrop } = usePatchbayDragDrop()
 
 const isSelected = computed(() => store.isSelected(props.keyStr))
-const isSpare = computed(() => !props.point.label || props.point.label === 'SPARE')
+const isSpare = computed(() => !props.point.shorthand || props.point.shorthand === 'SPARE')
+const isHoveredPartner = computed(() => store.hoveredPartnerKey === props.keyStr)
+const isHoveredSelf = computed(() => store.hoveredJack === props.keyStr)
+const isSearchDimmed = computed(() => {
+  const q = store.searchQuery.trim().toLowerCase()
+  if (!q) return false
+  return !props.point.shorthand.toLowerCase().includes(q)
+    && !props.point.label.toLowerCase().includes(q)
+    && !(props.point.notes?.toLowerCase().includes(q))
+})
 const normClass = computed(() => {
   if (props.point.norm === 'full') return 'n-full'
   if (props.point.norm === 'half') return 'n-half'
@@ -74,7 +83,15 @@ function handleDrop(e: DragEvent) {
   onDrop(props.bi, props.ri, props.pi)
 }
 
-const title = computed(() => props.point.notes ? `${props.point.label} — ${props.point.notes}` : props.point.label)
+function onMouseEnter() {
+  store.setHoveredJack(props.keyStr)
+}
+
+function onMouseLeave() {
+  if (store.hoveredJack === props.keyStr) {
+    store.setHoveredJack(null)
+  }
+}
 </script>
 
 <template>
@@ -83,14 +100,18 @@ const title = computed(() => props.point.notes ? `${props.point.label} — ${pro
     :data-ri="ri"
     :data-pi="pi"
     draggable="true"
-    class="flex cursor-grab flex-col items-center gap-0.5 w-12 shrink-0 rounded-sm p-0.5 transition-colors active:cursor-grabbing"
+    class="jack-unit flex cursor-grab flex-col items-center gap-0.5 w-12 shrink-0 rounded-sm p-0.5 transition-all duration-150 active:cursor-grabbing"
     :class="[
       isSelected ? 'bg-[color:rgba(224,130,10,0.18)]' : 'hover:bg-black/5',
-      isSpare ? 'opacity-60' : '',
+      isSpare && !isHoveredPartner ? 'opacity-60' : '',
+      isHoveredPartner ? 'jack-partner-highlight' : '',
+      isHoveredSelf ? 'jack-self-hover' : '',
+      isSearchDimmed ? 'opacity-15 pointer-events-none' : '',
     ]"
-    :title="title"
     @mousedown="onClick"
     @mouseover="onMouseOver"
+    @mouseenter="onMouseEnter"
+    @mouseleave="onMouseLeave"
     @dblclick="onDblClick"
     @dragstart="handleDragStart"
     @dragend="handleDragEnd"
@@ -131,7 +152,7 @@ const title = computed(() => props.point.notes ? `${props.point.label} — ${pro
       class="max-w-12 text-center text-[7px] font-medium uppercase leading-tight break-all"
       :style="{ color: 'var(--pb-label)' }"
     >
-      {{ point.label }}
+      {{ point.shorthand }}
     </div>
   </div>
 </template>

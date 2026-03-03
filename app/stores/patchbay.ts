@@ -1,5 +1,5 @@
-import type { PatchPoint, PatchbayLayout, PatchBay, SelectionKey, DragSource } from '~/types/patchbay'
-import { MAX_POINTS } from '~/types/patchbay'
+import type { PatchPoint, PatchGroup, PatchbayLayout, PatchBay, SelectionKey, DragSource } from '~/types/patchbay'
+import { MAX_POINTS, MID_DIVIDER, GROUP_PALETTE } from '~/types/patchbay'
 
 let _uid = 0
 function uid() {
@@ -7,7 +7,7 @@ function uid() {
 }
 
 function sparePoint(): PatchPoint {
-  return { id: uid(), label: 'SPARE', sig: 'none', norm: 'free', notes: '' }
+  return { id: uid(), label: '', shorthand: 'SPARE', sig: 'none', norm: 'free', notes: '' }
 }
 
 function sparePoints(n: number): PatchPoint[] {
@@ -30,9 +30,28 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   const editTarget = ref<{ bi: number; ri: number; pi: number } | null>(null)
   const editModalOpen = ref(false)
 
+  // Hover state (task 1: highlight mapping)
+  const hoveredJack = ref<string | null>(null)
+
+  function setHoveredJack(key: string | null) {
+    hoveredJack.value = key
+  }
+
+  const hoveredPartnerKey = computed(() => {
+    if (!hoveredJack.value || !layout.value) return null
+    const [bi, ri, pi] = hoveredJack.value.split('-').map(Number)
+    const partnerRi = ri === 0 ? 1 : 0
+    const bay = layout.value.bays[bi]
+    if (!bay || !bay.rows[partnerRi] || !bay.rows[partnerRi].points[pi]) return null
+    return `${bi}-${partnerRi}-${pi}`
+  })
+
+  // Search/filter (task 4)
+  const searchQuery = ref('')
+
   let saveDebounce: ReturnType<typeof setTimeout> | null = null
   const SAVE_DELAY = 500
-  const LAYOUT_VERSION = 19
+  const LAYOUT_VERSION = 20
 
   const totalPoints = computed(() => {
     if (!layout.value) return 0
@@ -57,6 +76,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
 
       if (data) {
         layout.value = data.data as PatchbayLayout
+        migrateLayout(layout.value)
         layoutId.value = data.id
         theme.value = data.theme || ''
         if (data.theme) {
@@ -67,6 +87,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
         const res = await fetch('/default-layout.json')
         const defaultLayout = (await res.json()) as PatchbayLayout
         layout.value = defaultLayout
+        migrateLayout(layout.value)
         const { data: inserted, error: insertErr } = await supabase
           .from('layouts')
           .insert({
@@ -157,7 +178,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     const pt = layout.value.bays[bi].rows[ri].points[pi]
     if (!pt) return
     Object.assign(pt, patch)
-    if (patch.label !== undefined && !patch.label) pt.label = 'SPARE'
+    if (patch.shorthand !== undefined && !patch.shorthand) pt.shorthand = 'SPARE'
     scheduleSave()
   }
 
@@ -297,6 +318,77 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     scheduleSave()
   }
 
+  // Migrate old sec1/sec2 to groups
+  function migrateRowGroups(row: import('~/types/patchbay').PatchRow) {
+    if (row.groups && row.groups.length > 0) return
+    row.groups = []
+    const mid = Math.min(MID_DIVIDER, row.points.length)
+    if (row.sec1) {
+      row.groups.push({ id: uid(), from: 0, to: mid - 1, label: row.sec1, color: GROUP_PALETTE[0] })
+    }
+    if (row.sec2 && row.points.length > mid) {
+      row.groups.push({ id: uid(), from: mid, to: row.points.length - 1, label: row.sec2, color: GROUP_PALETTE[1] })
+    }
+  }
+
+  function migrateLayout(l: PatchbayLayout) {
+    l.bays.forEach(bay => {
+      bay.rows.forEach(row => {
+        // Migrate label → shorthand for v19 data
+        row.points.forEach(pt => {
+          if (!('shorthand' in pt) || !(pt as any).shorthand) {
+            (pt as any).shorthand = (pt as any).label || 'SPARE'
+            if (!(pt as any).label || (pt as any).label === (pt as any).shorthand) {
+              (pt as any).label = ''
+            }
+          }
+        })
+        migrateRowGroups(row)
+      })
+    })
+  }
+
+  // Group management
+  function addGroup(bi: number, ri: number, group: Omit<PatchGroup, 'id'>) {
+    if (!layout.value) return
+    const row = layout.value.bays[bi].rows[ri]
+    if (!row.groups) row.groups = []
+    row.groups.push({ ...group, id: uid() })
+    row.groups.sort((a, b) => a.from - b.from)
+    scheduleSave()
+  }
+
+  function updateGroup(bi: number, ri: number, groupId: string, patch: Partial<Omit<PatchGroup, 'id'>>) {
+    if (!layout.value) return
+    const row = layout.value.bays[bi].rows[ri]
+    const g = row.groups?.find(g => g.id === groupId)
+    if (!g) return
+    Object.assign(g, patch)
+    row.groups!.sort((a, b) => a.from - b.from)
+    scheduleSave()
+  }
+
+  function removeGroup(bi: number, ri: number, groupId: string) {
+    if (!layout.value) return
+    const row = layout.value.bays[bi].rows[ri]
+    if (!row.groups) return
+    row.groups = row.groups.filter(g => g.id !== groupId)
+    scheduleSave()
+  }
+
+  // Get the single selected point (for inline edit / trace)
+  const singleSelectedPoint = computed(() => {
+    if (selected.value.size !== 1 || !layout.value) return null
+    const key = Array.from(selected.value)[0]
+    const [bi, ri, pi] = key.split('-').map(Number)
+    const bay = layout.value.bays[bi]
+    if (!bay || !bay.rows[ri] || !bay.rows[ri].points[pi]) return null
+    const point = bay.rows[ri].points[pi]
+    const partnerRi = ri === 0 ? 1 : 0
+    const partner = bay.rows[partnerRi]?.points[pi] ?? null
+    return { bi, ri, pi, point, partner, partnerRi, bayName: bay.name }
+  })
+
   return {
     layout,
     layoutId,
@@ -309,13 +401,21 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     dragSource,
     editTarget,
     editModalOpen,
+    hoveredJack,
+    hoveredPartnerKey,
+    searchQuery,
     totalPoints,
     selectionCount,
+    singleSelectedPoint,
     loadLayout,
     saveLayout,
+    setHoveredJack,
     updateLayoutName,
     updateBayName,
     updateRowSection,
+    addGroup,
+    updateGroup,
+    removeGroup,
     updatePoint,
     swapPoints,
     swapSelectionTo,

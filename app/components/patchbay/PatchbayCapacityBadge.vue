@@ -2,11 +2,11 @@
 import { MAX_POINTS } from '~/types/patchbay'
 
 const props = defineProps<{
-  points: { label?: string }[]
+  points: { shorthand?: string }[]
 }>()
 
 const badgeState = computed(() => {
-  const real = props.points.filter(pt => pt.label && pt.label !== 'SPARE').length
+  const real = props.points.filter(pt => pt.shorthand && pt.shorthand !== 'SPARE').length
   const total = props.points.length
   if (total > MAX_POINTS) {
     return { cls: 'over', label: `${total}/${MAX_POINTS} ▲ OVER`, color: 'var(--pb-red)' }

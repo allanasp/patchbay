@@ -66,6 +66,7 @@ function onBaysMousedown(e: MouseEvent) {
       />
     </div>
     <PatchbaySelectionBar />
+    <PatchbayHoverCard />
     <PatchbayEditModal />
   </template>
 </template>
