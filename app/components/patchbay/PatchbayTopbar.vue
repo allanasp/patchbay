@@ -29,13 +29,24 @@ async function handleImport(e: Event) {
   }
   input.value = ''
 }
+
+const menuItems = computed(() => [
+  [
+    { label: 'Export JSON', icon: 'i-heroicons-arrow-down-tray', click: () => store.exportJson() },
+    { label: 'Import JSON', icon: 'i-heroicons-arrow-up-tray', click: openImport },
+  ],
+  [
+    { label: 'Reset to default', icon: 'i-heroicons-arrow-path', color: 'error' as const, click: () => store.resetToDefault() },
+  ],
+])
 </script>
 
 <template>
   <div
-    class="mb-4 flex items-center gap-3.5 border-b pb-3"
+    class="mb-4 flex items-center gap-3 border-b pb-3"
     :style="{ borderColor: 'var(--pb-border)' }"
   >
+    <!-- Layout name -->
     <div
       v-if="!isEditing"
       class="cursor-pointer text-sm font-semibold uppercase tracking-[0.18em] hover:opacity-75"
@@ -53,15 +64,40 @@ async function handleImport(e: Event) {
       @blur="commitEdit"
       @keydown.enter="commitEdit"
     >
+
+    <!-- Point count -->
     <span
       class="text-[9px] tracking-[0.12em]"
       :style="{ color: 'var(--pb-text-dim)' }"
     >
       {{ store.totalPoints }} POINTS
     </span>
-    <div class="ml-auto flex items-center gap-1">
+
+    <!-- Search (task 4) -->
+    <div class="relative ml-2">
+      <input
+        v-model="store.searchQuery"
+        type="text"
+        placeholder="Search..."
+        class="h-6 w-36 rounded border bg-transparent px-2 text-[9px] uppercase tracking-wider outline-none transition-all placeholder:normal-case placeholder:tracking-normal focus:w-48 focus:border-[var(--pb-full)]"
+        :style="{ borderColor: 'var(--pb-border)', color: 'var(--pb-text)' }"
+      >
+      <button
+        v-if="store.searchQuery"
+        class="absolute right-1 top-1/2 -translate-y-1/2 text-[9px] opacity-50 hover:opacity-100"
+        :style="{ color: 'var(--pb-text)' }"
+        @click="store.searchQuery = ''"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Spacer -->
+    <div class="ml-auto flex items-center gap-1.5">
       <PatchbayThemeSwitcher />
     </div>
+
+    <!-- Add bay -->
     <UButton
       variant="outline"
       size="xs"
@@ -70,14 +106,17 @@ async function handleImport(e: Event) {
     >
       + BAY
     </UButton>
-    <UButton
-      variant="outline"
-      size="xs"
-      class="uppercase tracking-wider"
-      @click="store.exportJson"
-    >
-      EXPORT JSON
-    </UButton>
+
+    <!-- Overflow menu -->
+    <UDropdownMenu :items="menuItems">
+      <UButton
+        variant="outline"
+        size="xs"
+        icon="i-heroicons-ellipsis-horizontal"
+      />
+    </UDropdownMenu>
+
+    <!-- Hidden file input for import -->
     <input
       ref="fileInputRef"
       type="file"
@@ -85,23 +124,8 @@ async function handleImport(e: Event) {
       class="hidden"
       @change="handleImport"
     >
-    <UButton
-      variant="outline"
-      size="xs"
-      class="uppercase tracking-wider"
-      @click="openImport"
-    >
-      IMPORT JSON
-    </UButton>
-    <UButton
-      variant="outline"
-      size="xs"
-      color="red"
-      class="uppercase tracking-wider"
-      @click="store.resetToDefault"
-    >
-      RESET
-    </UButton>
+
+    <!-- Save status -->
     <span
       v-if="store.saving"
       class="text-[9px]"

@@ -17,6 +17,7 @@ const nCols = computed(() => Math.max(...props.bay.rows.map(r => r.points.length
         v-if="ri > 0 && bay.rows.length >= 2"
         :points="bay.rows[0].points"
         :n-cols="nCols"
+        :bi="bi"
       />
       <PatchbayRow
         :row="row"

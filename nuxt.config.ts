@@ -1,4 +1,9 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { config as loadEnv } from 'dotenv'
+
+// Load .env before config is evaluated (ensures SUPABASE_* are available)
+loadEnv()
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
@@ -12,8 +17,8 @@ export default defineNuxtConfig({
   ],
 
   supabase: {
-    url: process.env.SUPABASE_URL,
-    key: process.env.SUPABASE_KEY,
+    url: process.env.SUPABASE_URL ?? process.env.NUXT_PUBLIC_SUPABASE_URL,
+    key: process.env.SUPABASE_KEY ?? process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.NUXT_PUBLIC_SUPABASE_KEY ?? process.env.NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     redirectOptions: {
       login: '/login',
       callback: '/auth/callback',

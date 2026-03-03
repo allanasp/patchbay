@@ -20,9 +20,9 @@ const props = defineProps<{
       </span>
       <PatchbayCapacityBadge :points="row.points" />
     </div>
-    <PatchbaySectionLabels
-      :sec1="row.sec1 || ''"
-      :sec2="row.sec2 || ''"
+    <PatchbayGroupBar
+      :groups="row.groups ?? []"
+      :point-count="row.points.length"
       :bi="bi"
       :ri="ri"
     />

@@ -147,3 +147,26 @@ body.t-paper {
   border-color: var(--pb-full) !important;
   box-shadow: 0 0 0 2px var(--pb-full), inset 0 2px 5px rgba(0, 0, 0, 0.9) !important;
 }
+
+/* Hover partner highlight (task 1) */
+.jack-partner-highlight {
+  opacity: 1 !important;
+}
+.jack-partner-highlight .jack-inner {
+  border-color: var(--pb-half) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--pb-half) 50%, transparent),
+    0 0 8px color-mix(in srgb, var(--pb-half) 30%, transparent),
+    inset 0 2px 5px rgba(0, 0, 0, 0.9) !important;
+}
+.jack-self-hover .jack-inner {
+  border-color: color-mix(in srgb, var(--pb-full) 60%, transparent) !important;
+}
+
+/* NormSvg hover highlight */
+.norm-path-highlight {
+  stroke: var(--pb-full) !important;
+  stroke-width: 2.5 !important;
+  stroke-dasharray: none !important;
+  animation: none !important;
+  filter: drop-shadow(0 0 4px var(--pb-full));
+}
