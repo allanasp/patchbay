@@ -3,12 +3,13 @@ import type { ViewMode } from '~/types/patchbay'
 import { parseKey, pointKey } from '~/stores/patchbay'
 
 const store = usePatchbayStore()
+const { t, locale } = useI18n()
 
-const tabs: { value: ViewMode, label: string }[] = [
-  { value: 'panel', label: 'Panel' },
-  { value: 'devices', label: 'Udstyr' },
-  { value: 'print', label: 'Print' },
-]
+const tabs = computed<{ value: ViewMode, label: string }[]>(() => [
+  { value: 'panel', label: t('view.panel') },
+  { value: 'devices', label: t('view.devices') },
+  { value: 'print', label: t('view.print') },
+])
 
 /* Below this width each bay is drawn as two halves of 24, and the details become a sheet from the bottom */
 const narrow = ref(false)
@@ -47,13 +48,19 @@ function onKeyDown(e: KeyboardEvent) {
   })
 }
 
-/* The view lives in the address, so #udstyr and #print can be linked to and survive a reload */
-const hashes: Record<ViewMode, string> = { panel: '', devices: '#udstyr', print: '#print' }
+/* The view lives in the address, so #udstyr (#devices in English) and #print can be linked to and survive a reload */
+const hashesByLocale: Record<string, Record<ViewMode, string>> = {
+  da: { panel: '', devices: '#udstyr', print: '#print' },
+  en: { panel: '', devices: '#devices', print: '#print' },
+}
+const hashes = computed(() => hashesByLocale[locale.value] ?? hashesByLocale.da!)
 
 const route = useRoute()
 
+/* Either language's hash opens the view, so shared links work across languages */
 function viewFromHash(hash: string) {
-  const found = (Object.keys(hashes) as ViewMode[]).find(v => hashes[v] && hashes[v] === hash)
+  const found = Object.values(hashesByLocale)
+    .flatMap(map => (Object.keys(map) as ViewMode[]).filter(v => map[v] && map[v] === hash))[0]
   store.view = found ?? 'panel'
 }
 
@@ -63,7 +70,7 @@ function onHashChange() {
 }
 
 watch(() => store.view, (v) => {
-  history.replaceState(null, '', hashes[v] || location.pathname + location.search)
+  history.replaceState(null, '', hashes.value[v] || location.pathname + location.search)
 })
 
 onMounted(() => {
@@ -84,23 +91,23 @@ onUnmounted(() => {
 
 <template>
   <div v-if="store.loading" class="view__loading">
-    Henter patchbay …
+    {{ t('view.loading') }}
   </div>
   <div v-else-if="store.layout" class="view">
     <PatchbayTopbar class="no-print" />
 
-    <nav class="view__tabs no-print" role="tablist" aria-label="Visning">
+    <nav class="view__tabs no-print" role="tablist" :aria-label="t('view.tabs')">
       <button
-        v-for="t in tabs"
-        :key="t.value"
+        v-for="tab in tabs"
+        :key="tab.value"
         type="button"
         role="tab"
         class="view__tab"
-        :aria-selected="store.view === t.value"
-        @click="store.view = t.value"
+        :aria-selected="store.view === tab.value"
+        @click="store.view = tab.value"
       >
-        {{ t.label }}
-        <span v-if="t.value === 'devices'" class="view__count">{{ store.layout.devices.length }}</span>
+        {{ tab.label }}
+        <span v-if="tab.value === 'devices'" class="view__count">{{ store.layout.devices.length }}</span>
       </button>
     </nav>
 
@@ -114,8 +121,8 @@ onUnmounted(() => {
           :bi="bi"
           :narrow="narrow"
         />
-        <button type="button" class="view__add no-print" @click="store.addBay">
-          + Tilføj bay
+        <button type="button" class="view__add no-print" @click="store.addBay(t('view.newBay'))">
+          {{ t('view.addBay') }}
         </button>
       </div>
       <div class="view__aside" :class="{ 'view__aside--sheet': narrow, 'view__aside--open': narrow && store.selection }">

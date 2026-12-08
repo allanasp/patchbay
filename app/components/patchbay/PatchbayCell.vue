@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PatchPoint, SelectionKey } from '~/types/patchbay'
 import { SIG_LETTER } from '~/types/patchbay'
-import { isSpare, parseKey, posLabel } from '~/stores/patchbay'
+import { isSpare, parseKey } from '~/stores/patchbay'
 
 const props = defineProps<{
   point: PatchPoint
@@ -10,6 +10,7 @@ const props = defineProps<{
   groupStart: boolean
 }>()
 
+const { t } = useI18n()
 const store = usePatchbayStore()
 const dragOver = ref(false)
 
@@ -33,10 +34,11 @@ const dimmed = computed(() => {
 
 const title = computed(() => {
   const [bi, ri, pi] = parseKey(props.pointKey)
-  const sig = { mic: 'mic', line: 'line', inst: 'instrument', cv: 'CV', none: '' }[props.point.sig]
-  const dir = props.point.dir === 'out' ? 'udgang' : props.point.dir === 'in' ? 'indgang' : ''
+  const sig = props.point.sig === 'none' ? '' : t(`devices.cell.sig.${props.point.sig}`)
+  const dir = props.point.dir ? t(`devices.cell.${props.point.dir}`) : ''
+  const pos = t('devices.pos', { bay: bi + 1, row: t(ri === 0 ? 'devices.cell.top' : 'devices.cell.bottom'), n: pi + 1 })
   const name = device.value ? [`${device.value.name} ${props.point.port ?? ''}`.trim(), dir].filter(Boolean).join(', ') : props.point.label
-  return [posLabel(bi, ri, pi), props.point.shorthand, name, sig].filter(Boolean).join('\n')
+  return [pos, props.point.shorthand, name, sig].filter(Boolean).join('\n')
 })
 
 function onClick() {

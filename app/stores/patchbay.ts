@@ -42,10 +42,6 @@ export function inferDir(port: string): PortDir | undefined {
   return undefined
 }
 
-export function posLabel(bi: number, ri: number, pi: number) {
-  return `Bay ${bi + 1} · ${ri === 0 ? 'top' : 'bund'} · ${pi + 1}`
-}
-
 export interface PointLoc {
   bi: number
   ri: number
@@ -279,11 +275,12 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     selectedKey.value = key
   }
 
-  function addBay() {
+  /* The caller passes the name in the visitor's language */
+  function addBay(name = 'NEW BAY') {
     if (!layout.value) return
     const newBay: PatchBay = {
       id: uid(),
-      name: 'NY BAY',
+      name,
       rows: [
         { id: uid(), points: sparePoints(MAX_POINTS) },
         { id: uid(), points: sparePoints(MAX_POINTS) },
@@ -309,8 +306,8 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     if (!layout.value) return null
     const device: Device = {
       id: uid(),
-      name: 'Nyt udstyr',
-      short: 'NY',
+      name: 'New device',
+      short: 'NEW',
       kind: '',
       color: nextColor(),
       notes: '',

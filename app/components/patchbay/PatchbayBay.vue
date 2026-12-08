@@ -9,6 +9,7 @@ const props = defineProps<{
   narrow: boolean
 }>()
 
+const { t } = useI18n()
 const store = usePatchbayStore()
 const confirmRemove = ref(false)
 
@@ -55,10 +56,10 @@ function removeBay() {
 </script>
 
 <template>
-  <section class="bay" :aria-label="`Bay ${bi + 1}`">
+  <section class="bay" :aria-label="t('devices.bay.label', { n: bi + 1 })">
     <div class="bay__head">
       <span class="bay__num">BAY {{ bi + 1 }}</span>
-      <label :for="`bay-name-${bay.id}`" class="sr-only">Navn på bay {{ bi + 1 }}</label>
+      <label :for="`bay-name-${bay.id}`" class="sr-only">{{ t('devices.bay.nameLabel', { n: bi + 1 }) }}</label>
       <input
         :id="`bay-name-${bay.id}`"
         :value="bay.name"
@@ -68,7 +69,7 @@ function removeBay() {
         @input="(e) => store.updateBayName(bi, (e.target as HTMLInputElement).value)"
       >
       <button type="button" class="bay__remove" @click="confirmRemove = true">
-        Fjern
+        {{ t('devices.bay.remove') }}
       </button>
     </div>
 
@@ -78,7 +79,7 @@ function removeBay() {
       </div>
 
       <template v-for="(row, ri) in bay.rows" :key="row.id">
-        <div class="bay__grid bay__row" :style="gridStyle(half.from, half.to)" role="group" :aria-label="ri === 0 ? 'Top' : 'Bund'">
+        <div class="bay__grid bay__row" :style="gridStyle(half.from, half.to)" role="group" :aria-label="ri === 0 ? t('devices.bay.top') : t('devices.bay.bottom')">
           <template v-for="pi in columns(half.from, half.to)" :key="pi">
             <PatchbayCell
               v-if="row.points[pi]"
@@ -104,16 +105,16 @@ function removeBay() {
 
     <GTModal
       :open="confirmRemove"
-      :title="`Fjern bay ${bi + 1}?`"
+      :title="t('devices.bay.confirmTitle', { n: bi + 1 })"
       @update:open="(v: boolean) => (confirmRemove = v)"
     >
-      <p>Alle stik i denne bay forsvinder. Det kan ikke fortrydes.</p>
+      <p>{{ t('devices.bay.confirmText') }}</p>
       <template #footer>
         <GTButton variant="outlined" size="sm" @click="confirmRemove = false">
-          Fortryd
+          {{ t('devices.bay.cancel') }}
         </GTButton>
         <GTButton variant="negative" size="sm" @click="removeBay">
-          Fjern bay
+          {{ t('devices.bay.confirm') }}
         </GTButton>
       </template>
     </GTModal>

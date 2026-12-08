@@ -1,0 +1,110 @@
+{
+  "colors": {
+    "yellow": "Gul",
+    "orange": "Orange",
+    "red": "Rød",
+    "pink": "Pink",
+    "purple": "Lilla",
+    "slate": "Skiferblå",
+    "turquoise": "Turkis",
+    "green": "Grøn",
+    "lime": "Lime",
+    "brown": "Brun",
+    "grey": "Grå",
+    "teal": "Petrol"
+  },
+  "seo": {
+    "title": "Patchbay: kort over studiets patchbay med normaling og print",
+    "description": "Tegn studiets patchbay i browseren: læg udstyr på stikkene, vælg full eller half normal, og print strimler til panelet. Gratis og open source.",
+    "imageAlt": "Et patchbay-panel med farvede stik for hvert stykke udstyr",
+    "learningType": "Interaktivt værktøj",
+    "teaches": "Patchbays, normaling, signalretning og fejlsøgning i et lydstudie"
+  },
+  "topbar": {
+    "nameLabel": "Navn på studiet",
+    "count": "{used} af {total} stik i brug",
+    "searchLabel": "Søg efter stik eller udstyr",
+    "search": "Søg",
+    "saveError": "Kunne ikke gemme i browseren",
+    "saving": "Gemmer …",
+    "saved": "Gemt i din browser",
+    "saveFile": "Gem fil",
+    "openFile": "Åbn fil",
+    "more": "Flere valg",
+    "reportBug": "Meld en fejl",
+    "suggestFeature": "Foreslå en funktion",
+    "reset": "Start forfra med eksemplet",
+    "importError": "Filen kunne ikke læses som et patchbay-layout.",
+    "resetTitle": "Start forfra?",
+    "resetText": "Dine ændringer bliver erstattet af eksempel-studiet. Gem en fil først, hvis du vil beholde dem.",
+    "cancel": "Fortryd",
+    "resetConfirm": "Start forfra"
+  },
+  "view": {
+    "panel": "Panel",
+    "devices": "Udstyr",
+    "print": "Print",
+    "tabs": "Visning",
+    "loading": "Henter patchbay …",
+    "addBay": "+ Tilføj bay",
+    "newBay": "NY BAY"
+  },
+  "page": {
+    "otherLanguage": "English",
+    "intro": "Et kort over studiets patchbays, bygget op om udstyret: hver preamp, båndmaskine og synth har sine ind- og udgange på bestemte stik. Ret det til, så det passer til jeres egen bay, og print strimler til panelet og en oversigt til væggen. Alt bliver gemt i din egen browser.",
+    "about": {
+      "title": "Hvorfor tegne en patchbay?",
+      "p1": "En patchbay samler alle ind- og udgange i studiet ét sted. Hver kolonne har et stik foroven og et forneden, og bag panelet er de ofte forbundet, så signalet løber videre uden et kabel. Det kaldes normaling. Det er smart, indtil man har glemt hvad der sidder hvor.",
+      "p2": "Her kan du se hele signalvejen i mit studie: preamps, båndmaskiner, synths og effekter, og hvilke stik der er normalt forbundne. Vælg et stik, så bliver det stik, det er forbundet med, markeret.",
+      "featuresTitle": "Det kan du",
+      "features": {
+        "devices": "Oprette udstyr og lægge dets ind- og udgange på stikkene",
+        "overview": "Se alt udstyr med de stik, det bruger, og hoppe direkte til et stik",
+        "signal": "Markere signaltypen og vælge full, half eller ingen normaling for hver kolonne",
+        "move": "Flytte stik med træk og slip, pilene eller knapperne",
+        "search": "Søge efter stik, udstyr eller noter",
+        "print": "Printe strimler i de mål, jeres bay har, og ark med oversigt, udstyr, normaler og noter",
+        "share": "Gemme det hele som en fil og dele den med resten af studiet"
+      }
+    },
+    "normals": {
+      "title": "Normaling",
+      "full": "Signalet går fra top til bund. Et kabel i enten top eller bund bryder forbindelsen.",
+      "half": "Et kabel i toppen tager en kopi af signalet. Kun et kabel i bunden bryder forbindelsen.",
+      "freeName": "Ingen",
+      "free": "De to stik har intet med hinanden at gøre."
+    },
+    "source": {
+      "title": "Kildekode",
+      "text": "Nuxt, Pinia og designsystemet Grundtone. Koden ligger åbent på {github}."
+    },
+    "feedback": {
+      "title": "Fejl og idéer",
+      "text": "Har du fundet en fejl eller en idé til noget nyt? {bug} eller {feature} på GitHub.",
+      "bug": "Meld en fejl",
+      "feature": "foreslå en funktion"
+    },
+    "theory": {
+      "title": "Sådan virker en patchbay",
+      "direction": {
+        "title": "Kend retningen",
+        "p1": "Hvert stik er enten en udgang, hvor signalet kommer ud af noget, eller en indgang, hvor det skal ind. Ofte sidder udgangene foroven og indgangene forneden, men det er ikke en regel. Kig efter, før du patcher.",
+        "out": "Udgang",
+        "in": "Indgang",
+        "p2": "Patch altid fra en udgang til en indgang. To indgange sammen giver stilhed, og to udgange sammen kan i værste fald belaste udstyret."
+      },
+      "routing": {
+        "title": "Serie og parallel",
+        "p1": "Et kabel i bunden af en full eller half normal bryder den faste vej, så du kan sætte en kompressor eller en EQ ind i kæden. Patch flere enheder efter hinanden for at koble dem i serie.",
+        "p2": "Et kabel i toppen af en half normal tager en kopi uden at bryde noget. Så går originalen sin vante vej, mens kopien kan bruges til parallel kompression eller en ekstra optagelse. En mult, en række stik der alle er forbundet, deler et signal ud til flere steder på én gang."
+      },
+      "trouble": {
+        "title": "Når lyden forsvinder",
+        "normal": "Sidder der et kabel, der har brudt en normal, du regnede med?",
+        "direction": "Er kablet sat i en udgang i den ene ende og en indgang i den anden?",
+        "power": "Er enheden, du har patchet ind, tændt, og står dens gain og output oppe?",
+        "jack": "Er det det rigtige stik? Vælg det her, så ser du, hvad det er normalt forbundet med."
+      }
+    }
+  }
+}

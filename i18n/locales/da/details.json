@@ -1,0 +1,78 @@
+{
+  "details": {
+    "aria": "Detaljer om det valgte stik",
+    "pos": "Bay {bay} · {row} · {col}",
+    "rowTop": "top",
+    "rowBottom": "bund",
+    "spare": "Ledigt stik",
+    "close": "Luk",
+    "device": "Udstyr",
+    "noDevice": "Intet udstyr",
+    "newDeviceOption": "+ Nyt udstyr …",
+    "newName": "Navn",
+    "newNamePlaceholder": "Fx Neve 1073",
+    "newShort": "Kort navn til strimlen",
+    "newShortPlaceholder": "Fx NEVE",
+    "add": "Tilføj",
+    "cancel": "Fortryd",
+    "colorFor": "Farve for {name}",
+    "port": "Port",
+    "portPlaceholder": "Fx IN 1",
+    "direction": "Retning",
+    "dir": {
+      "out": "Udgang",
+      "in": "Indgang"
+    },
+    "stripText": "Tekst på strimlen",
+    "handWritten": "Skrevet i hånden ·",
+    "useAuto": "Brug {text}",
+    "label": "Fulde navn",
+    "optional": "Valgfrit",
+    "signal": "Signal",
+    "sig": {
+      "mic": "Mic",
+      "line": "Line",
+      "inst": "Inst",
+      "cv": "CV",
+      "none": "Ingen"
+    },
+    "normalIn": "Normaling i kolonne {col}",
+    "normal": "Normaling",
+    "norm": {
+      "full": "Full",
+      "half": "Half",
+      "free": "Ingen"
+    },
+    "normHelp": {
+      "full": "Signalet går fra top til bund. Et kabel i et af stikkene bryder forbindelsen.",
+      "half": "Et kabel i toppen tager en kopi. Kun et kabel i bunden bryder forbindelsen.",
+      "free": "Top og bund har intet med hinanden at gøre."
+    },
+    "goesTo": "Går til",
+    "comesFrom": "Kommer fra",
+    "freeJack": "et ledigt stik",
+    "notes": "Noter",
+    "moveJack": "Flyt stikket",
+    "move": "Flyt",
+    "clearJack": "Ryd stikket",
+    "clearTitle": "Ryd stikket?",
+    "clearBody": "{name} bliver til et ledigt stik. Udstyret bliver ikke slettet.",
+    "clear": "Ryd",
+    "empty": {
+      "title": "Vælg et stik",
+      "body": "Klik på et stik for at se og rette det. Træk et stik oven på et andet for at bytte dem. Farven og teksten viser udstyret, en mørk kant hvor et nyt stykke udstyr begynder, og bogstavet nederst signalet.",
+      "signalTypes": "Signaltyper",
+      "fullNormal": "Full normal",
+      "halfNormal": "Half normal",
+      "stats": "{used} af {total} stik er i brug, fordelt på {count} stykke udstyr. | {used} af {total} stik er i brug, fordelt på {count} stykker udstyr."
+    },
+    "key": {
+      "aria": "Udstyr på panelet",
+      "chipTitle": "{name}: {outs} ud, {ins} ind",
+      "showAll": "Vis alle"
+    },
+    "colorPicker": {
+      "custom": "Anden farve"
+    }
+  }
+}

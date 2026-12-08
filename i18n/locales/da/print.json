@@ -1,0 +1,76 @@
+{
+  "print": {
+    "settings": {
+      "include": "Hvad skal med",
+      "bays": "Bays",
+      "measures": "Strimlernes mål",
+      "split": "Del hver række i to halvdele (1 til 24 og 25 til 48)",
+      "colors": "Farv felterne med udstyrets farve",
+      "length": "En strimmel bliver {length} mm lang.",
+      "tooLong": "Det er for langt til et A4-ark på tværs. Del rækken i to.",
+      "guess": "Målene er et gæt, til du har målt din egen bay. Print prøvestrimlen, læg den på bayen og ret afstanden, til stregerne står over stikkene. Målene bliver gemt med layoutet, så de følger med filen.",
+      "button": "Print",
+      "scaleHint": "Vælg 100 % i printdialogen, ikke «tilpas til siden», ellers passer strimlerne ikke."
+    },
+    "options": {
+      "strips": "Strimler til patchbayen",
+      "calibration": "Prøvestrimmel med lineal",
+      "overview": "Oversigt pr. bay",
+      "devices": "Udstyrsliste",
+      "normals": "Signalveje og normaler",
+      "notes": "Noter"
+    },
+    "fields": {
+      "pitch": "Afstand fra stik til stik",
+      "height": "Højde",
+      "offset": "Kant i hver ende",
+      "midGap": "Ekstra luft ved midten",
+      "fontSize": "Skriftstørrelse"
+    },
+    "bay": "Bay {n}",
+    "calibration": {
+      "title": "Prøvestrimmel",
+      "text": "Linealen skal måle præcis 100 mm. Gør den ikke det, så skalerer printeren. Læg strimlen på bayen: hver streg skal stå midt mellem to stik."
+    },
+    "strips": {
+      "title": "Strimler",
+      "text": "{name} · {date}. Klip langs den yderste streg.",
+      "caption": "Bay {bay} · {row} · {from} til {to}",
+      "top": "top",
+      "bottom": "bund"
+    },
+    "overview": {
+      "top": "Top",
+      "device": "Udstyr",
+      "sig": "Sig.",
+      "normal": "Normal",
+      "bottom": "Bund"
+    },
+    "devices": {
+      "title": "Udstyr",
+      "text": "Placering skrives som bay, række og stik: 2T5 er bay 2, top, stik 5. B er bund.",
+      "device": "Udstyr",
+      "outs": "Udgange",
+      "ins": "Indgange"
+    },
+    "normals": {
+      "title": "Signalveje og normaler",
+      "text": "Full: et kabel i top eller bund bryder forbindelsen. Half: et kabel i toppen tager en kopi, kun bunden bryder.",
+      "none": "Ingen normaler i de valgte bays",
+      "jack": "Stik",
+      "from": "Fra (top)",
+      "to": "Til (bund)",
+      "normal": "Normal"
+    },
+    "notes": {
+      "title": "Noter",
+      "jack": "Stik",
+      "text": "Tekst",
+      "note": "Note"
+    },
+    "norm": {
+      "full": "Full",
+      "half": "Half"
+    }
+  }
+}
