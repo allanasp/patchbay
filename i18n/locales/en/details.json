@@ -1,0 +1,78 @@
+{
+  "details": {
+    "aria": "Details for the selected jack",
+    "pos": "Bay {bay} · {row} · {col}",
+    "rowTop": "top",
+    "rowBottom": "bottom",
+    "spare": "Free jack",
+    "close": "Close",
+    "device": "Device",
+    "noDevice": "No device",
+    "newDeviceOption": "+ New device …",
+    "newName": "Name",
+    "newNamePlaceholder": "E.g. Neve 1073",
+    "newShort": "Short name for the strip",
+    "newShortPlaceholder": "E.g. NEVE",
+    "add": "Add",
+    "cancel": "Cancel",
+    "colorFor": "Colour for {name}",
+    "port": "Port",
+    "portPlaceholder": "E.g. IN 1",
+    "direction": "Direction",
+    "dir": {
+      "out": "Output",
+      "in": "Input"
+    },
+    "stripText": "Strip text",
+    "handWritten": "Typed by hand ·",
+    "useAuto": "Use {text}",
+    "label": "Full name",
+    "optional": "Optional",
+    "signal": "Signal",
+    "sig": {
+      "mic": "Mic",
+      "line": "Line",
+      "inst": "Inst",
+      "cv": "CV",
+      "none": "None"
+    },
+    "normalIn": "Normal in column {col}",
+    "normal": "Normal",
+    "norm": {
+      "full": "Full",
+      "half": "Half",
+      "free": "None"
+    },
+    "normHelp": {
+      "full": "The signal flows from top to bottom. A cable in either jack breaks the connection.",
+      "half": "A cable in the top takes a copy. Only a cable in the bottom breaks the connection.",
+      "free": "Top and bottom are not connected."
+    },
+    "goesTo": "Goes to",
+    "comesFrom": "Comes from",
+    "freeJack": "a free jack",
+    "notes": "Notes",
+    "moveJack": "Move the jack",
+    "move": "Move",
+    "clearJack": "Clear jack",
+    "clearTitle": "Clear the jack?",
+    "clearBody": "{name} becomes a free jack. The device is not deleted.",
+    "clear": "Clear",
+    "empty": {
+      "title": "Pick a jack",
+      "body": "Click a jack to view and edit it. Drag one jack onto another to swap them. Colour and text show the device, a dark edge marks where a new device begins, and the letter at the bottom shows the signal.",
+      "signalTypes": "Signal types",
+      "fullNormal": "Full normal",
+      "halfNormal": "Half normal",
+      "stats": "{used} of {total} jacks in use, across {count} device. | {used} of {total} jacks in use, across {count} devices."
+    },
+    "key": {
+      "aria": "Devices on the panel",
+      "chipTitle": "{name}: {outs} out, {ins} in",
+      "showAll": "Show all"
+    },
+    "colorPicker": {
+      "custom": "Other colour"
+    }
+  }
+}

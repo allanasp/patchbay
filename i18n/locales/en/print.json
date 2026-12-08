@@ -1,0 +1,76 @@
+{
+  "print": {
+    "settings": {
+      "include": "What to print",
+      "bays": "Bays",
+      "measures": "Strip measurements",
+      "split": "Split each row in two halves (1 to 24 and 25 to 48)",
+      "colors": "Colour the cells with the device colour",
+      "length": "A strip will be {length} mm long.",
+      "tooLong": "That is too long for an A4 sheet in landscape. Split the row in two.",
+      "guess": "The measurements are a guess until you have measured your own bay. Print the test strip, lay it on the bay and adjust the spacing until the lines sit over the jacks. The measurements are saved with the layout, so they travel with the file.",
+      "button": "Print",
+      "scaleHint": "Choose 100 % in the print dialog, not “fit to page”, or the strips will not fit."
+    },
+    "options": {
+      "strips": "Strips for the patchbay",
+      "calibration": "Test strip with ruler",
+      "overview": "Overview per bay",
+      "devices": "Device list",
+      "normals": "Signal paths and normals",
+      "notes": "Notes"
+    },
+    "fields": {
+      "pitch": "Jack to jack spacing",
+      "height": "Height",
+      "offset": "Margin at each end",
+      "midGap": "Extra space at the middle",
+      "fontSize": "Font size"
+    },
+    "bay": "Bay {n}",
+    "calibration": {
+      "title": "Test strip",
+      "text": "The ruler must measure exactly 100 mm. If it does not, the printer is scaling. Lay the strip on the bay: each line should sit midway between two jacks."
+    },
+    "strips": {
+      "title": "Strips",
+      "text": "{name} · {date}. Cut along the outer line.",
+      "caption": "Bay {bay} · {row} · {from} to {to}",
+      "top": "top",
+      "bottom": "bottom"
+    },
+    "overview": {
+      "top": "Top",
+      "device": "Device",
+      "sig": "Sig.",
+      "normal": "Normal",
+      "bottom": "Bottom"
+    },
+    "devices": {
+      "title": "Devices",
+      "text": "Positions are written as bay, row and jack: 2T5 is bay 2, top, jack 5. B is bottom.",
+      "device": "Device",
+      "outs": "Outputs",
+      "ins": "Inputs"
+    },
+    "normals": {
+      "title": "Signal paths and normals",
+      "text": "Full: a cable in the top or bottom breaks the connection. Half: a cable in the top takes a copy, only the bottom breaks.",
+      "none": "No normals in the selected bays",
+      "jack": "Jack",
+      "from": "From (top)",
+      "to": "To (bottom)",
+      "normal": "Normal"
+    },
+    "notes": {
+      "title": "Notes",
+      "jack": "Jack",
+      "text": "Text",
+      "note": "Note"
+    },
+    "norm": {
+      "full": "Full",
+      "half": "Half"
+    }
+  }
+}

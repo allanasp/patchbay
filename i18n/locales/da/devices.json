@@ -1,0 +1,54 @@
+{
+  "devices": {
+    "intro": "Alt udstyr i studiet med de ind- og udgange, der sidder i patchbayen. Klik på et stik for at finde det på panelet.",
+    "add": "+ Nyt udstyr",
+    "newDevice": "Nyt udstyr",
+    "newShort": "NY",
+    "noMatch": "Intet udstyr passer til søgningen",
+    "none": "Intet udstyr endnu",
+    "close": "Luk",
+    "edit": "Redigér",
+    "name": "Navn",
+    "short": "Kort navn",
+    "kind": "Type",
+    "kindPlaceholder": "Fx preamp",
+    "color": "Farve",
+    "colorFor": "Farve for {name}",
+    "notes": "Noter",
+    "hint": "Ind- og udgange lægger du på panelet: vælg et stik og vælg {name} som udstyr.",
+    "remove": "Slet udstyr",
+    "outputs": "Udgange",
+    "inputs": "Indgange",
+    "noDir": "Uden retning",
+    "notLinked": "Ikke koblet til nogen stik endnu",
+    "unassigned": "Stik uden udstyr",
+    "confirmTitle": "Slet {name}?",
+    "confirmText": "Stikkene beholder deres tekst, men er ikke længere koblet til udstyret.",
+    "cancel": "Fortryd",
+    "delete": "Slet",
+    "pos": "Bay {bay} · {row} · {n}",
+    "bay": {
+      "label": "Bay {n}",
+      "nameLabel": "Navn på bay {n}",
+      "remove": "Fjern",
+      "top": "Top",
+      "bottom": "Bund",
+      "confirmTitle": "Fjern bay {n}?",
+      "confirmText": "Alle stik i denne bay forsvinder. Det kan ikke fortrydes.",
+      "cancel": "Fortryd",
+      "confirm": "Fjern bay"
+    },
+    "cell": {
+      "top": "top",
+      "bottom": "bund",
+      "out": "udgang",
+      "in": "indgang",
+      "sig": {
+        "mic": "mic",
+        "line": "line",
+        "inst": "instrument",
+        "cv": "CV"
+      }
+    }
+  }
+}

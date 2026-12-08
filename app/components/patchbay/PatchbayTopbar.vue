@@ -2,6 +2,7 @@
 interface OverflowMenuItem { label: string, value?: string, danger?: boolean }
 
 const store = usePatchbayStore()
+const { t } = useI18n()
 
 const fileInputRef = ref<HTMLInputElement | null>(null)
 const confirmReset = ref(false)
@@ -25,12 +26,25 @@ async function handleImport(e: Event) {
   input.value = ''
 }
 
-const menuItems: OverflowMenuItem[] = [
-  { label: 'Start forfra med eksemplet', value: 'reset', danger: true },
-]
+/* Bug reports and ideas go to GitHub, where the issue forms live */
+const issueUrls: Record<string, string> = {
+  bug: 'https://github.com/allanasp/patchbay/issues/new?template=fejl.yml',
+  feature: 'https://github.com/allanasp/patchbay/issues/new?template=forslag.yml',
+}
+
+const menuItems = computed<OverflowMenuItem[]>(() => [
+  { label: t('topbar.reportBug'), value: 'bug' },
+  { label: t('topbar.suggestFeature'), value: 'feature' },
+  { label: t('topbar.reset'), value: 'reset', danger: true },
+])
 
 function onMenuSelect(item: OverflowMenuItem) {
-  if (item.value === 'reset') confirmReset.value = true
+  if (item.value === 'reset') {
+    confirmReset.value = true
+    return
+  }
+  const url = item.value ? issueUrls[item.value] : undefined
+  if (url) window.open(url, '_blank', 'noopener')
 }
 
 async function doReset() {
@@ -39,16 +53,16 @@ async function doReset() {
 }
 
 const saveStatus = computed(() => {
-  if (store.saveError) return 'Kunne ikke gemme i browseren'
-  if (store.saving || store.dirty) return 'Gemmer …'
-  return 'Gemt i din browser'
+  if (store.saveError) return t('topbar.saveError')
+  if (store.saving || store.dirty) return t('topbar.saving')
+  return t('topbar.saved')
 })
 </script>
 
 <template>
   <div class="topbar">
     <div class="topbar__name">
-      <label for="layout-name" class="sr-only">Navn på studiet</label>
+      <label for="layout-name" class="sr-only">{{ t('topbar.nameLabel') }}</label>
       <input
         id="layout-name"
         :value="store.layout?.name ?? ''"
@@ -57,16 +71,16 @@ const saveStatus = computed(() => {
         spellcheck="false"
         @input="onNameInput"
       >
-      <span class="topbar__count">{{ store.usedPoints }} af {{ store.totalPoints }} stik i brug</span>
+      <span class="topbar__count">{{ t('topbar.count', { used: store.usedPoints, total: store.totalPoints }) }}</span>
     </div>
 
     <div class="topbar__search">
-      <label for="jack-search" class="sr-only">Søg efter stik eller udstyr</label>
+      <label for="jack-search" class="sr-only">{{ t('topbar.searchLabel') }}</label>
       <input
         id="jack-search"
         v-model="store.searchQuery"
         type="search"
-        placeholder="Søg"
+        :placeholder="t('topbar.search')"
         class="topbar__search-input"
       >
     </div>
@@ -80,12 +94,12 @@ const saveStatus = computed(() => {
         {{ saveStatus }}
       </span>
       <GTButton variant="outlined" size="sm" @click="store.exportJson">
-        Gem fil
+        {{ t('topbar.saveFile') }}
       </GTButton>
       <GTButton variant="outlined" size="sm" @click="fileInputRef?.click()">
-        Åbn fil
+        {{ t('topbar.openFile') }}
       </GTButton>
-      <GTOverflowMenu :items="menuItems" aria-label="Flere valg" @select="onMenuSelect" />
+      <GTOverflowMenu :items="menuItems" :aria-label="t('topbar.more')" @select="onMenuSelect" />
     </div>
 
     <input
@@ -97,17 +111,17 @@ const saveStatus = computed(() => {
     >
 
     <p v-if="importError" class="topbar__error" role="alert">
-      Filen kunne ikke læses som et patchbay-layout.
+      {{ t('topbar.importError') }}
     </p>
 
-    <GTModal :open="confirmReset" title="Start forfra?" @update:open="(v: boolean) => (confirmReset = v)">
-      <p>Dine ændringer bliver erstattet af eksempel-studiet. Gem en fil først, hvis du vil beholde dem.</p>
+    <GTModal :open="confirmReset" :title="t('topbar.resetTitle')" @update:open="(v: boolean) => (confirmReset = v)">
+      <p>{{ t('topbar.resetText') }}</p>
       <template #footer>
         <GTButton variant="outlined" size="sm" @click="confirmReset = false">
-          Fortryd
+          {{ t('topbar.cancel') }}
         </GTButton>
         <GTButton variant="negative" size="sm" @click="doReset">
-          Start forfra
+          {{ t('topbar.resetConfirm') }}
         </GTButton>
       </template>
     </GTModal>

@@ -2,7 +2,6 @@ import tailwindcss from '@tailwindcss/vite'
 import { createTheme } from '@grundtone/core'
 
 const siteUrl = 'https://patchbay.allanasp.dk'
-const description = 'Tegn dit studies patchbay: navngiv hvert stik, vis signaltype og normaling, og flyt rundt med træk og slip. Gemmes i din browser.'
 
 /* Same night, ink and one blue as the other Lab projects. Always dark, so light gets the same tokens */
 const labTokens = {
@@ -46,9 +45,22 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
   /* Static prerender of the page; the editor itself renders on the client (ClientOnly) */
-  nitro: { prerender: { routes: ['/'] } },
+  nitro: { prerender: { routes: ['/', '/en'] } },
 
-  modules: ['@grundtone/nuxt', '@pinia/nuxt', '@nuxt/eslint'],
+  modules: ['@grundtone/nuxt', '@pinia/nuxt', '@nuxt/eslint', '@nuxtjs/i18n'],
+
+  /* Danish at /, English at /en. Each component has its own message file per language */
+  i18n: {
+    baseUrl: siteUrl,
+    defaultLocale: 'da',
+    strategy: 'prefix_except_default',
+    detectBrowserLanguage: false,
+    langDir: 'locales/',
+    locales: [
+      { code: 'da', language: 'da-DK', name: 'Dansk', files: ['da/common.json', 'da/details.json', 'da/devices.json', 'da/print.json'] },
+      { code: 'en', language: 'en-US', name: 'English', files: ['en/common.json', 'en/details.json', 'en/devices.json', 'en/print.json'] },
+    ],
+  },
 
   grundtone: {
     /* Spread into plain objects to match the module's option type */
@@ -69,22 +81,13 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'da' },
-      title: 'Patchbay',
+      /* Title, description, canonical, hreflang and Open Graph are set per language in pages/index.vue */
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: description },
         { name: 'theme-color', content: '#0a0a09' },
         { name: 'color-scheme', content: 'dark' },
-        { property: 'og:type', content: 'website' },
-        { property: 'og:title', content: 'Patchbay' },
-        { property: 'og:description', content: description },
-        { property: 'og:url', content: siteUrl },
-        { property: 'og:image', content: `${siteUrl}/og.png` },
-        { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
-        { rel: 'canonical', href: siteUrl },
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
         { rel: 'manifest', href: '/site.webmanifest' },

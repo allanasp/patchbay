@@ -1,0 +1,110 @@
+{
+  "colors": {
+    "yellow": "Yellow",
+    "orange": "Orange",
+    "red": "Red",
+    "pink": "Pink",
+    "purple": "Purple",
+    "slate": "Slate blue",
+    "turquoise": "Turquoise",
+    "green": "Green",
+    "lime": "Lime",
+    "brown": "Brown",
+    "grey": "Grey",
+    "teal": "Teal"
+  },
+  "seo": {
+    "title": "Patchbay: map your studio patchbay, normals and label strips",
+    "description": "Map your studio patchbay in the browser: put each device on its jacks, set full or half normals, and print label strips for the panel. Free and open source.",
+    "imageAlt": "A patchbay panel with coloured jacks for each piece of gear",
+    "learningType": "Interactive tool",
+    "teaches": "Patchbays, normalling, signal direction and troubleshooting in a recording studio"
+  },
+  "topbar": {
+    "nameLabel": "Studio name",
+    "count": "{used} of {total} jacks in use",
+    "searchLabel": "Search jacks or devices",
+    "search": "Search",
+    "saveError": "Could not save in the browser",
+    "saving": "Saving …",
+    "saved": "Saved in your browser",
+    "saveFile": "Save file",
+    "openFile": "Open file",
+    "more": "More options",
+    "reportBug": "Report a bug",
+    "suggestFeature": "Suggest a feature",
+    "reset": "Start over with the example",
+    "importError": "The file could not be read as a patchbay layout.",
+    "resetTitle": "Start over?",
+    "resetText": "Your changes will be replaced by the example studio. Save a file first if you want to keep them.",
+    "cancel": "Cancel",
+    "resetConfirm": "Start over"
+  },
+  "view": {
+    "panel": "Panel",
+    "devices": "Devices",
+    "print": "Print",
+    "tabs": "View",
+    "loading": "Loading patchbay …",
+    "addBay": "+ Add bay",
+    "newBay": "NEW BAY"
+  },
+  "page": {
+    "otherLanguage": "Dansk",
+    "intro": "A map of the studio's patchbays, built around the gear: every preamp, tape machine and synth has its inputs and outputs on fixed jacks. Adjust it to fit your own bay, and print label strips for the panel and an overview for the wall. Everything is saved in your own browser.",
+    "about": {
+      "title": "Why draw a patchbay?",
+      "p1": "A patchbay gathers every input and output in the studio in one place. Each column has a jack on top and one below, and behind the panel they are often connected, so the signal flows on without a cable. That is called normalling. It is clever, until you forget what goes where.",
+      "p2": "Here you can see the whole signal path in my studio: preamps, tape machines, synths and effects, and which jacks are normalled. Pick a jack and the jack it is connected to lights up.",
+      "featuresTitle": "What you can do",
+      "features": {
+        "devices": "Add devices and put their inputs and outputs on the jacks",
+        "overview": "See every device with the jacks it uses, and jump straight to a jack",
+        "signal": "Mark the signal type and choose full, half or no normal for each column",
+        "move": "Move jacks with drag and drop, the arrow keys or the buttons",
+        "search": "Search jacks, devices or notes",
+        "print": "Print label strips to your bay's measurements, and sheets with an overview, devices, normals and notes",
+        "share": "Save it all as a file and share it with the rest of the studio"
+      }
+    },
+    "normals": {
+      "title": "Normalling",
+      "full": "The signal flows from top to bottom. A cable in either the top or the bottom jack breaks the connection.",
+      "half": "A cable in the top jack takes a copy of the signal. Only a cable in the bottom jack breaks the connection.",
+      "freeName": "None",
+      "free": "The two jacks have nothing to do with each other."
+    },
+    "source": {
+      "title": "Source code",
+      "text": "Nuxt, Pinia and the Grundtone design system. The code is open on {github}."
+    },
+    "feedback": {
+      "title": "Bugs and ideas",
+      "text": "Found a bug or have an idea for something new? {bug} or {feature} on GitHub.",
+      "bug": "Report a bug",
+      "feature": "suggest a feature"
+    },
+    "theory": {
+      "title": "How a patchbay works",
+      "direction": {
+        "title": "Know the direction",
+        "p1": "Every jack is either an output, where the signal comes out of something, or an input, where it goes in. Outputs often sit on top and inputs below, but that is not a rule. Check before you patch.",
+        "out": "Output",
+        "in": "Input",
+        "p2": "Always patch from an output to an input. Two inputs together give silence, and two outputs together can at worst strain the gear."
+      },
+      "routing": {
+        "title": "Series and parallel",
+        "p1": "A cable in the bottom of a full or half normal breaks the fixed path, so you can insert a compressor or an EQ into the chain. Patch several units one after another to chain them in series.",
+        "p2": "A cable in the top of a half normal takes a copy without breaking anything. The original keeps its usual path, while the copy can feed parallel compression or an extra recording. A mult, a row of jacks that are all connected, splits one signal out to several places at once."
+      },
+      "trouble": {
+        "title": "When the sound disappears",
+        "normal": "Is there a cable that has broken a normal you were counting on?",
+        "direction": "Is the cable in an output at one end and an input at the other?",
+        "power": "Is the unit you patched in switched on, with its gain and output up?",
+        "jack": "Is it the right jack? Pick it here to see what it is normalled to."
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 /* The colour key above the panel: one chip per device in the order they sit on the bays.
    Clicking one lights its jacks and fades the rest */
 const store = usePatchbayStore()
+const { t } = useI18n()
 
 const devices = computed(() => {
   const seen = new Set<string>()
@@ -33,7 +34,7 @@ function toggle(id: string) {
 
 <template>
   <div class="key">
-    <ul class="key__list" aria-label="Udstyr på panelet">
+    <ul class="key__list" :aria-label="t('details.key.aria')">
       <li v-for="d in devices" :key="d.id">
         <button
           type="button"
@@ -41,7 +42,7 @@ function toggle(id: string) {
           :class="{ 'key__chip--off': store.focusDevice && store.focusDevice !== d.id }"
           :style="{ '--dev': d.color, '--tint': d.tint }"
           :aria-pressed="store.focusDevice === d.id"
-          :title="`${d.name}: ${d.outs} ud, ${d.ins} ind`"
+          :title="t('details.key.chipTitle', { name: d.name, outs: d.outs, ins: d.ins })"
           @click="toggle(d.id)"
         >
           {{ d.short }}
@@ -49,10 +50,10 @@ function toggle(id: string) {
       </li>
     </ul>
     <p class="key__dirs">
-      <span><PatchbayDirMark dir="out" /> Udgang</span>
-      <span><PatchbayDirMark dir="in" /> Indgang</span>
+      <span><PatchbayDirMark dir="out" /> {{ t('details.dir.out') }}</span>
+      <span><PatchbayDirMark dir="in" /> {{ t('details.dir.in') }}</span>
       <button v-if="store.focusDevice" type="button" class="pb-link" @click="store.focusDevice = null">
-        Vis alle
+        {{ t('details.key.showAll') }}
       </button>
     </p>
   </div>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DEVICE_COLOR_NAMES, DEVICE_PALETTE } from '~/types/patchbay'
+import { DEVICE_COLOR_KEYS, DEVICE_PALETTE } from '~/types/patchbay'
 
 /* The palette as swatches, plus the browser's own picker for any other colour */
 const props = defineProps<{
@@ -11,7 +11,14 @@ const emit = defineEmits<{
   'update:modelValue': [value: string]
 }>()
 
+const { t } = useI18n()
+
 const custom = computed(() => !DEVICE_PALETTE.includes(props.modelValue))
+
+function colorName(c: string) {
+  const key = DEVICE_COLOR_KEYS[c]
+  return key ? t(`colors.${key}`) : c
+}
 </script>
 
 <template>
@@ -22,13 +29,13 @@ const custom = computed(() => !DEVICE_PALETTE.includes(props.modelValue))
       type="button"
       class="picker__swatch"
       :style="{ background: c }"
-      :aria-label="DEVICE_COLOR_NAMES[c] ?? c"
-      :title="DEVICE_COLOR_NAMES[c] ?? c"
+      :aria-label="colorName(c)"
+      :title="colorName(c)"
       :aria-pressed="modelValue === c"
       @click="emit('update:modelValue', c)"
     />
     <label class="picker__swatch picker__custom" :class="{ 'picker__custom--on': custom }" :style="{ background: custom ? modelValue : undefined }">
-      <span class="sr-only">Anden farve</span>
+      <span class="sr-only">{{ t('details.colorPicker.custom') }}</span>
       <input
         type="color"
         :value="modelValue"

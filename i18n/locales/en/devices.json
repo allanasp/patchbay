@@ -1,0 +1,54 @@
+{
+  "devices": {
+    "intro": "All the equipment in the studio with the inputs and outputs wired to the patchbay. Click a jack to find it on the panel.",
+    "add": "+ New device",
+    "newDevice": "New device",
+    "newShort": "NEW",
+    "noMatch": "No devices match the search",
+    "none": "No devices yet",
+    "close": "Close",
+    "edit": "Edit",
+    "name": "Name",
+    "short": "Short name",
+    "kind": "Type",
+    "kindPlaceholder": "E.g. preamp",
+    "color": "Colour",
+    "colorFor": "Colour for {name}",
+    "notes": "Notes",
+    "hint": "You add inputs and outputs on the panel: pick a jack and choose {name} as its device.",
+    "remove": "Delete device",
+    "outputs": "Outputs",
+    "inputs": "Inputs",
+    "noDir": "No direction",
+    "notLinked": "Not linked to any jacks yet",
+    "unassigned": "Jacks without a device",
+    "confirmTitle": "Delete {name}?",
+    "confirmText": "The jacks keep their text but are no longer linked to the device.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "pos": "Bay {bay} · {row} · {n}",
+    "bay": {
+      "label": "Bay {n}",
+      "nameLabel": "Name of bay {n}",
+      "remove": "Remove",
+      "top": "Top",
+      "bottom": "Bottom",
+      "confirmTitle": "Remove bay {n}?",
+      "confirmText": "All jacks in this bay will be removed. This cannot be undone.",
+      "cancel": "Cancel",
+      "confirm": "Remove bay"
+    },
+    "cell": {
+      "top": "top",
+      "bottom": "bottom",
+      "out": "output",
+      "in": "input",
+      "sig": {
+        "mic": "mic",
+        "line": "line",
+        "inst": "instrument",
+        "cv": "CV"
+      }
+    }
+  }
+}

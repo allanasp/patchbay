@@ -1,38 +1,26 @@
 <script setup lang="ts">
 import type { NormalType, PortDir, SignalType } from '~/types/patchbay'
 import { SIG_LETTER } from '~/types/patchbay'
-import { autoShorthand, isSpare, pointKey, posLabel } from '~/stores/patchbay'
+import { autoShorthand, isSpare, pointKey } from '~/stores/patchbay'
 
 const store = usePatchbayStore()
+const { t, locale } = useI18n()
 const sel = computed(() => store.selection)
 
-const sigOptions: { value: SignalType, label: string }[] = [
-  { value: 'mic', label: 'Mic' },
-  { value: 'line', label: 'Line' },
-  { value: 'inst', label: 'Inst' },
-  { value: 'cv', label: 'CV' },
-  { value: 'none', label: 'Ingen' },
-]
+const SIGNALS: SignalType[] = ['mic', 'line', 'inst', 'cv', 'none']
+const NORMALS: NormalType[] = ['full', 'half', 'free']
+const DIRS: PortDir[] = ['out', 'in']
 
-const normOptions: { value: NormalType, label: string }[] = [
-  { value: 'full', label: 'Full' },
-  { value: 'half', label: 'Half' },
-  { value: 'free', label: 'Ingen' },
-]
+const sigOptions = computed(() => SIGNALS.map(value => ({ value, label: t(`details.sig.${value}`) })))
+const normOptions = computed(() => NORMALS.map(value => ({ value, label: t(`details.norm.${value}`) })))
+const dirOptions = computed(() => DIRS.map(value => ({ value, label: t(`details.dir.${value}`) })))
 
-const dirOptions: { value: PortDir, label: string }[] = [
-  { value: 'out', label: 'Udgang' },
-  { value: 'in', label: 'Indgang' },
-]
-
-const normHelp: Record<NormalType, string> = {
-  full: 'Signalet går fra top til bund. Et kabel i et af stikkene bryder forbindelsen.',
-  half: 'Et kabel i toppen tager en kopi. Kun et kabel i bunden bryder forbindelsen.',
-  free: 'Top og bund har intet med hinanden at gøre.',
+function posText(bi: number, ri: number, pi: number) {
+  return t('details.pos', { bay: bi + 1, row: ri === 0 ? t('details.rowTop') : t('details.rowBottom'), col: pi + 1 })
 }
 
 const devices = computed(() =>
-  [...(store.layout?.devices ?? [])].sort((a, b) => a.name.localeCompare(b.name, 'da')),
+  [...(store.layout?.devices ?? [])].sort((a, b) => a.name.localeCompare(b.name, locale.value)),
 )
 
 /* New device, typed right here so you do not have to leave the jack */
@@ -81,7 +69,7 @@ const autoText = computed(() => sel.value ? autoShorthand(sel.value.device, sel.
 
 const partnerText = computed(() => {
   const p = sel.value?.partner
-  if (!p || isSpare(p)) return 'et ledigt stik'
+  if (!p || isSpare(p)) return t('details.freeJack')
   return p.shorthand
 })
 
@@ -96,12 +84,12 @@ function clearJack() {
 </script>
 
 <template>
-  <aside class="details" aria-label="Detaljer om det valgte stik">
+  <aside class="details" :aria-label="t('details.aria')">
     <template v-if="sel">
       <header class="details__head">
         <div>
-          <p class="details__pos">{{ posLabel(sel.bi, sel.ri, sel.pi) }}</p>
-          <p v-if="isSpare(sel.point)" class="details__strip">Ledigt stik</p>
+          <p class="details__pos">{{ posText(sel.bi, sel.ri, sel.pi) }}</p>
+          <p v-if="isSpare(sel.point)" class="details__strip">{{ t('details.spare') }}</p>
           <template v-else>
             <span class="pb-tag details__tag">{{ sel.point.shorthand }}</span>
             <p v-if="sel.device" class="details__strip">
@@ -109,67 +97,67 @@ function clearJack() {
             </p>
           </template>
         </div>
-        <button type="button" class="details__close" aria-label="Luk" @click="store.select(null)">
+        <button type="button" class="details__close" :aria-label="t('details.close')" @click="store.select(null)">
           <PatchbayIcon name="x" />
         </button>
       </header>
 
       <div class="details__body">
         <div class="details__field">
-          <label class="pb-label" for="d-device">Udstyr</label>
+          <label class="pb-label" for="d-device">{{ t('details.device') }}</label>
           <select
             id="d-device"
             class="pb-field"
             :value="sel.point.deviceId ?? ''"
             @change="onDevice"
           >
-            <option value="">Intet udstyr</option>
+            <option value="">{{ t('details.noDevice') }}</option>
             <option v-for="d in devices" :key="d.id" :value="d.id">
               {{ d.name }} ({{ d.short }})
             </option>
-            <option value="__new">+ Nyt udstyr …</option>
+            <option value="__new">{{ t('details.newDeviceOption') }}</option>
           </select>
         </div>
 
         <form v-if="creating" class="details__new" @submit.prevent="createDevice">
           <div class="details__field">
-            <label class="pb-label" for="d-new-name">Navn</label>
-            <input id="d-new-name" v-model="newName" class="pb-field" placeholder="Fx Neve 1073" @blur="suggestShort">
+            <label class="pb-label" for="d-new-name">{{ t('details.newName') }}</label>
+            <input id="d-new-name" v-model="newName" class="pb-field" :placeholder="t('details.newNamePlaceholder')" @blur="suggestShort">
           </div>
           <div class="details__field">
-            <label class="pb-label" for="d-new-short">Kort navn til strimlen</label>
-            <input id="d-new-short" v-model="newShort" class="pb-field" maxlength="8" placeholder="Fx NEVE">
+            <label class="pb-label" for="d-new-short">{{ t('details.newShort') }}</label>
+            <input id="d-new-short" v-model="newShort" class="pb-field" maxlength="8" :placeholder="t('details.newShortPlaceholder')">
           </div>
           <div class="details__row">
-            <GTButton type="submit" size="sm">Tilføj</GTButton>
-            <GTButton variant="outlined" size="sm" @click="creating = false">Fortryd</GTButton>
+            <GTButton type="submit" size="sm">{{ t('details.add') }}</GTButton>
+            <GTButton variant="outlined" size="sm" @click="creating = false">{{ t('details.cancel') }}</GTButton>
           </div>
         </form>
 
         <template v-if="sel.device">
           <div class="details__field">
-            <span class="pb-label">Farve for {{ sel.device.name }}</span>
+            <span class="pb-label">{{ t('details.colorFor', { name: sel.device.name }) }}</span>
             <PatchbayColorPicker
               :model-value="sel.device.color"
-              :label="`Farve for ${sel.device.name}`"
+              :label="t('details.colorFor', { name: sel.device.name })"
               @update:model-value="(c: string) => sel && sel.device && store.updateDevice(sel.device.id, { color: c })"
             />
           </div>
           <div class="details__pair">
             <div class="details__field">
-              <label class="pb-label" for="d-port">Port</label>
+              <label class="pb-label" for="d-port">{{ t('details.port') }}</label>
               <input
                 id="d-port"
                 class="pb-field"
                 :value="sel.point.port ?? ''"
-                placeholder="Fx IN 1"
+                :placeholder="t('details.portPlaceholder')"
                 spellcheck="false"
                 @input="(e) => update('port', e)"
               >
             </div>
             <div class="details__field">
-              <span class="pb-label">Retning</span>
-              <div class="pb-seg" role="group" aria-label="Retning">
+              <span class="pb-label">{{ t('details.direction') }}</span>
+              <div class="pb-seg" role="group" :aria-label="t('details.direction')">
                 <button
                   v-for="d in dirOptions"
                   :key="d.value"
@@ -185,7 +173,7 @@ function clearJack() {
         </template>
 
         <div class="details__field">
-          <label class="pb-label" for="d-short">Tekst på strimlen</label>
+          <label class="pb-label" for="d-short">{{ t('details.stripText') }}</label>
           <input
             id="d-short"
             class="pb-field details__mono"
@@ -196,27 +184,27 @@ function clearJack() {
             @input="(e) => update('shorthand', e)"
           >
           <p v-if="sel.device && sel.point.shorthand !== autoText" class="details__hint">
-            Skrevet i hånden ·
+            {{ t('details.handWritten') }}
             <button type="button" class="pb-link" @click="store.updatePoint(sel.key, { shorthand: autoText })">
-              Brug {{ autoText }}
+              {{ t('details.useAuto', { text: autoText }) }}
             </button>
           </p>
         </div>
 
         <div class="details__field">
-          <label class="pb-label" for="d-label">Fulde navn</label>
+          <label class="pb-label" for="d-label">{{ t('details.label') }}</label>
           <input
             id="d-label"
             class="pb-field"
             :value="sel.point.label"
-            placeholder="Valgfrit"
+            :placeholder="t('details.optional')"
             @input="(e) => update('label', e)"
           >
         </div>
 
         <div class="details__field">
-          <span class="pb-label">Signal</span>
-          <div class="pb-seg" role="group" aria-label="Signal">
+          <span class="pb-label">{{ t('details.signal') }}</span>
+          <div class="pb-seg" role="group" :aria-label="t('details.signal')">
             <button
               v-for="s in sigOptions"
               :key="s.value"
@@ -231,8 +219,8 @@ function clearJack() {
         </div>
 
         <div class="details__field">
-          <span class="pb-label">Normaling i kolonne {{ sel.pi + 1 }}</span>
-          <div class="pb-seg" role="group" aria-label="Normaling">
+          <span class="pb-label">{{ t('details.normalIn', { col: sel.pi + 1 }) }}</span>
+          <div class="pb-seg" role="group" :aria-label="t('details.normal')">
             <button
               v-for="n in normOptions"
               :key="n.value"
@@ -244,16 +232,16 @@ function clearJack() {
             </button>
           </div>
           <p class="details__hint">
-            {{ normHelp[sel.norm] }}
+            {{ t(`details.normHelp.${sel.norm}`) }}
             <template v-if="sel.norm !== 'free'">
-              {{ sel.ri === 0 ? 'Går til' : 'Kommer fra' }}
+              {{ sel.ri === 0 ? t('details.goesTo') : t('details.comesFrom') }}
               <button type="button" class="pb-link" @click="store.select(partnerKey)">{{ partnerText }}</button>.
             </template>
           </p>
         </div>
 
         <div class="details__field">
-          <label class="pb-label" for="d-notes">Noter</label>
+          <label class="pb-label" for="d-notes">{{ t('details.notes') }}</label>
           <textarea
             id="d-notes"
             class="pb-field"
@@ -264,12 +252,12 @@ function clearJack() {
         </div>
 
         <div class="details__actions">
-          <div class="pb-seg" role="group" aria-label="Flyt stikket">
+          <div class="pb-seg" role="group" :aria-label="t('details.moveJack')">
             <button type="button" :disabled="sel.pi === 0" @click="store.moveSelected(-1)">
-              <PatchbayIcon name="chevron-left" /> Flyt
+              <PatchbayIcon name="chevron-left" /> {{ t('details.move') }}
             </button>
             <button type="button" @click="store.moveSelected(1)">
-              Flyt <PatchbayIcon name="chevron-right" />
+              {{ t('details.move') }} <PatchbayIcon name="chevron-right" />
             </button>
           </div>
           <button
@@ -278,38 +266,34 @@ function clearJack() {
             class="details__clear"
             @click="confirmClear = true"
           >
-            Ryd stikket
+            {{ t('details.clearJack') }}
           </button>
         </div>
       </div>
 
-      <GTModal :open="confirmClear" title="Ryd stikket?" @update:open="(v: boolean) => (confirmClear = v)">
-        <p>{{ sel.point.shorthand }} bliver til et ledigt stik. Udstyret bliver ikke slettet.</p>
+      <GTModal :open="confirmClear" :title="t('details.clearTitle')" @update:open="(v: boolean) => (confirmClear = v)">
+        <p>{{ t('details.clearBody', { name: sel.point.shorthand }) }}</p>
         <template #footer>
-          <GTButton variant="outlined" size="sm" @click="confirmClear = false">Fortryd</GTButton>
-          <GTButton variant="negative" size="sm" @click="clearJack">Ryd</GTButton>
+          <GTButton variant="outlined" size="sm" @click="confirmClear = false">{{ t('details.cancel') }}</GTButton>
+          <GTButton variant="negative" size="sm" @click="clearJack">{{ t('details.clear') }}</GTButton>
         </template>
       </GTModal>
     </template>
 
     <div v-else class="details__empty">
-      <p class="details__title">Vælg et stik</p>
-      <p>
-        Klik på et stik for at se og rette det. Træk et stik oven på et andet for at bytte dem.
-        Farven og teksten viser udstyret, en mørk kant hvor et nyt stykke udstyr begynder, og bogstavet nederst signalet.
-      </p>
-      <ul class="details__legend" aria-label="Signaltyper">
+      <p class="details__title">{{ t('details.empty.title') }}</p>
+      <p>{{ t('details.empty.body') }}</p>
+      <ul class="details__legend" :aria-label="t('details.empty.signalTypes')">
         <li v-for="s in sigOptions.slice(0, 4)" :key="s.value">
           <span class="details__sig">{{ SIG_LETTER[s.value] }}</span> {{ s.label }}
         </li>
       </ul>
-      <ul class="details__legend" aria-label="Normaling">
-        <li><span class="details__line" /> Full normal</li>
-        <li><span class="details__line details__line--half" /> Half normal</li>
+      <ul class="details__legend" :aria-label="t('details.normal')">
+        <li><span class="details__line" /> {{ t('details.empty.fullNormal') }}</li>
+        <li><span class="details__line details__line--half" /> {{ t('details.empty.halfNormal') }}</li>
       </ul>
       <p class="details__stats">
-        {{ store.usedPoints }} af {{ store.totalPoints }} stik er i brug, fordelt på
-        {{ store.layout?.devices.length ?? 0 }} stykker udstyr.
+        {{ t('details.empty.stats', { used: store.usedPoints, total: store.totalPoints, count: store.layout?.devices.length ?? 0 }, store.layout?.devices.length ?? 0) }}
       </p>
     </div>
   </aside>

@@ -5,6 +5,7 @@ import type { PointLoc } from '~/stores/patchbay'
 import { isSpare } from '~/stores/patchbay'
 
 const store = usePatchbayStore()
+const { t, locale } = useI18n()
 const s = computed(() => store.strip)
 
 /* What goes on paper. Kept for the visit only; the strip measurements are saved with the layout */
@@ -19,22 +20,18 @@ const show = reactive({
 const colors = ref(true)
 const bays = ref<number[]>((store.layout?.bays ?? []).map((_, i) => i))
 
-const sheetOptions: { key: keyof typeof show, label: string }[] = [
-  { key: 'strips', label: 'Strimler til patchbayen' },
-  { key: 'calibration', label: 'Prøvestrimmel med lineal' },
-  { key: 'overview', label: 'Oversigt pr. bay' },
-  { key: 'devices', label: 'Udstyrsliste' },
-  { key: 'normals', label: 'Signalveje og normaler' },
-  { key: 'notes', label: 'Noter' },
-]
+const sheetOptions = computed<{ key: keyof typeof show, label: string }[]>(() =>
+  (['strips', 'calibration', 'overview', 'devices', 'normals', 'notes'] as const)
+    .map(key => ({ key, label: t(`print.options.${key}`) })),
+)
 
-const numberFields: { key: keyof Omit<StripSettings, 'split'>, label: string, step: number, unit: string }[] = [
-  { key: 'pitch', label: 'Afstand fra stik til stik', step: 0.05, unit: 'mm' },
-  { key: 'height', label: 'Højde', step: 0.5, unit: 'mm' },
-  { key: 'offset', label: 'Kant i hver ende', step: 0.5, unit: 'mm' },
-  { key: 'midGap', label: 'Ekstra luft ved midten', step: 0.5, unit: 'mm' },
-  { key: 'fontSize', label: 'Skriftstørrelse', step: 0.5, unit: 'pt' },
-]
+const numberFields = computed<{ key: keyof Omit<StripSettings, 'split'>, label: string, step: number, unit: string }[]>(() => [
+  { key: 'pitch', label: t('print.fields.pitch'), step: 0.05, unit: 'mm' },
+  { key: 'height', label: t('print.fields.height'), step: 0.5, unit: 'mm' },
+  { key: 'offset', label: t('print.fields.offset'), step: 0.5, unit: 'mm' },
+  { key: 'midGap', label: t('print.fields.midGap'), step: 0.5, unit: 'mm' },
+  { key: 'fontSize', label: t('print.fields.fontSize'), step: 0.5, unit: 'pt' },
+])
 
 function setNumber(key: keyof Omit<StripSettings, 'split'>, e: Event) {
   const value = Number((e.target as HTMLInputElement).value)
@@ -62,7 +59,8 @@ const stripLength = computed(() => {
 /* Strips wider than an A4 page in landscape (277 mm inside the margins) would be cut off */
 const tooLong = computed(() => stripLength.value > 277)
 
-const today = new Date().toLocaleDateString('da-DK', { day: 'numeric', month: 'long', year: 'numeric' })
+const now = new Date()
+const today = computed(() => now.toLocaleDateString(locale.value, { day: 'numeric', month: 'long', year: 'numeric' }))
 
 function shortPos(l: { bi: number, ri: number, pi: number }) {
   return `${l.bi + 1}${l.ri === 0 ? 'T' : 'B'}${l.pi + 1}`
@@ -73,16 +71,21 @@ function deviceName(pt: PatchPoint) {
   return d ? d.name : ''
 }
 
+/* Signal abbreviations are the same in every language */
 const sigShort: Record<string, string> = { mic: 'Mic', line: 'Line', inst: 'Inst', cv: 'CV', none: '' }
-const normName: Record<NormalType, string> = { full: 'Full', half: 'Half', free: '' }
+const normName = computed<Record<NormalType, string>>(() => ({
+  full: t('print.norm.full'),
+  half: t('print.norm.half'),
+  free: '',
+}))
 
 const deviceRows = computed(() =>
   [...(store.layout?.devices ?? [])]
-    .sort((a, b) => a.name.localeCompare(b.name, 'da'))
+    .sort((a, b) => a.name.localeCompare(b.name, locale.value))
     .map((d) => {
       const list = (store.devicePoints.get(d.id) ?? []).filter(l => bays.value.includes(l.bi))
       const fmt = (ls: PointLoc[]) => ls
-        .sort((a, b) => (a.point.port ?? '').localeCompare(b.point.port ?? '', 'da', { numeric: true }))
+        .sort((a, b) => (a.point.port ?? '').localeCompare(b.point.port ?? '', locale.value, { numeric: true }))
         .map(l => `${l.point.port || l.point.shorthand} (${shortPos(l)})`)
       return {
         d,
@@ -118,21 +121,21 @@ function print() {
   <div class="print">
     <form class="print__settings no-print" @submit.prevent="print">
       <fieldset class="print__group">
-        <legend class="print__legend">Hvad skal med</legend>
+        <legend class="print__legend">{{ t('print.settings.include') }}</legend>
         <label v-for="o in sheetOptions" :key="o.key" class="print__check">
           <input v-model="show[o.key]" type="checkbox"> {{ o.label }}
         </label>
       </fieldset>
 
       <fieldset class="print__group">
-        <legend class="print__legend">Bays</legend>
+        <legend class="print__legend">{{ t('print.settings.bays') }}</legend>
         <label v-for="(bay, bi) in store.layout?.bays ?? []" :key="bay.id" class="print__check">
-          <input v-model="bays" type="checkbox" :value="bi"> Bay {{ bi + 1 }}
+          <input v-model="bays" type="checkbox" :value="bi"> {{ t('print.bay', { n: bi + 1 }) }}
         </label>
       </fieldset>
 
       <fieldset class="print__group">
-        <legend class="print__legend">Strimlernes mål</legend>
+        <legend class="print__legend">{{ t('print.settings.measures') }}</legend>
         <div class="print__nums">
           <label v-for="f in numberFields" :key="f.key" class="print__num">
             <span class="pb-label">{{ f.label }} ({{ f.unit }})</span>
@@ -148,37 +151,35 @@ function print() {
         </div>
         <label class="print__check">
           <input type="checkbox" :checked="s.split" @change="store.updateStrip({ split: !s.split })">
-          Del hver række i to halvdele (1 til 24 og 25 til 48)
+          {{ t('print.settings.split') }}
         </label>
         <label class="print__check">
-          <input v-model="colors" type="checkbox"> Farv felterne med udstyrets farve
+          <input v-model="colors" type="checkbox"> {{ t('print.settings.colors') }}
         </label>
         <p class="print__info" :class="{ 'print__info--warn': tooLong }">
-          En strimmel bliver {{ stripLength }} mm lang.
-          <template v-if="tooLong">Det er for langt til et A4-ark på tværs. Del rækken i to.</template>
+          {{ t('print.settings.length', { length: stripLength }) }}
+          <template v-if="tooLong">{{ t('print.settings.tooLong') }}</template>
         </p>
         <p class="print__info">
-          Målene er et gæt, til du har målt din egen bay. Print prøvestrimlen, læg den på bayen og ret
-          afstanden, til stregerne står over stikkene. Målene bliver gemt med layoutet, så de følger med filen.
+          {{ t('print.settings.guess') }}
         </p>
       </fieldset>
 
       <div class="print__go">
         <GTButton type="submit">
-          Print
+          {{ t('print.settings.button') }}
         </GTButton>
         <p class="print__info">
-          Vælg 100 % i printdialogen, ikke «tilpas til siden», ellers passer strimlerne ikke.
+          {{ t('print.settings.scaleHint') }}
         </p>
       </div>
     </form>
 
     <div class="print__sheets">
       <section v-if="show.calibration" class="sheet sheet--wide">
-        <h2 class="sheet__title">Prøvestrimmel</h2>
+        <h2 class="sheet__title">{{ t('print.calibration.title') }}</h2>
         <p class="sheet__text">
-          Linealen skal måle præcis 100 mm. Gør den ikke det, så skalerer printeren. Læg strimlen på
-          bayen: hver streg skal stå midt mellem to stik.
+          {{ t('print.calibration.text') }}
         </p>
         <div class="ruler">
           <span v-for="mm in 101" :key="mm" class="ruler__tick" :class="{ 'ruler__tick--cm': (mm - 1) % 10 === 0, 'ruler__tick--half': (mm - 1) % 5 === 0 }" :style="{ left: `${mm - 1}mm` }" />
@@ -194,13 +195,13 @@ function print() {
       </section>
 
       <section v-if="show.strips" class="sheet sheet--wide">
-        <h2 class="sheet__title">Strimler</h2>
-        <p class="sheet__text">{{ store.layout?.name }} · {{ today }}. Klip langs den yderste streg.</p>
+        <h2 class="sheet__title">{{ t('print.strips.title') }}</h2>
+        <p class="sheet__text">{{ t('print.strips.text', { name: store.layout?.name ?? '', date: today }) }}</p>
         <div v-for="{ bay, bi } in chosenBays" :key="bay.id" class="sheet__strips">
           <template v-for="(row, ri) in bay.rows" :key="row.id">
             <div v-for="h in halves(row.points)" :key="h.start" class="sheet__strip">
               <p class="sheet__cap">
-                Bay {{ bi + 1 }} · {{ ri === 0 ? 'top' : 'bund' }} · {{ h.start + 1 }} til {{ h.start + h.points.length }}
+                {{ t('print.strips.caption', { bay: bi + 1, row: ri === 0 ? t('print.strips.top') : t('print.strips.bottom'), from: h.start + 1, to: h.start + h.points.length }) }}
               </p>
               <PatchbayStrip :points="h.points" :start="h.start" :settings="s" :colors="colors" />
             </div>
@@ -210,19 +211,19 @@ function print() {
 
       <template v-if="show.overview">
         <section v-for="{ bay, bi } in chosenBays" :key="bay.id" class="sheet">
-          <h2 class="sheet__title">Bay {{ bi + 1 }}</h2>
+          <h2 class="sheet__title">{{ t('print.bay', { n: bi + 1 }) }}</h2>
           <p class="sheet__text">{{ bay.name }}</p>
           <table class="sheet__table">
             <thead>
               <tr>
                 <th class="sheet__n">#</th>
-                <th>Top</th>
-                <th>Udstyr</th>
-                <th>Sig.</th>
-                <th>Normal</th>
-                <th>Bund</th>
-                <th>Udstyr</th>
-                <th>Sig.</th>
+                <th>{{ t('print.overview.top') }}</th>
+                <th>{{ t('print.overview.device') }}</th>
+                <th>{{ t('print.overview.sig') }}</th>
+                <th>{{ t('print.overview.normal') }}</th>
+                <th>{{ t('print.overview.bottom') }}</th>
+                <th>{{ t('print.overview.device') }}</th>
+                <th>{{ t('print.overview.sig') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -242,14 +243,14 @@ function print() {
       </template>
 
       <section v-if="show.devices && deviceRows.length" class="sheet">
-        <h2 class="sheet__title">Udstyr</h2>
-        <p class="sheet__text">Placering skrives som bay, række og stik: 2T5 er bay 2, top, stik 5. B er bund.</p>
+        <h2 class="sheet__title">{{ t('print.devices.title') }}</h2>
+        <p class="sheet__text">{{ t('print.devices.text') }}</p>
         <table class="sheet__table sheet__table--loose">
           <thead>
             <tr>
-              <th>Udstyr</th>
-              <th>Udgange</th>
-              <th>Indgange</th>
+              <th>{{ t('print.devices.device') }}</th>
+              <th>{{ t('print.devices.outs') }}</th>
+              <th>{{ t('print.devices.ins') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -266,19 +267,19 @@ function print() {
       </section>
 
       <section v-if="show.normals" class="sheet">
-        <h2 class="sheet__title">Signalveje og normaler</h2>
+        <h2 class="sheet__title">{{ t('print.normals.title') }}</h2>
         <p class="sheet__text">
-          Full: et kabel i top eller bund bryder forbindelsen. Half: et kabel i toppen tager en kopi, kun bunden bryder.
+          {{ t('print.normals.text') }}
         </p>
-        <p v-if="!normalRows.length" class="sheet__text">Ingen normaler i de valgte bays</p>
+        <p v-if="!normalRows.length" class="sheet__text">{{ t('print.normals.none') }}</p>
         <table v-else class="sheet__table sheet__table--loose">
           <thead>
             <tr>
-              <th>Stik</th>
-              <th>Fra (top)</th>
+              <th>{{ t('print.normals.jack') }}</th>
+              <th>{{ t('print.normals.from') }}</th>
               <th />
-              <th>Til (bund)</th>
-              <th>Normal</th>
+              <th>{{ t('print.normals.to') }}</th>
+              <th>{{ t('print.normals.normal') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -294,13 +295,13 @@ function print() {
       </section>
 
       <section v-if="show.notes && noteRows.length" class="sheet">
-        <h2 class="sheet__title">Noter</h2>
+        <h2 class="sheet__title">{{ t('print.notes.title') }}</h2>
         <table class="sheet__table sheet__table--loose">
           <thead>
             <tr>
-              <th>Stik</th>
-              <th>Tekst</th>
-              <th>Note</th>
+              <th>{{ t('print.notes.jack') }}</th>
+              <th>{{ t('print.notes.text') }}</th>
+              <th>{{ t('print.notes.note') }}</th>
             </tr>
           </thead>
           <tbody>

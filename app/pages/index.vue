@@ -1,24 +1,69 @@
 <script setup lang="ts">
 const store = usePatchbayStore()
+const { t, locale } = useI18n()
+const switchLocalePath = useSwitchLocalePath()
 const { public: { siteUrl } } = useRuntimeConfig()
 
-useHead({
+/* lang on <html>, hreflang alternates, canonical and og:locale for each language */
+const localeHead = useLocaleHead()
+
+const ogImage = `${siteUrl}/og.png`
+const pageUrl = computed(() => locale.value === 'da' ? siteUrl : `${siteUrl}/${locale.value}`)
+
+useHead(() => ({
+  htmlAttrs: localeHead.value.htmlAttrs,
+  link: localeHead.value.link,
+  meta: localeHead.value.meta,
+}))
+
+useSeoMeta({
+  title: () => t('seo.title'),
+  description: () => t('seo.description'),
+  ogType: 'website',
+  ogSiteName: 'Patchbay',
+  ogTitle: () => t('seo.title'),
+  ogDescription: () => t('seo.description'),
+  ogUrl: () => pageUrl.value,
+  ogImage,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t('seo.imageAlt'),
+  twitterCard: 'summary_large_image',
+  twitterTitle: () => t('seo.title'),
+  twitterDescription: () => t('seo.description'),
+  twitterImage: ogImage,
+})
+
+useHead(() => ({
   script: [
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'WebApplication',
+        '@type': ['WebApplication', 'LearningResource'],
         'name': 'Patchbay',
-        'url': siteUrl,
+        'url': pageUrl.value,
+        'description': t('seo.description'),
+        'image': ogImage,
         'applicationCategory': 'MultimediaApplication',
         'operatingSystem': 'Web',
-        'inLanguage': 'da',
+        'browserRequirements': 'Requires JavaScript',
+        'inLanguage': locale.value === 'da' ? 'da-DK' : 'en-US',
+        'isAccessibleForFree': true,
+        'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'DKK' },
+        'learningResourceType': t('seo.learningType'),
+        'teaches': t('seo.teaches'),
+        'license': 'https://opensource.org/licenses/MIT',
+        'codeRepository': 'https://github.com/allanasp/patchbay',
         'author': { '@type': 'Person', 'name': 'Allan Asp', 'url': 'https://allanasp.dk' },
+        'isPartOf': { '@type': 'WebSite', 'name': 'Allan Asp Lab', 'url': 'https://allanasp.dk/lab' },
       }),
     },
   ],
-})
+}))
+
+const features = ['devices', 'overview', 'signal', 'move', 'search', 'print', 'share'] as const
+const checks = ['normal', 'direction', 'power', 'jack'] as const
 
 onMounted(() => {
   store.loadLayout()
@@ -29,105 +74,89 @@ onMounted(() => {
   <main class="page">
     <header class="intro no-print">
       <p class="intro__kicker">
-        <a href="https://allanasp.dk/lab">Lab</a> · allanasp.dk
+        <span><a href="https://allanasp.dk/lab">Lab</a> · allanasp.dk</span>
+        <NuxtLink
+          class="intro__lang"
+          :to="switchLocalePath(locale === 'da' ? 'en' : 'da')"
+          :lang="locale === 'da' ? 'en' : 'da'"
+          :hreflang="locale === 'da' ? 'en' : 'da'"
+        >
+          {{ t('page.otherLanguage') }}
+        </NuxtLink>
       </p>
       <h1 class="intro__title">Patchbay</h1>
-      <p class="intro__text">
-        Et kort over studiets patchbays, bygget op om udstyret: hver preamp, båndmaskine og synth har sine
-        ind- og udgange på bestemte stik. Ret det til, så det passer til jeres egen bay, og print strimler
-        til panelet og en oversigt til væggen. Alt bliver gemt i din egen browser.
-      </p>
+      <p class="intro__text">{{ t('page.intro') }}</p>
     </header>
 
     <ClientOnly>
       <PatchbayView />
       <template #fallback>
-        <p class="loading">Henter patchbay …</p>
+        <p class="loading">{{ t('view.loading') }}</p>
       </template>
     </ClientOnly>
 
     <section class="about no-print" aria-labelledby="about-title">
-      <h2 id="about-title" class="about__title">Hvorfor tegne en patchbay?</h2>
+      <h2 id="about-title" class="about__title">{{ t('page.about.title') }}</h2>
       <div class="about__cols">
         <div class="about__text">
-          <p>
-            En patchbay samler alle ind- og udgange i studiet ét sted. Hver kolonne har et stik foroven og et
-            forneden, og bag panelet er de ofte forbundet, så signalet løber videre uden et kabel. Det kaldes
-            normaling. Det er smart, indtil man har glemt hvad der sidder hvor.
-          </p>
-          <p>
-            Her kan du se hele signalvejen i mit studie: preamps, båndmaskiner, synths og effekter, og hvilke
-            stik der er normalt forbundne. Vælg et stik, så bliver det stik, det er forbundet med, markeret.
-          </p>
-          <h3 class="about__sub">Det kan du</h3>
+          <p>{{ t('page.about.p1') }}</p>
+          <p>{{ t('page.about.p2') }}</p>
+          <h3 class="about__sub">{{ t('page.about.featuresTitle') }}</h3>
           <ul class="about__list">
-            <li>Oprette udstyr og lægge dets ind- og udgange på stikkene</li>
-            <li>Se alt udstyr med de stik, det bruger, og hoppe direkte til et stik</li>
-            <li>Markere signaltypen og vælge full, half eller ingen normaling for hver kolonne</li>
-            <li>Flytte stik med træk og slip, pilene eller knapperne</li>
-            <li>Søge efter stik, udstyr eller noter</li>
-            <li>Printe strimler i de mål, jeres bay har, og ark med oversigt, udstyr, normaler og noter</li>
-            <li>Gemme det hele som en fil og dele den med resten af studiet</li>
+            <li v-for="f in features" :key="f">{{ t(`page.about.features.${f}`) }}</li>
           </ul>
         </div>
 
         <div class="about__keys">
-          <h3 class="about__sub">Normaling</h3>
+          <h3 class="about__sub">{{ t('page.normals.title') }}</h3>
           <dl class="about__dl">
             <dt>Full normal</dt>
-            <dd>Signalet går fra top til bund. Et kabel i enten top eller bund bryder forbindelsen.</dd>
+            <dd>{{ t('page.normals.full') }}</dd>
             <dt>Half normal</dt>
-            <dd>Et kabel i toppen tager en kopi af signalet. Kun et kabel i bunden bryder forbindelsen.</dd>
-            <dt>Ingen</dt>
-            <dd>De to stik har intet med hinanden at gøre.</dd>
+            <dd>{{ t('page.normals.half') }}</dd>
+            <dt>{{ t('page.normals.freeName') }}</dt>
+            <dd>{{ t('page.normals.free') }}</dd>
           </dl>
-          <h3 class="about__sub">Kildekode</h3>
-          <p>
-            Nuxt, Pinia og designsystemet Grundtone. Koden ligger åbent på
-            <a href="https://github.com/allanasp/patchbay" rel="noopener">GitHub</a>.
-          </p>
+          <h3 class="about__sub">{{ t('page.source.title') }}</h3>
+          <i18n-t keypath="page.source.text" tag="p" scope="global">
+            <template #github>
+              <a href="https://github.com/allanasp/patchbay" rel="noopener">GitHub</a>
+            </template>
+          </i18n-t>
+          <h3 class="about__sub">{{ t('page.feedback.title') }}</h3>
+          <i18n-t keypath="page.feedback.text" tag="p" scope="global">
+            <template #bug>
+              <a href="https://github.com/allanasp/patchbay/issues/new?template=fejl.yml" rel="noopener" target="_blank">{{ t('page.feedback.bug') }}</a>
+            </template>
+            <template #feature>
+              <a href="https://github.com/allanasp/patchbay/issues/new?template=forslag.yml" rel="noopener" target="_blank">{{ t('page.feedback.feature') }}</a>
+            </template>
+          </i18n-t>
         </div>
       </div>
     </section>
 
     <section class="about no-print" aria-labelledby="theory-title">
-      <h2 id="theory-title" class="about__title">Sådan virker en patchbay</h2>
+      <h2 id="theory-title" class="about__title">{{ t('page.theory.title') }}</h2>
       <div class="theory">
         <div>
-          <h3 class="about__sub">Kend retningen</h3>
-          <p>
-            Hvert stik er enten en udgang, hvor signalet kommer ud af noget, eller en indgang, hvor det skal ind.
-            Ofte sidder udgangene foroven og indgangene forneden, men det er ikke en regel. Kig efter, før du
-            patcher.
-          </p>
+          <h3 class="about__sub">{{ t('page.theory.direction.title') }}</h3>
+          <p>{{ t('page.theory.direction.p1') }}</p>
           <p class="theory__marks">
-            <span><PatchbayDirMark dir="out" /> Udgang</span>
-            <span><PatchbayDirMark dir="in" /> Indgang</span>
+            <span><PatchbayDirMark dir="out" /> {{ t('page.theory.direction.out') }}</span>
+            <span><PatchbayDirMark dir="in" /> {{ t('page.theory.direction.in') }}</span>
           </p>
-          <p>
-            Patch altid fra en udgang til en indgang. To indgange sammen giver stilhed, og to udgange sammen
-            kan i værste fald belaste udstyret.
-          </p>
+          <p>{{ t('page.theory.direction.p2') }}</p>
         </div>
         <div>
-          <h3 class="about__sub">Serie og parallel</h3>
-          <p>
-            Et kabel i bunden af en full eller half normal bryder den faste vej, så du kan sætte en kompressor
-            eller en EQ ind i kæden. Patch flere enheder efter hinanden for at koble dem i serie.
-          </p>
-          <p>
-            Et kabel i toppen af en half normal tager en kopi uden at bryde noget. Så går originalen sin vante vej,
-            mens kopien kan bruges til parallel kompression eller en ekstra optagelse. En mult, en række stik
-            der alle er forbundet, deler et signal ud til flere steder på én gang.
-          </p>
+          <h3 class="about__sub">{{ t('page.theory.routing.title') }}</h3>
+          <p>{{ t('page.theory.routing.p1') }}</p>
+          <p>{{ t('page.theory.routing.p2') }}</p>
         </div>
         <div>
-          <h3 class="about__sub">Når lyden forsvinder</h3>
+          <h3 class="about__sub">{{ t('page.theory.trouble.title') }}</h3>
           <ol class="about__list">
-            <li>Sidder der et kabel, der har brudt en normal, du regnede med?</li>
-            <li>Er kablet sat i en udgang i den ene ende og en indgang i den anden?</li>
-            <li>Er enheden, du har patchet ind, tændt, og står dens gain og output oppe?</li>
-            <li>Er det det rigtige stik? Vælg det her, så ser du, hvad det er normalt forbundet med.</li>
+            <li v-for="c in checks" :key="c">{{ t(`page.theory.trouble.${c}`) }}</li>
           </ol>
         </div>
       </div>
@@ -155,10 +184,19 @@ onMounted(() => {
   margin: 0 0 8px;
   color: var(--pb-text-dim);
   font-size: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
 }
 
 .intro__kicker a {
   color: inherit;
+}
+
+.intro__lang:hover,
+.intro__lang:focus-visible {
+  color: var(--pb-text);
 }
 
 .intro__title {

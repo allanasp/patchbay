@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import type { Device } from '~/types/patchbay'
 import type { PointLoc } from '~/stores/patchbay'
-import { posLabel } from '~/stores/patchbay'
 
+const { t, locale } = useI18n()
 const store = usePatchbayStore()
 const editing = ref<string | null>(null)
 const confirmRemove = ref<Device | null>(null)
@@ -12,12 +12,12 @@ const devices = computed(() => {
   const q = store.searchQuery.trim().toLowerCase()
   return [...(store.layout?.devices ?? [])]
     .filter(d => !q || [d.name, d.short, d.kind, d.notes].join(' ').toLowerCase().includes(q))
-    .sort((a, b) => a.name.localeCompare(b.name, 'da'))
+    .sort((a, b) => a.name.localeCompare(b.name, locale.value))
 })
 
 function ports(id: string) {
   const all = store.devicePoints.get(id) ?? []
-  const byPort = (a: PointLoc, b: PointLoc) => (a.point.port ?? '').localeCompare(b.point.port ?? '', 'da', { numeric: true })
+  const byPort = (a: PointLoc, b: PointLoc) => (a.point.port ?? '').localeCompare(b.point.port ?? '', locale.value, { numeric: true })
   return {
     ins: all.filter(l => l.point.dir === 'in').sort(byPort),
     outs: all.filter(l => l.point.dir === 'out').sort(byPort),
@@ -28,9 +28,9 @@ function ports(id: string) {
 function portCols(id: string) {
   const p = ports(id)
   return [
-    { title: 'Udgange', list: p.outs },
-    { title: 'Indgange', list: p.ins },
-    { title: 'Uden retning', list: p.other },
+    { title: t('devices.outputs'), list: p.outs },
+    { title: t('devices.inputs'), list: p.ins },
+    { title: t('devices.noDir'), list: p.other },
   ].filter(c => c.list.length)
 }
 
@@ -38,8 +38,13 @@ const unassigned = computed(() =>
   store.allPoints.filter(l => !l.point.deviceId && l.point.shorthand && l.point.shorthand !== 'SPARE'),
 )
 
+/* Same text as posLabel() in the store, but in the current language */
+function posLabel(bi: number, ri: number, pi: number) {
+  return t('devices.pos', { bay: bi + 1, row: t(ri === 0 ? 'devices.cell.top' : 'devices.cell.bottom'), n: pi + 1 })
+}
+
 function addDevice() {
-  const d = store.addDevice()
+  const d = store.addDevice({ name: t('devices.newDevice'), short: t('devices.newShort') })
   if (d) editing.value = d.id
 }
 
@@ -58,15 +63,15 @@ function doRemove() {
   <div class="devs">
     <div class="devs__bar">
       <p class="devs__intro">
-        Alt udstyr i studiet med de ind- og udgange, der sidder i patchbayen. Klik på et stik for at finde det på panelet.
+        {{ t('devices.intro') }}
       </p>
       <GTButton size="sm" @click="addDevice">
-        + Nyt udstyr
+        {{ t('devices.add') }}
       </GTButton>
     </div>
 
     <p v-if="!devices.length" class="devs__none">
-      {{ store.searchQuery ? 'Intet udstyr passer til søgningen' : 'Intet udstyr endnu' }}
+      {{ store.searchQuery ? t('devices.noMatch') : t('devices.none') }}
     </p>
 
     <ul class="devs__list">
@@ -85,40 +90,40 @@ function doRemove() {
             :aria-expanded="editing === d.id"
             @click="editing = editing === d.id ? null : d.id"
           >
-            {{ editing === d.id ? 'Luk' : 'Redigér' }}
+            {{ editing === d.id ? t('devices.close') : t('devices.edit') }}
           </button>
         </header>
 
         <div v-if="editing === d.id" class="dev__form">
           <div class="dev__grid">
             <div>
-              <label class="pb-label" :for="`dn-${d.id}`">Navn</label>
+              <label class="pb-label" :for="`dn-${d.id}`">{{ t('devices.name') }}</label>
               <input :id="`dn-${d.id}`" class="pb-field" :value="d.name" @input="(e) => field(d, 'name', e)">
             </div>
             <div>
-              <label class="pb-label" :for="`ds-${d.id}`">Kort navn</label>
+              <label class="pb-label" :for="`ds-${d.id}`">{{ t('devices.short') }}</label>
               <input :id="`ds-${d.id}`" class="pb-field dev__upper" :value="d.short" maxlength="8" @input="(e) => field(d, 'short', e)">
             </div>
             <div>
-              <label class="pb-label" :for="`dk-${d.id}`">Type</label>
-              <input :id="`dk-${d.id}`" class="pb-field" :value="d.kind" placeholder="Fx preamp" @input="(e) => field(d, 'kind', e)">
+              <label class="pb-label" :for="`dk-${d.id}`">{{ t('devices.kind') }}</label>
+              <input :id="`dk-${d.id}`" class="pb-field" :value="d.kind" :placeholder="t('devices.kindPlaceholder')" @input="(e) => field(d, 'kind', e)">
             </div>
           </div>
           <div>
-            <span class="pb-label">Farve</span>
+            <span class="pb-label">{{ t('devices.color') }}</span>
             <PatchbayColorPicker
               :model-value="d.color"
-              :label="`Farve for ${d.name}`"
+              :label="t('devices.colorFor', { name: d.name })"
               @update:model-value="(c: string) => store.updateDevice(d.id, { color: c })"
             />
           </div>
           <div>
-            <label class="pb-label" :for="`dt-${d.id}`">Noter</label>
+            <label class="pb-label" :for="`dt-${d.id}`">{{ t('devices.notes') }}</label>
             <textarea :id="`dt-${d.id}`" class="pb-field" rows="2" :value="d.notes" @input="(e) => field(d, 'notes', e)" />
           </div>
           <p class="dev__hint">
-            Ind- og udgange lægger du på panelet: vælg et stik og vælg {{ d.name }} som udstyr.
-            <button type="button" class="dev__remove" @click="confirmRemove = d">Slet udstyr</button>
+            {{ t('devices.hint', { name: d.name }) }}
+            <button type="button" class="dev__remove" @click="confirmRemove = d">{{ t('devices.remove') }}</button>
           </p>
         </div>
         <p v-else-if="d.notes" class="dev__notes">{{ d.notes }}</p>
@@ -136,14 +141,14 @@ function doRemove() {
             </ul>
           </div>
           <p v-if="!store.devicePoints.get(d.id)?.length" class="dev__empty">
-            Ikke koblet til nogen stik endnu
+            {{ t('devices.notLinked') }}
           </p>
         </div>
       </li>
     </ul>
 
     <section v-if="unassigned.length && !store.searchQuery" class="devs__loose">
-      <h3 class="devs__ltitle">Stik uden udstyr</h3>
+      <h3 class="devs__ltitle">{{ t('devices.unassigned') }}</h3>
       <ul class="dev__plist dev__plist--wrap">
         <li v-for="l in unassigned" :key="l.key">
           <button type="button" class="dev__port" @click="store.showPoint(l.key)">
@@ -154,11 +159,11 @@ function doRemove() {
       </ul>
     </section>
 
-    <GTModal :open="!!confirmRemove" :title="`Slet ${confirmRemove?.name ?? ''}?`" @update:open="(v: boolean) => { if (!v) confirmRemove = null }">
-      <p>Stikkene beholder deres tekst, men er ikke længere koblet til udstyret.</p>
+    <GTModal :open="!!confirmRemove" :title="t('devices.confirmTitle', { name: confirmRemove?.name ?? '' })" @update:open="(v: boolean) => { if (!v) confirmRemove = null }">
+      <p>{{ t('devices.confirmText') }}</p>
       <template #footer>
-        <GTButton variant="outlined" size="sm" @click="confirmRemove = null">Fortryd</GTButton>
-        <GTButton variant="negative" size="sm" @click="doRemove">Slet</GTButton>
+        <GTButton variant="outlined" size="sm" @click="confirmRemove = null">{{ t('devices.cancel') }}</GTButton>
+        <GTButton variant="negative" size="sm" @click="doRemove">{{ t('devices.delete') }}</GTButton>
       </template>
     </GTModal>
   </div>
