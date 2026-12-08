@@ -11,6 +11,9 @@ const MATOMO_URL = 'https://matomo.30blackbirds.com/'
 /* The same site as allanasp.dk. Titles carry the domain, so pages with the same path on different subdomains stay apart */
 const SITE_ID = '3'
 
+/* Only the live site counts: Vercel previews and local production builds stay out of the reports */
+const LIVE_HOST = 'patchbay.allanasp.dk'
+
 type MatomoCommand = [string, ...unknown[]]
 
 function titleWithDomain() {
@@ -24,7 +27,7 @@ declare global {
 }
 
 export default defineNuxtPlugin(() => {
-  if (!import.meta.env.PROD) return
+  if (!import.meta.env.PROD || location.hostname !== LIVE_HOST) return
 
   /* matomo.js swaps window._paq for its own object, so always look it up */
   window._paq = window._paq || []
