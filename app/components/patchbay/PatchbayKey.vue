@@ -5,7 +5,7 @@ const store = usePatchbayStore()
 
 const devices = computed(() => {
   const seen = new Set<string>()
-  const list: { id: string, short: string, name: string, color: string, ins: number, outs: number }[] = []
+  const list: { id: string, short: string, name: string, color: string, tint: string, ins: number, outs: number }[] = []
   store.allPoints.forEach(({ point }) => {
     const id = point.deviceId
     if (!id || seen.has(id)) return
@@ -18,6 +18,7 @@ const devices = computed(() => {
       short: d.short,
       name: d.name,
       color: d.color,
+      tint: deviceTint(d.color).bg,
       ins: pts.filter(l => l.point.dir === 'in').length,
       outs: pts.filter(l => l.point.dir === 'out').length,
     })
@@ -38,7 +39,7 @@ function toggle(id: string) {
           type="button"
           class="key__chip"
           :class="{ 'key__chip--off': store.focusDevice && store.focusDevice !== d.id }"
-          :style="{ '--dev': d.color }"
+          :style="{ '--dev': d.color, '--tint': d.tint }"
           :aria-pressed="store.focusDevice === d.id"
           :title="`${d.name}: ${d.outs} ud, ${d.ins} ind`"
           @click="toggle(d.id)"
@@ -82,7 +83,8 @@ function toggle(id: string) {
 .key__chip {
   min-height: 28px;
   padding: 0 8px;
-  background: color-mix(in srgb, var(--dev) 55%, var(--pb-faceplate));
+  /* Same tint and dark ink as the jacks: 6.8:1 or more */
+  background: var(--tint);
   border: 0;
   border-top: 4px solid var(--dev);
   color: var(--pb-label);
@@ -94,7 +96,8 @@ function toggle(id: string) {
 }
 
 .key__chip:hover {
-  background: color-mix(in srgb, var(--dev) 40%, #fff);
+  outline: 1px solid var(--pb-text-mid);
+  outline-offset: 1px;
 }
 
 .key__chip:focus-visible,
@@ -103,8 +106,11 @@ function toggle(id: string) {
   outline-offset: 1px;
 }
 
+/* Faded like the jacks: neutral, text still 4.7:1 */
 .key__chip--off {
-  opacity: 0.35;
+  background: #2a2a25;
+  border-top-color: #3a3a33;
+  color: #9a9486;
 }
 
 .key__dirs {

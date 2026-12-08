@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { PatchBay } from '~/types/patchbay'
 import { MID_DIVIDER } from '~/types/patchbay'
-import { pointKey } from '~/stores/patchbay'
+import { isSpare, pointKey } from '~/stores/patchbay'
 
 const props = defineProps<{
   bay: PatchBay
@@ -37,6 +37,15 @@ function gridStyle(from: number, to: number) {
 function gridCol(from: number, pi: number) {
   const offset = from < MID_DIVIDER && pi >= MID_DIVIDER ? 2 : 1
   return { gridColumn: String(pi - from + offset) }
+}
+
+/* A jack starts a new group when the jack to its left is in use by another device (or by none) */
+function groupStart(ri: number, pi: number): boolean {
+  const pts = props.bay.rows[ri]?.points
+  const cur = pts?.[pi]
+  const prev = pts?.[pi - 1]
+  if (!cur || !prev || pi === MID_DIVIDER || isSpare(cur) || isSpare(prev)) return false
+  return cur.deviceId !== prev.deviceId
 }
 
 function removeBay() {
@@ -75,6 +84,7 @@ function removeBay() {
               v-if="row.points[pi]"
               :point="row.points[pi]"
               :point-key="pointKey(bi, ri, pi)"
+              :group-start="groupStart(ri, pi)"
               :style="gridCol(half.from, pi)"
             />
           </template>
