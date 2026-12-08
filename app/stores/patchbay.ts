@@ -1,5 +1,5 @@
-import type { PatchPoint, PatchGroup, PatchbayLayout, PatchBay, SelectionKey, DragSource } from '~/types/patchbay'
-import { MAX_POINTS, MID_DIVIDER, GROUP_PALETTE } from '~/types/patchbay'
+import type { PatchPoint, PatchGroup, PatchbayLayout, PatchBay, PatchRow, SelectionKey, DragSource } from '~/types/patchbay'
+import { MID_DIVIDER, GROUP_PALETTE } from '~/types/patchbay'
 
 let _uid = 0
 function uid() {
@@ -10,17 +10,18 @@ function sparePoint(): PatchPoint {
   return { id: uid(), label: '', shorthand: 'SPARE', sig: 'none', norm: 'free', notes: '' }
 }
 
+/* Selection keys are "bay-row-point" indexes */
+export function parseKey(key: SelectionKey): [number, number, number] {
+  const [bi = 0, ri = 0, pi = 0] = key.split('-').map(Number)
+  return [bi, ri, pi]
+}
+
 function sparePoints(n: number): PatchPoint[] {
   return Array.from({ length: n }, () => sparePoint())
 }
 
 export const usePatchbayStore = defineStore('patchbay', () => {
-  const supabase = useSupabaseClient()
-  const user = useSupabaseUser()
-
   const layout = ref<PatchbayLayout | null>(null)
-  const layoutId = ref<string | null>(null)
-  const theme = ref<string>('')
   const loading = ref(false)
   const saving = ref(false)
   const dirty = ref(false)
@@ -39,10 +40,9 @@ export const usePatchbayStore = defineStore('patchbay', () => {
 
   const hoveredPartnerKey = computed(() => {
     if (!hoveredJack.value || !layout.value) return null
-    const [bi, ri, pi] = hoveredJack.value.split('-').map(Number)
+    const [bi, ri, pi] = parseKey(hoveredJack.value)
     const partnerRi = ri === 0 ? 1 : 0
-    const bay = layout.value.bays[bi]
-    if (!bay || !bay.rows[partnerRi] || !bay.rows[partnerRi].points[pi]) return null
+    if (!layout.value.bays[bi]?.rows[partnerRi]?.points[pi]) return null
     return `${bi}-${partnerRi}-${pi}`
   })
 
@@ -51,6 +51,8 @@ export const usePatchbayStore = defineStore('patchbay', () => {
 
   let saveDebounce: ReturnType<typeof setTimeout> | null = null
   const SAVE_DELAY = 500
+  const STORAGE_KEY = 'patchbay-layout'
+  const saveError = ref(false)
   const LAYOUT_VERSION = 20
 
   const totalPoints = computed(() => {
@@ -62,52 +64,31 @@ export const usePatchbayStore = defineStore('patchbay', () => {
 
   const selectionCount = computed(() => selected.value.size)
 
+  async function fetchDefaultLayout(): Promise<PatchbayLayout> {
+    const res = await fetch('/default-layout.json')
+    const l = (await res.json()) as PatchbayLayout
+    migrateLayout(l)
+    return l
+  }
+
+  function readStoredLayout(): PatchbayLayout | null {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY)
+      if (!raw) return null
+      const parsed = JSON.parse(raw) as PatchbayLayout
+      if (!Array.isArray(parsed.bays)) return null
+      migrateLayout(parsed)
+      return parsed
+    }
+    catch {
+      return null
+    }
+  }
+
   async function loadLayout() {
-    if (!user.value) return
     loading.value = true
     try {
-      const { data, error } = await supabase
-        .from('layouts')
-        .select('*')
-        .eq('user_id', user.value.id)
-        .single()
-
-      if (error && error.code !== 'PGRST116') throw error
-
-      if (data) {
-        layout.value = data.data as PatchbayLayout
-        migrateLayout(layout.value)
-        layoutId.value = data.id
-        theme.value = data.theme || ''
-        if (data.theme) {
-          if (typeof document !== 'undefined') document.body.className = data.theme
-        }
-      }
-      else {
-        const res = await fetch('/default-layout.json')
-        const defaultLayout = (await res.json()) as PatchbayLayout
-        layout.value = defaultLayout
-        migrateLayout(layout.value)
-        const { data: inserted, error: insertErr } = await supabase
-          .from('layouts')
-          .insert({
-            user_id: user.value.id,
-            name: defaultLayout.name,
-            version: defaultLayout._v,
-            data: defaultLayout,
-            theme: '',
-          })
-          .select('id')
-          .single()
-
-        if (insertErr) throw insertErr
-        layoutId.value = inserted?.id ?? null
-      }
-    }
-    catch (e) {
-      console.error('loadLayout error:', e)
-      const res = await fetch('/default-layout.json')
-      layout.value = (await res.json()) as PatchbayLayout
+      layout.value = readStoredLayout() ?? await fetchDefaultLayout()
     }
     finally {
       loading.value = false
@@ -123,30 +104,18 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     }, SAVE_DELAY)
   }
 
-  async function saveLayout() {
-    if (!layout.value || !user.value) return
+  function saveLayout() {
+    if (!layout.value) return
     saving.value = true
     dirty.value = false
     try {
       layout.value._v = LAYOUT_VERSION
-      const payload = {
-        user_id: user.value.id,
-        name: layout.value.name,
-        version: layout.value._v,
-        data: layout.value,
-        theme: theme.value,
-      }
-
-      if (layoutId.value) {
-        await supabase.from('layouts').update(payload).eq('id', layoutId.value)
-      }
-      else {
-        const { data } = await supabase.from('layouts').insert(payload).select('id').single()
-        layoutId.value = data?.id ?? null
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(layout.value))
+      saveError.value = false
     }
-    catch (e) {
-      console.error('saveLayout error:', e)
+    catch {
+      /* Quota exceeded or storage disabled (private mode) */
+      saveError.value = true
     }
     finally {
       saving.value = false
@@ -159,23 +128,27 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     scheduleSave()
   }
 
+  function getRow(bi: number, ri: number): PatchRow | undefined {
+    return layout.value?.bays[bi]?.rows[ri]
+  }
+
   function updateBayName(bi: number, name: string) {
-    if (!layout.value) return
-    layout.value.bays[bi].name = name
+    const bay = layout.value?.bays[bi]
+    if (!bay) return
+    bay.name = name
     scheduleSave()
   }
 
-  function updateRowSection(bi: number, ri: number, patch: { sec1?: string; sec2?: string }) {
-    if (!layout.value) return
-    const row = layout.value.bays[bi].rows[ri]
+  function updateRowSection(bi: number, ri: number, patch: { sec1?: string, sec2?: string }) {
+    const row = getRow(bi, ri)
+    if (!row) return
     if (patch.sec1 !== undefined) row.sec1 = patch.sec1
     if (patch.sec2 !== undefined) row.sec2 = patch.sec2
     scheduleSave()
   }
 
   function updatePoint(bi: number, ri: number, pi: number, patch: Partial<PatchPoint>) {
-    if (!layout.value) return
-    const pt = layout.value.bays[bi].rows[ri].points[pi]
+    const pt = getRow(bi, ri)?.points[pi]
     if (!pt) return
     Object.assign(pt, patch)
     if (patch.shorthand !== undefined && !patch.shorthand) pt.shorthand = 'SPARE'
@@ -186,68 +159,82 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     abi: number, ari: number, api: number,
     dbi: number, dri: number, dpi: number,
   ) {
-    if (!layout.value) return
-    const s = layout.value.bays[abi].rows[ari].points
-    const d = layout.value.bays[dbi].rows[dri].points
-    ;[s[api], d[dpi]] = [d[dpi], s[api]]
+    const s = getRow(abi, ari)?.points
+    const d = getRow(dbi, dri)?.points
+    const a = s?.[api]
+    const b = d?.[dpi]
+    if (!s || !d || !a || !b) return
+    s[api] = b
+    d[dpi] = a
     scheduleSave()
   }
 
+  function compareKeys(a: SelectionKey, b: SelectionKey) {
+    const [ab, ar, ap] = parseKey(a)
+    const [bb, br, bp] = parseKey(b)
+    return ab !== bb ? ab - bb : ar !== br ? ar - br : ap - bp
+  }
+
   function swapSelectionTo(dbi: number, dri: number, dpi: number) {
-    if (!layout.value) return
-    const keys = Array.from(selected.value).sort((a, b) => {
-      const [ab, ar, ap] = a.split('-').map(Number)
-      const [bb, br, bp] = b.split('-').map(Number)
-      return ab !== bb ? ab - bb : ar !== br ? ar - br : ap - bp
+    const dstRow = getRow(dbi, dri)?.points
+    if (!dstRow) return
+    const selItems = Array.from(selected.value).sort(compareKeys).flatMap((k) => {
+      const [bi, ri, pi] = parseKey(k)
+      const pt = getRow(bi, ri)?.points[pi]
+      return pt ? [{ bi, ri, pi, pt }] : []
     })
-    const selItems = keys.map(k => {
-      const [bi, ri, pi] = k.split('-').map(Number)
-      return { bi, ri, pi, pt: layout.value!.bays[bi].rows[ri].points[pi] }
-    })
-    const dstRow = layout.value.bays[dbi].rows[dri].points
-    const dstItems: { bi: number; ri: number; pi: number; pt: PatchPoint }[] = []
+    const dstItems: { bi: number, ri: number, pi: number, pt: PatchPoint }[] = []
     for (let i = 0; i < selItems.length; i++) {
       const dp = dpi + i
-      if (dp < dstRow.length) dstItems.push({ bi: dbi, ri: dri, pi: dp, pt: dstRow[dp] })
+      const pt = dstRow[dp]
+      if (pt) dstItems.push({ bi: dbi, ri: dri, pi: dp, pt })
     }
     const selPts = selItems.map(x => x.pt)
     const dstPts = dstItems.map(x => x.pt)
     selItems.forEach((loc, i) => {
-      layout.value!.bays[loc.bi].rows[loc.ri].points[loc.pi] = dstPts[i] ?? sparePoint()
+      const row = getRow(loc.bi, loc.ri)
+      if (row) row.points[loc.pi] = dstPts[i] ?? sparePoint()
     })
     dstItems.forEach((loc, i) => {
-      layout.value!.bays[loc.bi].rows[loc.ri].points[loc.pi] = selPts[i]
+      const row = getRow(loc.bi, loc.ri)
+      const pt = selPts[i]
+      if (row && pt) row.points[loc.pi] = pt
     })
     selected.value = new Set()
     scheduleSave()
   }
 
-  function moveSelectionLeft() {
+  /* Move every selected jack one column, and keep it selected at its new place */
+  function moveSelection(step: -1 | 1) {
     if (!layout.value) return
-    Array.from(selected.value)
-      .sort((a, b) => Number(a.split('-')[2]) - Number(b.split('-')[2]))
-      .forEach(k => {
-        const [bi, ri, pi] = k.split('-').map(Number)
-        if (pi > 0) {
-          const r = layout.value!.bays[bi].rows[ri].points
-          ;[r[pi], r[pi - 1]] = [r[pi - 1], r[pi]]
-        }
-      })
+    const keys = Array.from(selected.value)
+      .sort((a, b) => step * (parseKey(b)[2] - parseKey(a)[2]))
+    const next = new Set<SelectionKey>()
+    keys.forEach((k) => {
+      const [bi, ri, pi] = parseKey(k)
+      const r = getRow(bi, ri)?.points
+      const to = pi + step
+      const a = r?.[pi]
+      const b = r?.[to]
+      if (r && a && b && !next.has(`${bi}-${ri}-${to}`)) {
+        r[pi] = b
+        r[to] = a
+        next.add(`${bi}-${ri}-${to}`)
+      }
+      else {
+        next.add(k)
+      }
+    })
+    selected.value = next
     scheduleSave()
   }
 
+  function moveSelectionLeft() {
+    moveSelection(-1)
+  }
+
   function moveSelectionRight() {
-    if (!layout.value) return
-    Array.from(selected.value)
-      .sort((a, b) => Number(b.split('-')[2]) - Number(a.split('-')[2]))
-      .forEach(k => {
-        const [bi, ri, pi] = k.split('-').map(Number)
-        const r = layout.value!.bays[bi].rows[ri].points
-        if (pi < r.length - 1) {
-          ;[r[pi], r[pi + 1]] = [r[pi + 1], r[pi]]
-        }
-      })
-    scheduleSave()
+    moveSelection(1)
   }
 
   function addBay() {
@@ -299,35 +286,30 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   }
 
   async function importJson(file: File) {
-    const text = await file.text()
-    try {
-      const parsed = JSON.parse(text) as PatchbayLayout
-      if (!parsed.bays || !Array.isArray(parsed.bays)) throw new Error('Invalid structure')
-      layout.value = parsed
-      scheduleSave()
-    }
-    catch {
-      throw new Error('Invalid JSON')
-    }
+    const parsed = JSON.parse(await file.text()) as PatchbayLayout
+    if (!parsed.bays || !Array.isArray(parsed.bays)) throw new Error('Invalid structure')
+    migrateLayout(parsed)
+    layout.value = parsed
+    clearSelection()
+    scheduleSave()
   }
 
   async function resetToDefault() {
-    if (!confirm('Reset to default layout? Current layout will be lost.')) return
-    const res = await fetch('/default-layout.json')
-    layout.value = (await res.json()) as PatchbayLayout
+    layout.value = await fetchDefaultLayout()
+    clearSelection()
     scheduleSave()
   }
 
   // Migrate old sec1/sec2 to groups
-  function migrateRowGroups(row: import('~/types/patchbay').PatchRow) {
+  function migrateRowGroups(row: PatchRow) {
     if (row.groups && row.groups.length > 0) return
     row.groups = []
     const mid = Math.min(MID_DIVIDER, row.points.length)
     if (row.sec1) {
-      row.groups.push({ id: uid(), from: 0, to: mid - 1, label: row.sec1, color: GROUP_PALETTE[0] })
+      row.groups.push({ id: uid(), from: 0, to: mid - 1, label: row.sec1, color: GROUP_PALETTE[0] ?? '#6b99ff' })
     }
     if (row.sec2 && row.points.length > mid) {
-      row.groups.push({ id: uid(), from: mid, to: row.points.length - 1, label: row.sec2, color: GROUP_PALETTE[1] })
+      row.groups.push({ id: uid(), from: mid, to: row.points.length - 1, label: row.sec2, color: GROUP_PALETTE[1] ?? '#e0820a' })
     }
   }
 
@@ -335,12 +317,10 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     l.bays.forEach(bay => {
       bay.rows.forEach(row => {
         // Migrate label → shorthand for v19 data
-        row.points.forEach(pt => {
-          if (!('shorthand' in pt) || !(pt as any).shorthand) {
-            (pt as any).shorthand = (pt as any).label || 'SPARE'
-            if (!(pt as any).label || (pt as any).label === (pt as any).shorthand) {
-              (pt as any).label = ''
-            }
+        row.points.forEach((pt: Partial<PatchPoint>) => {
+          if (!pt.shorthand) {
+            pt.shorthand = pt.label || 'SPARE'
+            if (!pt.label || pt.label === pt.shorthand) pt.label = ''
           }
         })
         migrateRowGroups(row)
@@ -350,8 +330,8 @@ export const usePatchbayStore = defineStore('patchbay', () => {
 
   // Group management
   function addGroup(bi: number, ri: number, group: Omit<PatchGroup, 'id'>) {
-    if (!layout.value) return
-    const row = layout.value.bays[bi].rows[ri]
+    const row = getRow(bi, ri)
+    if (!row) return
     if (!row.groups) row.groups = []
     row.groups.push({ ...group, id: uid() })
     row.groups.sort((a, b) => a.from - b.from)
@@ -359,18 +339,18 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   }
 
   function updateGroup(bi: number, ri: number, groupId: string, patch: Partial<Omit<PatchGroup, 'id'>>) {
-    if (!layout.value) return
-    const row = layout.value.bays[bi].rows[ri]
+    const row = getRow(bi, ri)
+    if (!row) return
     const g = row.groups?.find(g => g.id === groupId)
     if (!g) return
     Object.assign(g, patch)
-    row.groups!.sort((a, b) => a.from - b.from)
+    row.groups?.sort((a, b) => a.from - b.from)
     scheduleSave()
   }
 
   function removeGroup(bi: number, ri: number, groupId: string) {
-    if (!layout.value) return
-    const row = layout.value.bays[bi].rows[ri]
+    const row = getRow(bi, ri)
+    if (!row) return
     if (!row.groups) return
     row.groups = row.groups.filter(g => g.id !== groupId)
     scheduleSave()
@@ -380,10 +360,11 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   const singleSelectedPoint = computed(() => {
     if (selected.value.size !== 1 || !layout.value) return null
     const key = Array.from(selected.value)[0]
-    const [bi, ri, pi] = key.split('-').map(Number)
+    if (!key) return null
+    const [bi, ri, pi] = parseKey(key)
     const bay = layout.value.bays[bi]
-    if (!bay || !bay.rows[ri] || !bay.rows[ri].points[pi]) return null
-    const point = bay.rows[ri].points[pi]
+    const point = bay?.rows[ri]?.points[pi]
+    if (!bay || !point) return null
     const partnerRi = ri === 0 ? 1 : 0
     const partner = bay.rows[partnerRi]?.points[pi] ?? null
     return { bi, ri, pi, point, partner, partnerRi, bayName: bay.name }
@@ -391,10 +372,9 @@ export const usePatchbayStore = defineStore('patchbay', () => {
 
   return {
     layout,
-    layoutId,
-    theme,
     loading,
     saving,
+    saveError,
     dirty,
     selected,
     brushing,

@@ -7,18 +7,18 @@ const visible = computed(() => store.selectionCount > 0)
 const isSingle = computed(() => store.selectionCount === 1)
 const sp = computed(() => store.singleSelectedPoint)
 
-const sigOptions: { value: SignalType; label: string }[] = [
-  { value: 'mic', label: 'MIC' },
-  { value: 'line', label: 'LINE' },
-  { value: 'inst', label: 'INST' },
+const sigOptions: { value: SignalType, label: string }[] = [
+  { value: 'mic', label: 'Mic' },
+  { value: 'line', label: 'Line' },
+  { value: 'inst', label: 'Inst' },
   { value: 'cv', label: 'CV' },
-  { value: 'none', label: '—' },
+  { value: 'none', label: 'Ingen' },
 ]
 
-const normOptions: { value: NormalType; label: string }[] = [
-  { value: 'full', label: 'FULL' },
-  { value: 'half', label: 'HALF' },
-  { value: 'free', label: 'FREE' },
+const normOptions: { value: NormalType, label: string }[] = [
+  { value: 'full', label: 'Full' },
+  { value: 'half', label: 'Half' },
+  { value: 'free', label: 'Ingen' },
 ]
 
 function setSig(sig: SignalType) {
@@ -37,26 +37,15 @@ function onShorthandInput(e: Event) {
   store.updatePoint(sp.value.bi, sp.value.ri, sp.value.pi, { shorthand: val || 'SPARE' })
 }
 
-function onLabelInput(e: Event) {
-  if (!sp.value) return
-  const val = (e.target as HTMLInputElement).value
-  store.updatePoint(sp.value.bi, sp.value.ri, sp.value.pi, { label: val })
-}
-
-function openNotesModal() {
+function openEditModal() {
   if (!sp.value) return
   store.editTarget = { bi: sp.value.bi, ri: sp.value.ri, pi: sp.value.pi }
   store.editModalOpen = true
 }
 
-function sigColor(sig: SignalType) {
-  if (sig === 'none') return 'var(--pb-text-dim)'
-  return `var(--pb-${sig}-dot)`
-}
-
 const posLabel = computed(() => {
   if (!sp.value) return ''
-  return `B${sp.value.bi + 1} · ${sp.value.ri === 0 ? 'TOP' : 'BTM'} · #${sp.value.pi + 1}`
+  return `Bay ${sp.value.bi + 1} · ${sp.value.ri === 0 ? 'top' : 'bund'} · ${sp.value.pi + 1}`
 })
 
 const traceLabel = computed(() => {
@@ -64,7 +53,7 @@ const traceLabel = computed(() => {
   if (sp.value.point.norm === 'free') return null
   const normText = sp.value.point.norm === 'full' ? 'full normal' : 'half normal'
   const partnerName = sp.value.partner.label || sp.value.partner.shorthand
-  return `→ ${partnerName} (${sp.value.partnerRi === 0 ? 'TOP' : 'BTM'} · ${normText})`
+  return `Normalt til ${partnerName} (${sp.value.partnerRi === 0 ? 'top' : 'bund'}, ${normText})`
 })
 </script>
 
@@ -72,169 +61,92 @@ const traceLabel = computed(() => {
   <Transition name="selbar">
     <div
       v-show="visible"
-      class="fixed bottom-3 left-1/2 z-[200] -translate-x-1/2 rounded border shadow-2xl"
-      :style="{
-        background: '#1a1a1a',
-        borderColor: '#333',
-      }"
+      class="selbar"
+      role="toolbar"
+      aria-label="Valgte stik"
+      @mousedown.stop
     >
-      <!-- Single selection: inline edit + trace -->
       <template v-if="isSingle && sp">
-        <div class="flex items-center gap-2 px-3 py-1.5">
-          <!-- Position label -->
-          <span
-            class="whitespace-nowrap text-[8px] tracking-[0.15em]"
-            :style="{ color: 'var(--pb-text-dim)' }"
-          >
-            {{ posLabel }}
-          </span>
+        <div class="selbar__row">
+          <span class="selbar__pos">{{ posLabel }}</span>
 
-          <div class="mx-1 h-4 w-px" style="background: #333" />
-
-          <!-- Shorthand input -->
+          <label class="sr-only" for="selbar-short">Kortnavn</label>
           <input
+            id="selbar-short"
             :value="sp.point.shorthand"
             type="text"
             maxlength="8"
-            placeholder="SHORT"
-            class="h-5 w-18 rounded border bg-transparent px-1.5 text-[9px] font-bold uppercase tracking-wider outline-none focus:border-[var(--pb-full)]"
-            :style="{ borderColor: '#444', color: 'var(--pb-text)' }"
+            class="selbar__input"
+            spellcheck="false"
             @input="onShorthandInput"
-            @mousedown.stop
           >
 
-          <!-- Label (full name) input -->
-          <input
-            :value="sp.point.label"
-            type="text"
-            placeholder="Full name..."
-            class="h-5 w-36 rounded border bg-transparent px-1.5 text-[9px] tracking-wider outline-none placeholder:text-gray-600 focus:border-[var(--pb-full)]"
-            :style="{ borderColor: '#333', color: 'var(--pb-text-dim)' }"
-            @input="onLabelInput"
-            @mousedown.stop
-          >
-
-          <div class="mx-0.5 h-4 w-px" style="background: #333" />
-
-          <!-- Signal type buttons -->
-          <div class="flex gap-px">
+          <div class="selbar__seg" role="group" aria-label="Signal">
             <button
               v-for="s in sigOptions"
               :key="s.value"
-              class="h-5 px-1.5 text-[7px] font-bold uppercase tracking-wider transition-all"
-              :class="sp.point.sig === s.value ? 'rounded' : 'opacity-40 hover:opacity-70'"
-              :style="{
-                color: sp.point.sig === s.value ? sigColor(s.value) : 'var(--pb-text-dim)',
-                background: sp.point.sig === s.value ? 'rgba(255,255,255,0.08)' : 'transparent',
-              }"
+              type="button"
+              class="selbar__btn"
+              :aria-pressed="sp.point.sig === s.value"
               @click="setSig(s.value)"
-              @mousedown.stop
             >
+              <span
+                v-if="s.value !== 'none'"
+                class="selbar__dot"
+                :style="{ background: `var(--pb-${s.value}-dot)` }"
+              />
               {{ s.label }}
             </button>
           </div>
 
-          <div class="mx-0.5 h-4 w-px" style="background: #333" />
-
-          <!-- Normal type buttons -->
-          <div class="flex gap-px">
+          <div class="selbar__seg" role="group" aria-label="Normaling">
             <button
               v-for="n in normOptions"
               :key="n.value"
-              class="h-5 px-1.5 text-[7px] font-bold uppercase tracking-wider transition-all"
-              :class="sp.point.norm === n.value ? 'rounded' : 'opacity-40 hover:opacity-70'"
-              :style="{
-                color: sp.point.norm === n.value
-                  ? (n.value === 'full' ? 'var(--pb-full)' : n.value === 'half' ? 'var(--pb-half)' : 'var(--pb-text)')
-                  : 'var(--pb-text-dim)',
-                background: sp.point.norm === n.value ? 'rgba(255,255,255,0.08)' : 'transparent',
-              }"
+              type="button"
+              class="selbar__btn"
+              :aria-pressed="sp.point.norm === n.value"
               @click="setNorm(n.value)"
-              @mousedown.stop
             >
               {{ n.label }}
             </button>
           </div>
 
-          <div class="mx-0.5 h-4 w-px" style="background: #333" />
-
-          <!-- Notes button -->
-          <button
-            class="flex h-5 items-center gap-1 rounded px-1.5 text-[7px] uppercase tracking-wider transition-colors hover:bg-white/10"
-            :style="{ color: sp.point.notes ? 'var(--pb-full)' : 'var(--pb-text-dim)' }"
-            @click="openNotesModal"
-            @mousedown.stop
-          >
-            {{ sp.point.notes ? '✎ NOTES' : '+ NOTES' }}
-          </button>
-
-          <div class="mx-0.5 h-4 w-px" style="background: #333" />
-
-          <!-- Move + Clear -->
-          <button
-            class="h-5 px-1 text-[8px] text-gray-400 transition-colors hover:text-white"
-            @click="store.moveSelectionLeft"
-          >
-            ◀
-          </button>
-          <button
-            class="h-5 px-1 text-[8px] text-gray-400 transition-colors hover:text-white"
-            @click="store.moveSelectionRight"
-          >
-            ▶
-          </button>
-          <button
-            class="h-5 px-1.5 text-[7px] uppercase tracking-wider text-gray-500 transition-colors hover:text-red-400"
-            @click="store.clearSelection"
-          >
-            ✕
-          </button>
+          <div class="selbar__seg">
+            <button type="button" class="selbar__btn" @click="openEditModal">
+              {{ sp.point.notes ? 'Redigér og noter' : 'Redigér' }}
+            </button>
+            <button type="button" class="selbar__btn" aria-label="Flyt til venstre" @click="store.moveSelectionLeft">
+              ◀
+            </button>
+            <button type="button" class="selbar__btn" aria-label="Flyt til højre" @click="store.moveSelectionRight">
+              ▶
+            </button>
+            <button type="button" class="selbar__btn" aria-label="Fravælg" @click="store.clearSelection">
+              ✕
+            </button>
+          </div>
         </div>
 
-        <!-- Trace line (task 6) -->
-        <div
-          v-if="traceLabel"
-          class="border-t px-3 py-1 text-[8px] tracking-wider"
-          :style="{ borderColor: '#333', color: 'var(--pb-half)' }"
-        >
+        <div v-if="traceLabel" class="selbar__trace">
           {{ traceLabel }}
         </div>
       </template>
 
-      <!-- Multi selection: move/clear -->
       <template v-else>
-        <div class="flex items-center gap-2 px-3 py-1.5">
-          <span
-            class="text-[9px] tracking-[0.1em]"
-            :style="{ color: 'var(--pb-text-dim)' }"
-          >
-            {{ store.selectionCount }} selected
-          </span>
-          <UButton
-            variant="outline"
-            size="xs"
-            class="uppercase tracking-wider"
-            @click="store.moveSelectionLeft"
-          >
-            ◀ MOVE
-          </UButton>
-          <UButton
-            variant="outline"
-            size="xs"
-            class="uppercase tracking-wider"
-            @click="store.moveSelectionRight"
-          >
-            MOVE ▶
-          </UButton>
-          <UButton
-            variant="outline"
-            size="xs"
-            color="error"
-            class="uppercase tracking-wider"
-            @click="store.clearSelection"
-          >
-            CLEAR
-          </UButton>
+        <div class="selbar__row">
+          <span class="selbar__pos">{{ store.selectionCount }} stik valgt</span>
+          <div class="selbar__seg">
+            <button type="button" class="selbar__btn" @click="store.moveSelectionLeft">
+              ◀ Flyt
+            </button>
+            <button type="button" class="selbar__btn" @click="store.moveSelectionRight">
+              Flyt ▶
+            </button>
+            <button type="button" class="selbar__btn" @click="store.clearSelection">
+              Fravælg
+            </button>
+          </div>
         </div>
       </template>
     </div>
@@ -242,6 +154,93 @@ const traceLabel = computed(() => {
 </template>
 
 <style scoped>
+.selbar {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  z-index: 200;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  background: #141412;
+  border: 1px solid #3a3a33;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+  color: var(--pb-text);
+  font-size: 14px;
+}
+
+.selbar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 8px 12px;
+}
+
+.selbar__pos {
+  color: var(--pb-text-dim);
+  white-space: nowrap;
+}
+
+.selbar__input {
+  width: 10ch;
+  height: 34px;
+  padding: 0 8px;
+  background: transparent;
+  border: 1px solid #3a3a33;
+  color: var(--pb-text);
+  font: inherit;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.selbar__input:focus {
+  border-color: var(--pb-full);
+}
+
+.selbar__seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.selbar__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--pb-text-dim);
+  font: inherit;
+  cursor: pointer;
+}
+
+.selbar__btn:hover,
+.selbar__btn:focus-visible {
+  color: var(--pb-text);
+  border-color: #3a3a33;
+}
+
+.selbar__btn[aria-pressed='true'] {
+  color: var(--pb-text);
+  border-color: var(--pb-full);
+  background: rgba(107, 153, 255, 0.14);
+}
+
+.selbar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.selbar__trace {
+  padding: 6px 12px;
+  border-top: 1px solid #3a3a33;
+  color: var(--pb-half);
+}
+
 .selbar-enter-active { transition: opacity 0.15s ease, transform 0.15s ease; }
 .selbar-leave-active { transition: opacity 0.1s ease; }
 .selbar-enter-from { opacity: 0; transform: translate(-50%, 8px); }

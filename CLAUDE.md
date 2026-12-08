@@ -1,62 +1,54 @@
 # Patchbay
 
-Audio patchbay editor - visualiserer og redigerer patch points for fysiske patchbays i et studie.
+Audio patchbay editor: shows and edits the patch points of a studio's physical patchbays. A Lab project on allanasp.dk, served at patchbay.allanasp.dk. Open source (MIT).
 
 ## Tech stack
 
-- **Nuxt 4** (CSR-only, SSR: false)
-- **Nuxt UI 3** for UI components
-- **Supabase** for auth + data (one layout per user)
-- **Pinia** for state management
-- **Bun** as package manager and runtime
-- **TypeScript**
-- **Vercel** for deployment (CDG1 region)
+- **Nuxt 4**, client only (`ssr: false`), built static with `nuxt generate`
+- **Grundtone** (`@grundtone/nuxt`, components prefixed `GT`, e.g. `<GTButton>`, `<GTModal>`) for UI chrome and theme
+- **Tailwind v4** utilities (no preflight) for the panel drawing
+- **Pinia** for state, persisted to localStorage (key `patchbay-layout`)
+- **Bun** as package manager
+- **Vercel** static deploy via git push to main
+
+No backend and no login.
 
 ## Project structure
 
 ```
 app/
-  components/patchbay/   # 15 Vue components (PatchbayView, PatchbayJack, etc.)
-  composables/           # useTheme, usePatchbaySelection, usePatchbayDragDrop
-  stores/patchbay.ts     # Main Pinia store - all state + actions
-  types/patchbay.ts      # TypeScript types (PatchPoint, PatchRow, PatchBay, etc.)
-  pages/                 # index (main), login, auth/callback
-  layouts/               # default (app), auth (login)
-  middleware/auth.ts     # Route guard
-assets/css/patchbay.css  # Theme CSS variables (5 themes)
-public/default-layout.json  # Default layout for new users
-supabase/migrations/     # DB schema
+  components/patchbay/   # Patchbay* components (View, Bay, Jack, Topbar, SelectionBar, EditModal ...)
+  composables/           # usePatchbaySelection, usePatchbayDragDrop
+  stores/patchbay.ts     # Pinia store: all state + actions, localStorage save, parseKey()
+  types/patchbay.ts      # PatchPoint, PatchRow, PatchBay, PatchbayLayout
+  pages/index.vue        # Intro, the editor, about section
+  assets/css/            # main.css (Tailwind utilities) + patchbay.css (--pb-* colours)
+public/default-layout.json  # Example layout (Allan's own studio, approved for public use)
+scripts/og-image.py      # Draws og.png and apple-touch-icon.png
+scripts/typecheck.mjs    # nuxt typecheck, ignoring errors inside @grundtone/vue sources
 ```
 
 ## Key concepts
 
-- **PatchPoint**: A single jack (label, signal type, normal type, notes)
-- **PatchRow**: A row of up to 48 points, with section labels
-- **PatchBay**: Always 2 rows (TOP/BTM), represents one physical bay
-- **PatchbayLayout**: Collection of bays
-- **Signal types**: mic, line, inst, cv, none
-- **Normal types**: full, half, free
-- **Themes**: default (amber), t-green, t-blue, t-tape, t-paper
-
-## Data flow
-
-1. Layout loads from Supabase on mount (or creates default)
-2. All edits go through Pinia store actions
-3. Store debounce-saves to Supabase (500ms)
-4. Theme persisted to localStorage + DB
+- **PatchPoint**: one jack (shorthand, label, signal type, normal type, notes)
+- **PatchRow**: up to 48 points plus named groups
+- **PatchBay**: always 2 rows (top/bottom)
+- **Selection key**: `"bay-row-point"` indexes, parse with `parseKey()`
+- **Signal types**: mic, line, inst, cv, none. **Normal types**: full, half, free
 
 ## Commands
 
 ```bash
-bun run dev      # Start dev server
-bun run build    # Production build
-bun run preview  # Preview production build
+bun run dev
+bun run generate
+bun run lint
+bun run typecheck
 ```
 
 ## Conventions
 
-- Components are in `app/components/patchbay/` with `Patchbay` prefix
-- All state mutations go through the Pinia store, never directly
-- CSS uses custom properties prefixed with `--pb-` in patchbay.css
-- Use Nuxt UI 3 components where possible
-- IBM Plex Mono is the only font
+- All state mutations go through the Pinia store
+- Colours are `--pb-*` custom properties in patchbay.css, Lab palette: bg `#0a0a09`, ink `#f2ede0`, accent `#6b99ff`
+- Fonts: Staatliches for headings, Alata for text
+- Visible copy is Danish; faceplate labels (TOP, BTM, SPARE) stay as printed hardware text
+- Scoped SFC styles use `/* */` comments. No `any`, no `withDefaults`

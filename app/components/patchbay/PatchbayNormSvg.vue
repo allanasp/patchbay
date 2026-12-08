@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { parseKey } from '~/stores/patchbay'
 import type { PatchPoint } from '~/types/patchbay'
 import { JACK_STRIDE, JACK_WIDTH, MID_DIV_W } from '~/types/patchbay'
 
@@ -18,7 +19,7 @@ function colX(i: number) {
 
 const hoveredCol = computed(() => {
   if (!store.hoveredJack) return -1
-  const [bi, _ri, pi] = store.hoveredJack.split('-').map(Number)
+  const [bi, , pi] = parseKey(store.hoveredJack)
   return bi === props.bi ? pi : -1
 })
 

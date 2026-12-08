@@ -102,7 +102,7 @@ function onMouseLeave() {
     draggable="true"
     class="jack-unit flex cursor-grab flex-col items-center gap-0.5 w-12 shrink-0 rounded-sm p-0.5 transition-all duration-150 active:cursor-grabbing"
     :class="[
-      isSelected ? 'bg-[color:rgba(224,130,10,0.18)]' : 'hover:bg-black/5',
+      isSelected ? 'bg-[color:rgba(74,120,224,0.22)]' : 'hover:bg-black/5',
       isSpare && !isHoveredPartner ? 'opacity-60' : '',
       isHoveredPartner ? 'jack-partner-highlight' : '',
       isHoveredSelf ? 'jack-self-hover' : '',
