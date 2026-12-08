@@ -1,10 +1,10 @@
 {
-  "_v": 20,
+  "_v": 21,
   "name": "STUDIO",
   "bays": [
     {
       "id": "u1_jhz",
-      "name": "BAY 1 — MIC LEVEL · STAGEBOX · PREAMP INPUTS",
+      "name": "MIC LEVEL · STAGEBOX · PREAMP INPUTS",
       "rows": [
         {
           "id": "u2_hx9",
@@ -16,7 +16,10 @@
               "shorthand": "STGBX 01",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "01",
+              "dir": "out"
             },
             {
               "id": "u4_73e",
@@ -24,7 +27,10 @@
               "shorthand": "STGBX 02",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "02",
+              "dir": "out"
             },
             {
               "id": "u5_g59",
@@ -32,7 +38,10 @@
               "shorthand": "STGBX 03",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "03",
+              "dir": "out"
             },
             {
               "id": "u6_pun",
@@ -40,7 +49,10 @@
               "shorthand": "STGBX 04",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "04",
+              "dir": "out"
             },
             {
               "id": "u7_j7u",
@@ -48,7 +60,10 @@
               "shorthand": "STGBX 05",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "05",
+              "dir": "out"
             },
             {
               "id": "u8_ig1",
@@ -56,7 +71,10 @@
               "shorthand": "STGBX 06",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "06",
+              "dir": "out"
             },
             {
               "id": "u9_p7v",
@@ -64,7 +82,10 @@
               "shorthand": "STGBX 07",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "07",
+              "dir": "out"
             },
             {
               "id": "u10_wvs",
@@ -72,7 +93,10 @@
               "shorthand": "STGBX 08",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "08",
+              "dir": "out"
             },
             {
               "id": "u11_n2z",
@@ -80,7 +104,10 @@
               "shorthand": "STGBX 09",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "09",
+              "dir": "out"
             },
             {
               "id": "u12_z04",
@@ -88,7 +115,10 @@
               "shorthand": "STGBX 10",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "10",
+              "dir": "out"
             },
             {
               "id": "u13_oy5",
@@ -96,7 +126,10 @@
               "shorthand": "STGBX 11",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "11",
+              "dir": "out"
             },
             {
               "id": "u14_sdn",
@@ -104,7 +137,10 @@
               "shorthand": "STGBX 12",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "12",
+              "dir": "out"
             },
             {
               "id": "u15_nav",
@@ -112,7 +148,10 @@
               "shorthand": "STGBX 13",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "13",
+              "dir": "out"
             },
             {
               "id": "u16_fq2",
@@ -120,7 +159,10 @@
               "shorthand": "STGBX 14",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "14",
+              "dir": "out"
             },
             {
               "id": "u17_gge",
@@ -128,7 +170,10 @@
               "shorthand": "STGBX 15",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "15",
+              "dir": "out"
             },
             {
               "id": "u18_bk3",
@@ -136,7 +181,10 @@
               "shorthand": "STGBX 16",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "16",
+              "dir": "out"
             },
             {
               "id": "u19_0lp",
@@ -144,7 +192,10 @@
               "shorthand": "STGBX 17",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "17",
+              "dir": "out"
             },
             {
               "id": "u20_521",
@@ -152,7 +203,10 @@
               "shorthand": "STGBX 18",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "18",
+              "dir": "out"
             },
             {
               "id": "u21_dax",
@@ -160,7 +214,10 @@
               "shorthand": "STGBX 19",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "19",
+              "dir": "out"
             },
             {
               "id": "u22_coq",
@@ -168,7 +225,10 @@
               "shorthand": "STGBX 20",
               "sig": "mic",
               "norm": "full",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_stgbx",
+              "port": "20",
+              "dir": "out"
             },
             {
               "id": "u23_tgb",
@@ -176,7 +236,10 @@
               "shorthand": "SUM OUT L",
               "sig": "mic",
               "norm": "full",
-              "notes": "DIY passive summer out L — all A16 outs summed to mic level."
+              "notes": "DIY passive summer out L — all A16 outs summed to mic level.",
+              "deviceId": "d_sum",
+              "port": "OUT L",
+              "dir": "out"
             },
             {
               "id": "u24_r5w",
@@ -184,7 +247,10 @@
               "shorthand": "SUM OUT R",
               "sig": "mic",
               "norm": "full",
-              "notes": "DIY passive summer out R."
+              "notes": "DIY passive summer out R.",
+              "deviceId": "d_sum",
+              "port": "OUT R",
+              "dir": "out"
             },
             {
               "id": "u25_fc2",
@@ -192,7 +258,10 @@
               "shorthand": "PAD OUT L",
               "sig": "mic",
               "norm": "full",
-              "notes": "DIY pad box out L — line→mic converter, appears at Bay 1 full-normal target."
+              "notes": "DIY pad box out L — line→mic converter, appears at Bay 1 full-normal target.",
+              "deviceId": "d_pad",
+              "port": "OUT L",
+              "dir": "out"
             },
             {
               "id": "u26_x30",
@@ -200,7 +269,10 @@
               "shorthand": "PAD OUT R",
               "sig": "mic",
               "norm": "full",
-              "notes": "DIY pad box out R."
+              "notes": "DIY pad box out R.",
+              "deviceId": "d_pad",
+              "port": "OUT R",
+              "dir": "out"
             },
             {
               "id": "u4_vqn",
@@ -394,22 +466,6 @@
               "norm": "free",
               "notes": ""
             }
-          ],
-          "groups": [
-            {
-              "id": "g101",
-              "from": 0,
-              "to": 23,
-              "label": "STAGEBOX RETURNS",
-              "color": "#e0820a"
-            },
-            {
-              "id": "g102",
-              "from": 24,
-              "to": 47,
-              "label": "SUM · PAD · SPARE",
-              "color": "#2a8ab8"
-            }
           ]
         },
         {
@@ -422,7 +478,10 @@
               "shorthand": "JOE 1 IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "Joe Meek VC1 ch1 mic/inst input."
+              "notes": "Joe Meek VC1 ch1 mic/inst input.",
+              "deviceId": "d_joe",
+              "port": "1 IN",
+              "dir": "in"
             },
             {
               "id": "u2_3h0",
@@ -430,7 +489,10 @@
               "shorthand": "JOE 2 IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "Joe Meek VC1 ch2 mic/inst input."
+              "notes": "Joe Meek VC1 ch2 mic/inst input.",
+              "deviceId": "d_joe",
+              "port": "2 IN",
+              "dir": "in"
             },
             {
               "id": "u3_393",
@@ -438,7 +500,10 @@
               "shorthand": "SPL L IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "SPL Gold Mike 9844 ch1."
+              "notes": "SPL Gold Mike 9844 ch1.",
+              "deviceId": "d_spl",
+              "port": "L IN",
+              "dir": "in"
             },
             {
               "id": "u4_29v",
@@ -446,7 +511,10 @@
               "shorthand": "SPL R IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "SPL Gold Mike 9844 ch2."
+              "notes": "SPL Gold Mike 9844 ch2.",
+              "deviceId": "d_spl",
+              "port": "R IN",
+              "dir": "in"
             },
             {
               "id": "u5_5oy",
@@ -454,7 +522,10 @@
               "shorthand": "TWIN MIC1",
               "sig": "mic",
               "norm": "free",
-              "notes": "Apollo Twin ch1 rear XLR/TRS."
+              "notes": "Apollo Twin ch1 rear XLR/TRS.",
+              "deviceId": "d_twin",
+              "port": "MIC1",
+              "dir": "in"
             },
             {
               "id": "u6_q20",
@@ -462,7 +533,10 @@
               "shorthand": "TWIN MIC2",
               "sig": "mic",
               "norm": "free",
-              "notes": "Apollo Twin ch2 rear XLR/TRS."
+              "notes": "Apollo Twin ch2 rear XLR/TRS.",
+              "deviceId": "d_twin",
+              "port": "MIC2",
+              "dir": "in"
             },
             {
               "id": "u7_i3z",
@@ -470,7 +544,10 @@
               "shorthand": "710D 1 IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "API 4-710D ch1."
+              "notes": "API 4-710D ch1.",
+              "deviceId": "d_710d",
+              "port": "1 IN",
+              "dir": "in"
             },
             {
               "id": "u8_i0b",
@@ -478,7 +555,10 @@
               "shorthand": "710D 2 IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "API 4-710D ch2."
+              "notes": "API 4-710D ch2.",
+              "deviceId": "d_710d",
+              "port": "2 IN",
+              "dir": "in"
             },
             {
               "id": "u9_vqa",
@@ -486,7 +566,10 @@
               "shorthand": "710D 3 IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "API 4-710D ch3."
+              "notes": "API 4-710D ch3.",
+              "deviceId": "d_710d",
+              "port": "3 IN",
+              "dir": "in"
             },
             {
               "id": "u10_n0n",
@@ -494,7 +577,10 @@
               "shorthand": "710D 4 IN",
               "sig": "mic",
               "norm": "free",
-              "notes": "API 4-710D ch4."
+              "notes": "API 4-710D ch4.",
+              "deviceId": "d_710d",
+              "port": "4 IN",
+              "dir": "in"
             },
             {
               "id": "u11_vqe",
@@ -502,7 +588,10 @@
               "shorthand": "FP32 IN1",
               "sig": "mic",
               "norm": "free",
-              "notes": "Shure FP32 ch1."
+              "notes": "Shure FP32 ch1.",
+              "deviceId": "d_fp32",
+              "port": "IN1",
+              "dir": "in"
             },
             {
               "id": "u12_czf",
@@ -510,7 +599,10 @@
               "shorthand": "FP32 IN2",
               "sig": "mic",
               "norm": "free",
-              "notes": "Shure FP32 ch2."
+              "notes": "Shure FP32 ch2.",
+              "deviceId": "d_fp32",
+              "port": "IN2",
+              "dir": "in"
             },
             {
               "id": "u13_y2e",
@@ -518,7 +610,10 @@
               "shorthand": "FP32 IN3",
               "sig": "mic",
               "norm": "free",
-              "notes": "Shure FP32 ch3."
+              "notes": "Shure FP32 ch3.",
+              "deviceId": "d_fp32",
+              "port": "IN3",
+              "dir": "in"
             },
             {
               "id": "u148_cmw",
@@ -800,22 +895,6 @@
               "norm": "free",
               "notes": ""
             }
-          ],
-          "groups": [
-            {
-              "id": "g103",
-              "from": 0,
-              "to": 23,
-              "label": "PREAMP INPUTS",
-              "color": "#e0820a"
-            },
-            {
-              "id": "g104",
-              "from": 24,
-              "to": 47,
-              "label": "STAGEBOX INSERTS",
-              "color": "#2a8ab8"
-            }
           ]
         }
       ],
@@ -823,7 +902,7 @@
     },
     {
       "id": "u52_gf6",
-      "name": "BAY 2 — LINE LEVEL HIGHWAY · DAW I/O · TAPE MACHINES · SYNTHS",
+      "name": "LINE LEVEL HIGHWAY · DAW I/O · TAPE MACHINES · SYNTHS",
       "rows": [
         {
           "id": "u53_7t5",
@@ -835,7 +914,10 @@
               "shorthand": "JOE 1 OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "Joe Meek ch1 out → A16 IN 1."
+              "notes": "Joe Meek ch1 out → A16 IN 1.",
+              "deviceId": "d_joe",
+              "port": "1 OUT",
+              "dir": "out"
             },
             {
               "id": "u55_b0e",
@@ -843,7 +925,10 @@
               "shorthand": "JOE 2 OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "Joe Meek ch2 out → A16 IN 2."
+              "notes": "Joe Meek ch2 out → A16 IN 2.",
+              "deviceId": "d_joe",
+              "port": "2 OUT",
+              "dir": "out"
             },
             {
               "id": "u56_azv",
@@ -851,7 +936,10 @@
               "shorthand": "SPL L OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "SPL ch1 out → A16 IN 3."
+              "notes": "SPL ch1 out → A16 IN 3.",
+              "deviceId": "d_spl",
+              "port": "L OUT",
+              "dir": "out"
             },
             {
               "id": "u57_2ff",
@@ -859,7 +947,10 @@
               "shorthand": "SPL R OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "SPL ch2 out → A16 IN 4."
+              "notes": "SPL ch2 out → A16 IN 4.",
+              "deviceId": "d_spl",
+              "port": "R OUT",
+              "dir": "out"
             },
             {
               "id": "u58_2qb",
@@ -867,7 +958,10 @@
               "shorthand": "710D 1 OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "API ch1 out → A16 IN 5."
+              "notes": "API ch1 out → A16 IN 5.",
+              "deviceId": "d_710d",
+              "port": "1 OUT",
+              "dir": "out"
             },
             {
               "id": "u59_7ce",
@@ -875,7 +969,10 @@
               "shorthand": "710D 2 OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "API ch2 out → A16 IN 6."
+              "notes": "API ch2 out → A16 IN 6.",
+              "deviceId": "d_710d",
+              "port": "2 OUT",
+              "dir": "out"
             },
             {
               "id": "u60_oxx",
@@ -883,7 +980,10 @@
               "shorthand": "710D 3 OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "API ch3 out → A16 IN 7."
+              "notes": "API ch3 out → A16 IN 7.",
+              "deviceId": "d_710d",
+              "port": "3 OUT",
+              "dir": "out"
             },
             {
               "id": "u61_52p",
@@ -891,7 +991,10 @@
               "shorthand": "710D 4 OUT",
               "sig": "line",
               "norm": "half",
-              "notes": "API ch4 out → A16 IN 8."
+              "notes": "API ch4 out → A16 IN 8.",
+              "deviceId": "d_710d",
+              "port": "4 OUT",
+              "dir": "out"
             },
             {
               "id": "u62_xrh",
@@ -899,7 +1002,10 @@
               "shorthand": "REVOX OUT L",
               "sig": "line",
               "norm": "half",
-              "notes": "Revox B77 main out L → A16 IN 9. Tape delay return / master capture."
+              "notes": "Revox B77 main out L → A16 IN 9. Tape delay return / master capture.",
+              "deviceId": "d_revox",
+              "port": "OUT L",
+              "dir": "out"
             },
             {
               "id": "u63_f81",
@@ -907,7 +1013,10 @@
               "shorthand": "REVOX OUT R",
               "sig": "line",
               "norm": "half",
-              "notes": "Revox B77 main out R → A16 IN 10."
+              "notes": "Revox B77 main out R → A16 IN 10.",
+              "deviceId": "d_revox",
+              "port": "OUT R",
+              "dir": "out"
             },
             {
               "id": "u64_pe0",
@@ -915,7 +1024,10 @@
               "shorthand": "FP32 OUT L",
               "sig": "line",
               "norm": "half",
-              "notes": "Shure FP32 out L → A16 IN 11."
+              "notes": "Shure FP32 out L → A16 IN 11.",
+              "deviceId": "d_fp32",
+              "port": "OUT L",
+              "dir": "out"
             },
             {
               "id": "u65_jwc",
@@ -923,7 +1035,10 @@
               "shorthand": "FP32 OUT R",
               "sig": "line",
               "norm": "half",
-              "notes": "Shure FP32 out R → A16 IN 12."
+              "notes": "Shure FP32 out R → A16 IN 12.",
+              "deviceId": "d_fp32",
+              "port": "OUT R",
+              "dir": "out"
             },
             {
               "id": "u66_b9f",
@@ -931,7 +1046,10 @@
               "shorthand": "FSTX T1",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex direct tape out ch1 — bypasses internal mixer."
+              "notes": "Fostex direct tape out ch1 — bypasses internal mixer.",
+              "deviceId": "d_fstx",
+              "port": "T1",
+              "dir": "out"
             },
             {
               "id": "u67_svi",
@@ -939,7 +1057,10 @@
               "shorthand": "FSTX T2",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex direct tape out ch2."
+              "notes": "Fostex direct tape out ch2.",
+              "deviceId": "d_fstx",
+              "port": "T2",
+              "dir": "out"
             },
             {
               "id": "u68_gdl",
@@ -947,7 +1068,10 @@
               "shorthand": "FSTX T3",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex direct tape out ch3."
+              "notes": "Fostex direct tape out ch3.",
+              "deviceId": "d_fstx",
+              "port": "T3",
+              "dir": "out"
             },
             {
               "id": "u69_ctz",
@@ -955,7 +1079,10 @@
               "shorthand": "FSTX T4",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex direct tape out ch4."
+              "notes": "Fostex direct tape out ch4.",
+              "deviceId": "d_fstx",
+              "port": "T4",
+              "dir": "out"
             },
             {
               "id": "u70_oh0",
@@ -963,7 +1090,10 @@
               "shorthand": "FSTX MIX L",
               "sig": "line",
               "norm": "half",
-              "notes": "Fostex stereo mix bus L → REVOX IN L. Default bounce chain. Break to split or redirect."
+              "notes": "Fostex stereo mix bus L → REVOX IN L. Default bounce chain. Break to split or redirect.",
+              "deviceId": "d_fstx",
+              "port": "MIX L",
+              "dir": "out"
             },
             {
               "id": "u71_un2",
@@ -971,7 +1101,10 @@
               "shorthand": "FSTX MIX R",
               "sig": "line",
               "norm": "half",
-              "notes": "Fostex stereo mix bus R → REVOX IN R."
+              "notes": "Fostex stereo mix bus R → REVOX IN R.",
+              "deviceId": "d_fstx",
+              "port": "MIX R",
+              "dir": "out"
             },
             {
               "id": "u72_hxf",
@@ -979,7 +1112,10 @@
               "shorthand": "JUNO L",
               "sig": "line",
               "norm": "free",
-              "notes": "Roland Juno-106 out L."
+              "notes": "Roland Juno-106 out L.",
+              "deviceId": "d_juno",
+              "port": "L",
+              "dir": "out"
             },
             {
               "id": "u73_8gq",
@@ -987,7 +1123,10 @@
               "shorthand": "JUNO R",
               "sig": "line",
               "norm": "free",
-              "notes": "Roland Juno-106 out R."
+              "notes": "Roland Juno-106 out R.",
+              "deviceId": "d_juno",
+              "port": "R",
+              "dir": "out"
             },
             {
               "id": "u74_k0b",
@@ -995,7 +1134,10 @@
               "shorthand": "RACK L",
               "sig": "line",
               "norm": "free",
-              "notes": "Roland rack synth out L."
+              "notes": "Roland rack synth out L.",
+              "deviceId": "d_rack",
+              "port": "L",
+              "dir": "out"
             },
             {
               "id": "u75_n09",
@@ -1003,7 +1145,10 @@
               "shorthand": "RACK R",
               "sig": "line",
               "norm": "free",
-              "notes": "Roland rack synth out R."
+              "notes": "Roland rack synth out R.",
+              "deviceId": "d_rack",
+              "port": "R",
+              "dir": "out"
             },
             {
               "id": "u76_afd",
@@ -1027,7 +1172,10 @@
               "shorthand": "FSTX AUX SND 1",
               "sig": "line",
               "norm": "half",
-              "notes": "Fostex aux send 1 → DYNACD IN. Cassette into tape echo default."
+              "notes": "Fostex aux send 1 → DYNACD IN. Cassette into tape echo default.",
+              "deviceId": "d_fstx",
+              "port": "AUX SND 1",
+              "dir": "out"
             },
             {
               "id": "u106_mxj",
@@ -1035,7 +1183,10 @@
               "shorthand": "FSTX AUX SND 2",
               "sig": "line",
               "norm": "half",
-              "notes": "Fostex aux send 2 → EKDAHL IN. Fostex into spring reverb default."
+              "notes": "Fostex aux send 2 → EKDAHL IN. Fostex into spring reverb default.",
+              "deviceId": "d_fstx",
+              "port": "AUX SND 2",
+              "dir": "out"
             },
             {
               "id": "u107_m5q",
@@ -1043,7 +1194,10 @@
               "shorthand": "DYNACD WET",
               "sig": "line",
               "norm": "half",
-              "notes": "Dynacord 100% wet out → KP1 IN L."
+              "notes": "Dynacord 100% wet out → KP1 IN L.",
+              "deviceId": "d_dynacd",
+              "port": "WET",
+              "dir": "out"
             },
             {
               "id": "u108_i0l",
@@ -1051,7 +1205,10 @@
               "shorthand": "EKDAHL OUT",
               "sig": "line",
               "norm": "free",
-              "notes": "Ekdahl Moisturizer output — mono, wet/dry set by Reverb + Filter Mixture knobs."
+              "notes": "Ekdahl Moisturizer output — mono, wet/dry set by Reverb + Filter Mixture knobs.",
+              "deviceId": "d_ekdahl",
+              "port": "OUT",
+              "dir": "out"
             },
             {
               "id": "u109_p76",
@@ -1059,7 +1216,10 @@
               "shorthand": "KP1 OUT L",
               "sig": "line",
               "norm": "free",
-              "notes": "Kaoss Pad 1 out L."
+              "notes": "Kaoss Pad 1 out L.",
+              "deviceId": "d_kp1",
+              "port": "OUT L",
+              "dir": "out"
             },
             {
               "id": "u110_esy",
@@ -1067,7 +1227,10 @@
               "shorthand": "KP1 OUT R",
               "sig": "line",
               "norm": "free",
-              "notes": "Kaoss Pad 1 out R."
+              "notes": "Kaoss Pad 1 out R.",
+              "deviceId": "d_kp1",
+              "port": "OUT R",
+              "dir": "out"
             },
             {
               "id": "u111_r96",
@@ -1075,7 +1238,10 @@
               "shorthand": "KP2 OUT L",
               "sig": "line",
               "norm": "free",
-              "notes": "Kaoss Pad 2 out L."
+              "notes": "Kaoss Pad 2 out L.",
+              "deviceId": "d_kp2",
+              "port": "OUT L",
+              "dir": "out"
             },
             {
               "id": "u112_csk",
@@ -1083,7 +1249,10 @@
               "shorthand": "KP2 OUT R",
               "sig": "line",
               "norm": "free",
-              "notes": "Kaoss Pad 2 out R."
+              "notes": "Kaoss Pad 2 out R.",
+              "deviceId": "d_kp2",
+              "port": "OUT R",
+              "dir": "out"
             },
             {
               "id": "u113_4o5",
@@ -1091,7 +1260,10 @@
               "shorthand": "A16 OUT 1",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 1",
+              "dir": "out"
             },
             {
               "id": "u114_g2w",
@@ -1099,7 +1271,10 @@
               "shorthand": "A16 OUT 2",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 2",
+              "dir": "out"
             },
             {
               "id": "u115_qk2",
@@ -1107,7 +1282,10 @@
               "shorthand": "A16 OUT 3",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 3",
+              "dir": "out"
             },
             {
               "id": "u116_9qo",
@@ -1115,7 +1293,10 @@
               "shorthand": "A16 OUT 4",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 4",
+              "dir": "out"
             },
             {
               "id": "u117_l6j",
@@ -1123,7 +1304,10 @@
               "shorthand": "A16 OUT 5",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 5",
+              "dir": "out"
             },
             {
               "id": "u118_wpy",
@@ -1131,7 +1315,10 @@
               "shorthand": "A16 OUT 6",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 6",
+              "dir": "out"
             },
             {
               "id": "u119_67h",
@@ -1139,7 +1326,10 @@
               "shorthand": "A16 OUT 7",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 7",
+              "dir": "out"
             },
             {
               "id": "u120_ti6",
@@ -1147,7 +1337,10 @@
               "shorthand": "A16 OUT 8",
               "sig": "line",
               "norm": "free",
-              "notes": ""
+              "notes": "",
+              "deviceId": "d_a16",
+              "port": "OUT 8",
+              "dir": "out"
             },
             {
               "id": "u129_wlk",
@@ -1155,7 +1348,10 @@
               "shorthand": "ADR CMP OUT",
               "sig": "line",
               "norm": "free",
-              "notes": "ADR Vocal Stresser CH2 out — Compex (compressor/limiter/expander) output."
+              "notes": "ADR Vocal Stresser CH2 out — Compex (compressor/limiter/expander) output.",
+              "deviceId": "d_adr",
+              "port": "CMP OUT",
+              "dir": "out"
             },
             {
               "id": "u130_wta",
@@ -1163,7 +1359,10 @@
               "shorthand": "ADR EQ OUT",
               "sig": "line",
               "norm": "free",
-              "notes": "ADR Vocal Stresser CH1 out — EQ section output, only active when EQ switched to independent mode."
+              "notes": "ADR Vocal Stresser CH1 out — EQ section output, only active when EQ switched to independent mode.",
+              "deviceId": "d_adr",
+              "port": "EQ OUT",
+              "dir": "out"
             },
             {
               "id": "u133_4hg",
@@ -1171,7 +1370,10 @@
               "shorthand": "PDL SEND",
               "sig": "inst",
               "norm": "free",
-              "notes": "Pedal chain send — instrument level."
+              "notes": "Pedal chain send — instrument level.",
+              "deviceId": "d_pdl",
+              "port": "SEND",
+              "dir": "out"
             },
             {
               "id": "u134_yla",
@@ -1179,7 +1381,10 @@
               "shorthand": "PAD IN L",
               "sig": "line",
               "norm": "free",
-              "notes": "DIY pad box input L — line→mic converter, appears at Bay 1 PAD OUT L."
+              "notes": "DIY pad box input L — line→mic converter, appears at Bay 1 PAD OUT L.",
+              "deviceId": "d_pad",
+              "port": "IN L",
+              "dir": "in"
             },
             {
               "id": "u135_d0z",
@@ -1187,7 +1392,10 @@
               "shorthand": "PAD IN R",
               "sig": "line",
               "norm": "free",
-              "notes": "DIY pad box input R."
+              "notes": "DIY pad box input R.",
+              "deviceId": "d_pad",
+              "port": "IN R",
+              "dir": "in"
             },
             {
               "id": "u149_iby",
@@ -1213,22 +1421,6 @@
               "norm": "free",
               "notes": "Reamp box 2."
             }
-          ],
-          "groups": [
-            {
-              "id": "g105",
-              "from": 0,
-              "to": 23,
-              "label": "PREAMP OUTS + TAPE MACHINES",
-              "color": "#e0820a"
-            },
-            {
-              "id": "g106",
-              "from": 24,
-              "to": 47,
-              "label": "FX SENDS · A16 OUTS · ADR · REAMP",
-              "color": "#2a8ab8"
-            }
           ]
         },
         {
@@ -1241,7 +1433,10 @@
               "shorthand": "A16 IN 1",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives JOE 1 OUT."
+              "notes": "Receives JOE 1 OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 1",
+              "dir": "in"
             },
             {
               "id": "u80_apm",
@@ -1249,7 +1444,10 @@
               "shorthand": "A16 IN 2",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives JOE 2 OUT."
+              "notes": "Receives JOE 2 OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 2",
+              "dir": "in"
             },
             {
               "id": "u81_vct",
@@ -1257,7 +1455,10 @@
               "shorthand": "A16 IN 3",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives SPL L OUT."
+              "notes": "Receives SPL L OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 3",
+              "dir": "in"
             },
             {
               "id": "u82_dig",
@@ -1265,7 +1466,10 @@
               "shorthand": "A16 IN 4",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives SPL R OUT."
+              "notes": "Receives SPL R OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 4",
+              "dir": "in"
             },
             {
               "id": "u83_xtb",
@@ -1273,7 +1477,10 @@
               "shorthand": "A16 IN 5",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives 710D 1 OUT."
+              "notes": "Receives 710D 1 OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 5",
+              "dir": "in"
             },
             {
               "id": "u84_dlj",
@@ -1281,7 +1488,10 @@
               "shorthand": "A16 IN 6",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives 710D 2 OUT."
+              "notes": "Receives 710D 2 OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 6",
+              "dir": "in"
             },
             {
               "id": "u85_tnb",
@@ -1289,7 +1499,10 @@
               "shorthand": "A16 IN 7",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives 710D 3 OUT."
+              "notes": "Receives 710D 3 OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 7",
+              "dir": "in"
             },
             {
               "id": "u86_ytm",
@@ -1297,7 +1510,10 @@
               "shorthand": "A16 IN 8",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives 710D 4 OUT."
+              "notes": "Receives 710D 4 OUT.",
+              "deviceId": "d_a16",
+              "port": "IN 8",
+              "dir": "in"
             },
             {
               "id": "u87_tqj",
@@ -1305,7 +1521,10 @@
               "shorthand": "A16 IN 9",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives REVOX OUT L."
+              "notes": "Receives REVOX OUT L.",
+              "deviceId": "d_a16",
+              "port": "IN 9",
+              "dir": "in"
             },
             {
               "id": "u88_abh",
@@ -1313,7 +1532,10 @@
               "shorthand": "A16 IN 10",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives REVOX OUT R."
+              "notes": "Receives REVOX OUT R.",
+              "deviceId": "d_a16",
+              "port": "IN 10",
+              "dir": "in"
             },
             {
               "id": "u89_qwt",
@@ -1321,7 +1543,10 @@
               "shorthand": "A16 IN 11",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives FP32 OUT L."
+              "notes": "Receives FP32 OUT L.",
+              "deviceId": "d_a16",
+              "port": "IN 11",
+              "dir": "in"
             },
             {
               "id": "u90_dxk",
@@ -1329,7 +1554,10 @@
               "shorthand": "A16 IN 12",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives FP32 OUT R."
+              "notes": "Receives FP32 OUT R.",
+              "deviceId": "d_a16",
+              "port": "IN 12",
+              "dir": "in"
             },
             {
               "id": "u91_y0t",
@@ -1337,7 +1565,10 @@
               "shorthand": "A16 IN 13",
               "sig": "line",
               "norm": "free",
-              "notes": "FX return."
+              "notes": "FX return.",
+              "deviceId": "d_a16",
+              "port": "IN 13",
+              "dir": "in"
             },
             {
               "id": "u92_vz4",
@@ -1345,7 +1576,10 @@
               "shorthand": "A16 IN 14",
               "sig": "line",
               "norm": "free",
-              "notes": "FX return."
+              "notes": "FX return.",
+              "deviceId": "d_a16",
+              "port": "IN 14",
+              "dir": "in"
             },
             {
               "id": "u93_nyy",
@@ -1353,7 +1587,10 @@
               "shorthand": "A16 IN 15",
               "sig": "line",
               "norm": "free",
-              "notes": "FX return."
+              "notes": "FX return.",
+              "deviceId": "d_a16",
+              "port": "IN 15",
+              "dir": "in"
             },
             {
               "id": "u94_n1b",
@@ -1361,7 +1598,10 @@
               "shorthand": "A16 IN 16",
               "sig": "line",
               "norm": "free",
-              "notes": "FX return."
+              "notes": "FX return.",
+              "deviceId": "d_a16",
+              "port": "IN 16",
+              "dir": "in"
             },
             {
               "id": "u95_fyz",
@@ -1369,7 +1609,10 @@
               "shorthand": "REVOX IN L",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives FSTX MIX L — default tape bounce target."
+              "notes": "Receives FSTX MIX L — default tape bounce target.",
+              "deviceId": "d_revox",
+              "port": "IN L",
+              "dir": "in"
             },
             {
               "id": "u96_xec",
@@ -1377,7 +1620,10 @@
               "shorthand": "REVOX IN R",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives FSTX MIX R."
+              "notes": "Receives FSTX MIX R.",
+              "deviceId": "d_revox",
+              "port": "IN R",
+              "dir": "in"
             },
             {
               "id": "u97_wgq",
@@ -1385,7 +1631,10 @@
               "shorthand": "FSTX IN 1",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch1 — mic/line, armable to tape track 1."
+              "notes": "Fostex ch1 — mic/line, armable to tape track 1.",
+              "deviceId": "d_fstx",
+              "port": "IN 1",
+              "dir": "in"
             },
             {
               "id": "u98_o4g",
@@ -1393,7 +1642,10 @@
               "shorthand": "FSTX IN 2",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch2 — armable to tape track 2."
+              "notes": "Fostex ch2 — armable to tape track 2.",
+              "deviceId": "d_fstx",
+              "port": "IN 2",
+              "dir": "in"
             },
             {
               "id": "u99_8q9",
@@ -1401,7 +1653,10 @@
               "shorthand": "FSTX IN 3",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch3 — armable to tape track 3."
+              "notes": "Fostex ch3 — armable to tape track 3.",
+              "deviceId": "d_fstx",
+              "port": "IN 3",
+              "dir": "in"
             },
             {
               "id": "u100_gqf",
@@ -1409,7 +1664,10 @@
               "shorthand": "FSTX IN 4",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch4 — armable to tape track 4."
+              "notes": "Fostex ch4 — armable to tape track 4.",
+              "deviceId": "d_fstx",
+              "port": "IN 4",
+              "dir": "in"
             },
             {
               "id": "u101_0rw",
@@ -1433,7 +1691,10 @@
               "shorthand": "DYNACD IN",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives FSTX AUX SND 1 by half-normal. Dynacord tape echo input."
+              "notes": "Receives FSTX AUX SND 1 by half-normal. Dynacord tape echo input.",
+              "deviceId": "d_dynacd",
+              "port": "IN",
+              "dir": "in"
             },
             {
               "id": "u139_cfb",
@@ -1441,7 +1702,10 @@
               "shorthand": "EKDAHL IN",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives FSTX AUX SND 2 by half-normal. Ekdahl spring reverb + filter input."
+              "notes": "Receives FSTX AUX SND 2 by half-normal. Ekdahl spring reverb + filter input.",
+              "deviceId": "d_ekdahl",
+              "port": "IN",
+              "dir": "in"
             },
             {
               "id": "u140_nxe",
@@ -1449,7 +1713,10 @@
               "shorthand": "KP1 IN L",
               "sig": "line",
               "norm": "free",
-              "notes": "Receives DYNACD WET by half-normal. Kaoss Pad 1 input L."
+              "notes": "Receives DYNACD WET by half-normal. Kaoss Pad 1 input L.",
+              "deviceId": "d_kp1",
+              "port": "IN L",
+              "dir": "in"
             },
             {
               "id": "u141_kbj",
@@ -1457,7 +1724,10 @@
               "shorthand": "KP1 IN R",
               "sig": "line",
               "norm": "free",
-              "notes": "Kaoss Pad 1 input R."
+              "notes": "Kaoss Pad 1 input R.",
+              "deviceId": "d_kp1",
+              "port": "IN R",
+              "dir": "in"
             },
             {
               "id": "u142_92s",
@@ -1465,7 +1735,10 @@
               "shorthand": "KP2 IN L",
               "sig": "line",
               "norm": "free",
-              "notes": "Kaoss Pad 2 input L."
+              "notes": "Kaoss Pad 2 input L.",
+              "deviceId": "d_kp2",
+              "port": "IN L",
+              "dir": "in"
             },
             {
               "id": "u143_ycs",
@@ -1473,7 +1746,10 @@
               "shorthand": "KP2 IN R",
               "sig": "line",
               "norm": "free",
-              "notes": "Kaoss Pad 2 input R."
+              "notes": "Kaoss Pad 2 input R.",
+              "deviceId": "d_kp2",
+              "port": "IN R",
+              "dir": "in"
             },
             {
               "id": "u144_yen",
@@ -1481,7 +1757,10 @@
               "shorthand": "JOE 1 LINE",
               "sig": "line",
               "norm": "free",
-              "notes": "Joe Meek ch1 line in — after preamp stage, before compressor."
+              "notes": "Joe Meek ch1 line in — after preamp stage, before compressor.",
+              "deviceId": "d_joe",
+              "port": "1 LINE",
+              "dir": "in"
             },
             {
               "id": "u145_zxr",
@@ -1489,7 +1768,10 @@
               "shorthand": "JOE 2 LINE",
               "sig": "line",
               "norm": "free",
-              "notes": "Joe Meek ch2 line in."
+              "notes": "Joe Meek ch2 line in.",
+              "deviceId": "d_joe",
+              "port": "2 LINE",
+              "dir": "in"
             },
             {
               "id": "u146_lt9",
@@ -1497,7 +1779,10 @@
               "shorthand": "ADR CMP IN",
               "sig": "line",
               "norm": "free",
-              "notes": "ADR Vocal Stresser CH2 in — Compex input. Main signal path."
+              "notes": "ADR Vocal Stresser CH2 in — Compex input. Main signal path.",
+              "deviceId": "d_adr",
+              "port": "CMP IN",
+              "dir": "in"
             },
             {
               "id": "u147_iny",
@@ -1505,7 +1790,10 @@
               "shorthand": "ADR EQ IN",
               "sig": "line",
               "norm": "free",
-              "notes": "ADR Vocal Stresser CH1 in — EQ input, only active when EQ switched to independent mode."
+              "notes": "ADR Vocal Stresser CH1 in — EQ input, only active when EQ switched to independent mode.",
+              "deviceId": "d_adr",
+              "port": "EQ IN",
+              "dir": "in"
             },
             {
               "id": "u150_wr2",
@@ -1513,7 +1801,10 @@
               "shorthand": "PDL RTN",
               "sig": "inst",
               "norm": "free",
-              "notes": "Pedal chain return."
+              "notes": "Pedal chain return.",
+              "deviceId": "d_pdl",
+              "port": "RTN",
+              "dir": "in"
             },
             {
               "id": "u151_0wa",
@@ -1521,7 +1812,10 @@
               "shorthand": "FSTX IN 5",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch5 — LINE ONLY, mix bus only. Not armable to tape."
+              "notes": "Fostex ch5 — LINE ONLY, mix bus only. Not armable to tape.",
+              "deviceId": "d_fstx",
+              "port": "IN 5",
+              "dir": "in"
             },
             {
               "id": "u152_2yv",
@@ -1529,7 +1823,10 @@
               "shorthand": "FSTX IN 6",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch6 — line + mix bus only."
+              "notes": "Fostex ch6 — line + mix bus only.",
+              "deviceId": "d_fstx",
+              "port": "IN 6",
+              "dir": "in"
             },
             {
               "id": "u153_nqp",
@@ -1537,7 +1834,10 @@
               "shorthand": "FSTX IN 7",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch7 — line + mix bus only."
+              "notes": "Fostex ch7 — line + mix bus only.",
+              "deviceId": "d_fstx",
+              "port": "IN 7",
+              "dir": "in"
             },
             {
               "id": "u154_b0y",
@@ -1545,7 +1845,10 @@
               "shorthand": "FSTX IN 8",
               "sig": "line",
               "norm": "free",
-              "notes": "Fostex ch8 — line + mix bus only."
+              "notes": "Fostex ch8 — line + mix bus only.",
+              "deviceId": "d_fstx",
+              "port": "IN 8",
+              "dir": "in"
             },
             {
               "id": "u136_75l",
@@ -1553,7 +1856,10 @@
               "shorthand": "HALL SND 1",
               "sig": "line",
               "norm": "free",
-              "notes": "Stairhall reverb send — interrupts hardwired A16 OUT 7 path to stairwell amp."
+              "notes": "Stairhall reverb send — interrupts hardwired A16 OUT 7 path to stairwell amp.",
+              "deviceId": "d_hall",
+              "port": "SND 1",
+              "dir": "out"
             },
             {
               "id": "u14_m3w",
@@ -1561,7 +1867,10 @@
               "shorthand": "STGBX IN 1",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 1 — patch any stagebox send into a preamp."
+              "notes": "Stagebox insert return 1 — patch any stagebox send into a preamp.",
+              "deviceId": "d_stgbx",
+              "port": "IN 1",
+              "dir": "in"
             },
             {
               "id": "u15_79j",
@@ -1569,7 +1878,10 @@
               "shorthand": "STGBX IN 2",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 2."
+              "notes": "Stagebox insert return 2.",
+              "deviceId": "d_stgbx",
+              "port": "IN 2",
+              "dir": "in"
             },
             {
               "id": "u16_oud",
@@ -1577,7 +1889,10 @@
               "shorthand": "STGBX IN 3",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 3."
+              "notes": "Stagebox insert return 3.",
+              "deviceId": "d_stgbx",
+              "port": "IN 3",
+              "dir": "in"
             },
             {
               "id": "u17_9fk",
@@ -1585,7 +1900,10 @@
               "shorthand": "STGBX IN 4",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 4."
+              "notes": "Stagebox insert return 4.",
+              "deviceId": "d_stgbx",
+              "port": "IN 4",
+              "dir": "in"
             },
             {
               "id": "u18_prb",
@@ -1593,7 +1911,10 @@
               "shorthand": "STGBX IN 5",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 5."
+              "notes": "Stagebox insert return 5.",
+              "deviceId": "d_stgbx",
+              "port": "IN 5",
+              "dir": "in"
             },
             {
               "id": "u19_oxr",
@@ -1601,7 +1922,10 @@
               "shorthand": "STGBX IN 6",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 6."
+              "notes": "Stagebox insert return 6.",
+              "deviceId": "d_stgbx",
+              "port": "IN 6",
+              "dir": "in"
             },
             {
               "id": "u20_7ys",
@@ -1609,7 +1933,10 @@
               "shorthand": "STGBX IN 7",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 7."
+              "notes": "Stagebox insert return 7.",
+              "deviceId": "d_stgbx",
+              "port": "IN 7",
+              "dir": "in"
             },
             {
               "id": "u21_m7j",
@@ -1617,23 +1944,10 @@
               "shorthand": "STGBX IN 8",
               "sig": "mic",
               "norm": "free",
-              "notes": "Stagebox insert return 8."
-            }
-          ],
-          "groups": [
-            {
-              "id": "g107",
-              "from": 0,
-              "to": 23,
-              "label": "APOLLO 16 INPUTS",
-              "color": "#e0820a"
-            },
-            {
-              "id": "g108",
-              "from": 24,
-              "to": 47,
-              "label": "FX DESTINATIONS · JOE LINE · FSTX 5–8",
-              "color": "#2a8ab8"
+              "notes": "Stagebox insert return 8.",
+              "deviceId": "d_stgbx",
+              "port": "IN 8",
+              "dir": "in"
             }
           ]
         }
@@ -1642,7 +1956,7 @@
     },
     {
       "id": "u103_ufp",
-      "name": "BAY 3 — FX SENDS · REAMP · UTILITY · FX RETURNS",
+      "name": "FX SENDS · REAMP · UTILITY · FX RETURNS",
       "rows": [
         {
           "id": "u104_8fw",
@@ -2031,22 +2345,6 @@
               "sig": "none",
               "norm": "free",
               "notes": ""
-            }
-          ],
-          "groups": [
-            {
-              "id": "g109",
-              "from": 0,
-              "to": 23,
-              "label": "FX SENDS + OUTS",
-              "color": "#e0820a"
-            },
-            {
-              "id": "g110",
-              "from": 24,
-              "to": 47,
-              "label": "REAMP · ADR · UTILITY",
-              "color": "#2a8ab8"
             }
           ]
         },
@@ -2438,26 +2736,172 @@
               "norm": "free",
               "notes": ""
             }
-          ],
-          "groups": [
-            {
-              "id": "g111",
-              "from": 0,
-              "to": 23,
-              "label": "FX DESTINATIONS",
-              "color": "#e0820a"
-            },
-            {
-              "id": "g112",
-              "from": 24,
-              "to": 47,
-              "label": "JOE LINE · RTN · FOSTEX 5–8",
-              "color": "#2a8ab8"
-            }
           ]
         }
       ],
       "name2": "REAMP · ADR · UTILITY"
+    }
+  ],
+  "devices": [
+    {
+      "id": "d_stgbx",
+      "name": "Stagebox",
+      "short": "STGBX",
+      "kind": "Stagebox",
+      "color": "#6b99ff",
+      "notes": ""
+    },
+    {
+      "id": "d_sum",
+      "name": "Passiv summer (DIY)",
+      "short": "SUM",
+      "kind": "Utility",
+      "color": "#e0a030",
+      "notes": ""
+    },
+    {
+      "id": "d_pad",
+      "name": "Pad-boks (DIY)",
+      "short": "PAD",
+      "kind": "Utility",
+      "color": "#d4524a",
+      "notes": ""
+    },
+    {
+      "id": "d_joe",
+      "name": "Joe Meek VC1",
+      "short": "JOE",
+      "kind": "Preamp",
+      "color": "#5bb57a",
+      "notes": ""
+    },
+    {
+      "id": "d_spl",
+      "name": "SPL Gold Mike 9844",
+      "short": "SPL",
+      "kind": "Preamp",
+      "color": "#c88cff",
+      "notes": ""
+    },
+    {
+      "id": "d_twin",
+      "name": "Apollo Twin",
+      "short": "TWIN",
+      "kind": "Lydkort",
+      "color": "#3fb8c9",
+      "notes": ""
+    },
+    {
+      "id": "d_710d",
+      "name": "API 4-710D",
+      "short": "710D",
+      "kind": "Preamp",
+      "color": "#e07a4a",
+      "notes": ""
+    },
+    {
+      "id": "d_fp32",
+      "name": "Shure FP32",
+      "short": "FP32",
+      "kind": "Mixer",
+      "color": "#b8c94a",
+      "notes": ""
+    },
+    {
+      "id": "d_revox",
+      "name": "Revox B77",
+      "short": "REVOX",
+      "kind": "Båndmaskine",
+      "color": "#e06a9a",
+      "notes": ""
+    },
+    {
+      "id": "d_fstx",
+      "name": "Fostex",
+      "short": "FSTX",
+      "kind": "Båndmaskine",
+      "color": "#8a9aff",
+      "notes": ""
+    },
+    {
+      "id": "d_juno",
+      "name": "Roland Juno-106",
+      "short": "JUNO",
+      "kind": "Synth",
+      "color": "#4ac9a0",
+      "notes": ""
+    },
+    {
+      "id": "d_rack",
+      "name": "Roland rack-synth",
+      "short": "RACK",
+      "kind": "Synth",
+      "color": "#c9a07a",
+      "notes": ""
+    },
+    {
+      "id": "d_dynacd",
+      "name": "Dynacord",
+      "short": "DYNACD",
+      "kind": "Effekt",
+      "color": "#6b99ff",
+      "notes": ""
+    },
+    {
+      "id": "d_ekdahl",
+      "name": "Ekdahl Moisturizer",
+      "short": "EKDAHL",
+      "kind": "Effekt",
+      "color": "#e0a030",
+      "notes": ""
+    },
+    {
+      "id": "d_kp1",
+      "name": "Kaoss Pad 1",
+      "short": "KP1",
+      "kind": "Effekt",
+      "color": "#d4524a",
+      "notes": ""
+    },
+    {
+      "id": "d_kp2",
+      "name": "Kaoss Pad 2",
+      "short": "KP2",
+      "kind": "Effekt",
+      "color": "#5bb57a",
+      "notes": ""
+    },
+    {
+      "id": "d_a16",
+      "name": "Apollo 16",
+      "short": "A16",
+      "kind": "Lydkort",
+      "color": "#c88cff",
+      "notes": ""
+    },
+    {
+      "id": "d_adr",
+      "name": "ADR Vocal Stresser",
+      "short": "ADR",
+      "kind": "Effekt",
+      "color": "#3fb8c9",
+      "notes": ""
+    },
+    {
+      "id": "d_pdl",
+      "name": "Pedalkæde",
+      "short": "PDL",
+      "kind": "Effekt",
+      "color": "#e07a4a",
+      "notes": ""
+    },
+    {
+      "id": "d_hall",
+      "name": "Rumklang i opgangen",
+      "short": "HALL",
+      "kind": "Effekt",
+      "color": "#b8c94a",
+      "notes": ""
     }
   ]
 }

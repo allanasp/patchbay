@@ -1,5 +1,36 @@
 export type SignalType = 'mic' | 'line' | 'inst' | 'cv' | 'none'
 export type NormalType = 'full' | 'half' | 'free'
+/* Which way the signal runs, seen from the device: out of it into the bay, or from the bay into it */
+export type PortDir = 'in' | 'out'
+
+/* A piece of studio equipment. Its inputs and outputs are patch points that point back to it */
+export interface Device {
+  id: string
+  name: string    // Full name, e.g. "Joe Meek VC1"
+  short: string   // Short name used on the strip, e.g. "JOE"
+  kind: string    // Free text: preamp, synth, effekt ...
+  color: string
+  notes: string
+}
+
+/* Label strip measurements in millimetres, so a printed strip lines up with the real jacks */
+export interface StripSettings {
+  pitch: number       // Distance from the centre of one jack to the next
+  height: number      // Strip height
+  offset: number      // Space before the first jack centre, minus half a pitch
+  midGap: number      // Extra gap between jack 24 and 25
+  fontSize: number    // In points
+  split: boolean      // Print each row as two halves (1 to 24, 25 to 48)
+}
+
+export const DEFAULT_STRIP: StripSettings = {
+  pitch: 9,
+  height: 7,
+  offset: 0,
+  midGap: 0,
+  fontSize: 5.5,
+  split: true,
+}
 
 export interface PatchPoint {
   id: string
@@ -8,40 +39,25 @@ export interface PatchPoint {
   sig: SignalType
   norm: NormalType
   notes: string
+  deviceId?: string
+  port?: string     // The device's own name for the jack, e.g. "IN 1" or "OUT L"
+  dir?: PortDir
 }
 
-export interface PatchGroup {
-  id: string
-  from: number    // 0-based pin index (inclusive)
-  to: number      // 0-based pin index (inclusive)
-  label: string
-  color: string   // hex color
-}
-
-export const GROUP_PALETTE = [
-  '#6b99ff', // blue
-  '#e0820a', // amber
-  '#cc4444', // red
-  '#88cc44', // green
-  '#cc88ff', // purple
-  '#44aacc', // cyan
-  '#cc8822', // orange
-  '#aa4488', // magenta
+export const DEVICE_PALETTE = [
+  '#6b99ff', '#e0a030', '#d4524a', '#5bb57a', '#c88cff', '#3fb8c9',
+  '#e07a4a', '#b8c94a', '#e06a9a', '#8a9aff', '#4ac9a0', '#c9a07a',
 ]
 
 export interface PatchRow {
   id: string
   desc?: string
-  sec1?: string   // deprecated, migrate to groups
-  sec2?: string   // deprecated, migrate to groups
-  groups?: PatchGroup[]
   points: PatchPoint[]
 }
 
 export interface PatchBay {
   id: string
   name: string
-  name2?: string
   rows: [PatchRow, PatchRow]
 }
 
@@ -49,18 +65,13 @@ export interface PatchbayLayout {
   _v: number
   name: string
   bays: PatchBay[]
+  devices: Device[]
+  strip?: StripSettings
 }
 
+export type ViewMode = 'panel' | 'devices' | 'print'
+
 export type SelectionKey = string // "bi-ri-pi"
-export interface DragSource {
-  bi: number
-  ri: number
-  pi: number
-}
 
 export const MAX_POINTS = 48
 export const MID_DIVIDER = 24
-export const JACK_WIDTH = 48
-export const JACK_GAP = 2
-export const JACK_STRIDE = JACK_WIDTH + JACK_GAP
-export const MID_DIV_W = 10

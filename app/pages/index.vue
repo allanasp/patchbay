@@ -27,15 +27,15 @@ onMounted(() => {
 
 <template>
   <main class="page">
-    <header class="intro">
+    <header class="intro no-print">
       <p class="intro__kicker">
         <a href="https://allanasp.dk/lab">Lab</a> · allanasp.dk
       </p>
       <h1 class="intro__title">Patchbay</h1>
       <p class="intro__text">
-        Et kort over mit studies tre patchbays: 288 stik med navn, signaltype og normaling. Klik dig rundt,
-        omdøb stikkene og flyt dem, som du ville gøre det med en tusch og en rulle tape. Alt bliver gemt i
-        din egen browser.
+        Et kort over studiets patchbays, bygget op om udstyret: hver preamp, båndmaskine og synth har sine
+        ind- og udgange på bestemte stik. Ret det til, så det passer til jeres egen bay, og print strimler
+        til panelet og en oversigt til væggen. Alt bliver gemt i din egen browser.
       </p>
     </header>
 
@@ -46,7 +46,7 @@ onMounted(() => {
       </template>
     </ClientOnly>
 
-    <section class="about" aria-labelledby="about-title">
+    <section class="about no-print" aria-labelledby="about-title">
       <h2 id="about-title" class="about__title">Hvorfor tegne en patchbay?</h2>
       <div class="about__cols">
         <div class="about__text">
@@ -57,17 +57,17 @@ onMounted(() => {
           </p>
           <p>
             Her kan du se hele signalvejen i mit studie: preamps, båndmaskiner, synths og effekter, og hvilke
-            stik der er normalt forbundne. Hold musen over et stik for at se det stik, det er forbundet med.
+            stik der er normalt forbundne. Vælg et stik, så bliver det stik, det er forbundet med, markeret.
           </p>
           <h3 class="about__sub">Det kan du</h3>
           <ul class="about__list">
-            <li>Omdøbe studiet, hver bay og hvert stik med kortnavn, fulde navn og noter</li>
-            <li>Markere signaltypen: mic, line, instrument eller CV</li>
-            <li>Vælge full normal, half normal eller ingen normaling for hver kolonne</li>
-            <li>Gruppere stik i sektioner med navn og farve: dobbeltklik på bjælken over stikkene</li>
-            <li>Flytte stik med træk og slip eller pilene, også flere ad gangen</li>
-            <li>Søge efter et stik på navn eller note</li>
-            <li>Gemme layoutet som JSON og hente det igen</li>
+            <li>Oprette udstyr og lægge dets ind- og udgange på stikkene</li>
+            <li>Se alt udstyr med de stik, det bruger, og hoppe direkte til et stik</li>
+            <li>Markere signaltypen og vælge full, half eller ingen normaling for hver kolonne</li>
+            <li>Flytte stik med træk og slip, pilene eller knapperne</li>
+            <li>Søge efter stik, udstyr eller noter</li>
+            <li>Printe strimler i de mål, jeres bay har, og ark med oversigt, udstyr, normaler og noter</li>
+            <li>Gemme det hele som en fil og dele den med resten af studiet</li>
           </ul>
         </div>
 

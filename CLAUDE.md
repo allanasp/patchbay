@@ -17,10 +17,9 @@ No backend and no login.
 
 ```
 app/
-  components/patchbay/   # Patchbay* components (View, Bay, Jack, Topbar, SelectionBar, EditModal ...)
-  composables/           # usePatchbaySelection, usePatchbayDragDrop
+  components/patchbay/   # View (tabs), Topbar, Bay + Cell (panel), Details (side panel), Devices, Print + Strip
   stores/patchbay.ts     # Pinia store: all state + actions, localStorage save, parseKey()
-  types/patchbay.ts      # PatchPoint, PatchRow, PatchBay, PatchbayLayout
+  types/patchbay.ts      # PatchPoint, Device, StripSettings, PatchRow, PatchBay, PatchbayLayout
   pages/index.vue        # Intro, the editor, about section
   assets/css/            # main.css (Tailwind utilities) + patchbay.css (--pb-* colours)
 public/default-layout.json  # Example layout (Allan's own studio, approved for public use)
@@ -30,8 +29,12 @@ scripts/typecheck.mjs    # nuxt typecheck, ignoring errors inside @grundtone/vue
 
 ## Key concepts
 
-- **PatchPoint**: one jack (shorthand, label, signal type, normal type, notes)
-- **PatchRow**: up to 48 points plus named groups
+- **Device**: a piece of equipment (name, short name, type, colour). Points link to it with deviceId, port and dir (in/out)
+- **PatchPoint**: one jack (shorthand = strip text, label, signal type, normal type, notes)
+- **PatchRow**: up to 48 points
+- **Normal**: belongs to the column, stored on the top point, stays put when jacks are swapped
+- **StripSettings**: label strip measurements in mm, saved with the layout
+- **Views**: panel, #udstyr, #print (hash in the URL)
 - **PatchBay**: always 2 rows (top/bottom)
 - **Selection key**: `"bay-row-point"` indexes, parse with `parseKey()`
 - **Signal types**: mic, line, inst, cv, none. **Normal types**: full, half, free

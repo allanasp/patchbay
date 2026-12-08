@@ -12,6 +12,14 @@
   color: var(--pb-text);
 }
 
+@media print {
+  .app-shell {
+    min-height: 0;
+    padding: 0;
+    background: #fff;
+  }
+}
+
 @media (max-width: 640px) {
   .app-shell {
     padding: 16px 12px 180px;

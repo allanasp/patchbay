@@ -1,54 +1,245 @@
 <script setup lang="ts">
+import type { ViewMode } from '~/types/patchbay'
+import { parseKey, pointKey } from '~/stores/patchbay'
+
 const store = usePatchbayStore()
-const { onMouseUp } = usePatchbaySelection()
 
-onUnmounted(() => {
-  if (typeof document !== 'undefined') {
-    document.removeEventListener('mouseup', handleMouseUp)
-    document.removeEventListener('keydown', handleKeyDown)
+const tabs: { value: ViewMode, label: string }[] = [
+  { value: 'panel', label: 'Panel' },
+  { value: 'devices', label: 'Udstyr' },
+  { value: 'print', label: 'Print' },
+]
+
+/* Below this width each bay is drawn as two halves of 24, and the details become a sheet from the bottom */
+const narrow = ref(false)
+let mq: MediaQueryList | null = null
+
+function onMq() {
+  narrow.value = mq?.matches ?? false
+}
+
+/* Arrow keys walk the panel, Escape lets go */
+function onKeyDown(e: KeyboardEvent) {
+  if (store.view !== 'panel') return
+  const target = e.target as HTMLElement
+  if (target.closest('input, textarea, select, [role="dialog"]')) return
+  if (e.key === 'Escape') {
+    store.select(null)
+    return
   }
+  const key = store.selectedKey
+  if (!key || !store.layout) return
+  const [bi, ri, pi] = parseKey(key)
+  const moves: Record<string, [number, number, number]> = {
+    ArrowLeft: [bi, ri, pi - 1],
+    ArrowRight: [bi, ri, pi + 1],
+    ArrowUp: ri === 1 ? [bi, 0, pi] : [bi - 1, 1, pi],
+    ArrowDown: ri === 0 ? [bi, 1, pi] : [bi + 1, 0, pi],
+  }
+  const next = moves[e.key]
+  if (!next) return
+  const [nb, nr, np] = next
+  if (!store.layout.bays[nb]?.rows[nr]?.points[np]) return
+  e.preventDefault()
+  store.select(pointKey(nb, nr, np))
+  nextTick(() => {
+    document.querySelector<HTMLElement>('.cell[aria-pressed="true"]')?.focus({ preventScroll: false })
+  })
+}
+
+/* The view lives in the address, so #udstyr and #print can be linked to and survive a reload */
+const hashes: Record<ViewMode, string> = { panel: '', devices: '#udstyr', print: '#print' }
+
+const route = useRoute()
+
+function viewFromHash(hash: string) {
+  const found = (Object.keys(hashes) as ViewMode[]).find(v => hashes[v] && hashes[v] === hash)
+  store.view = found ?? 'panel'
+}
+
+/* Read through the router: right after a prerendered page loads, location.hash can still be empty */
+function onHashChange() {
+  viewFromHash(location.hash)
+}
+
+watch(() => store.view, (v) => {
+  history.replaceState(null, '', hashes[v] || location.pathname + location.search)
 })
-
-function handleMouseUp() {
-  onMouseUp()
-}
-
-function handleKeyDown(e: KeyboardEvent) {
-  if (e.key === 'Escape' && !store.editModalOpen) store.clearSelection()
-}
 
 onMounted(() => {
-  if (typeof document !== 'undefined') {
-    document.addEventListener('mouseup', handleMouseUp)
-    document.addEventListener('keydown', handleKeyDown)
-  }
+  viewFromHash(route.hash)
+  window.addEventListener('hashchange', onHashChange)
+  mq = window.matchMedia('(max-width: 900px)')
+  onMq()
+  mq.addEventListener('change', onMq)
+  document.addEventListener('keydown', onKeyDown)
 })
 
-function onBaysMousedown(e: MouseEvent) {
-  const target = e.target as HTMLElement
-  if (!target.closest('.jack-unit') && !target.closest('input') && !target.closest('button')) {
-    store.clearSelection()
-  }
-}
+onUnmounted(() => {
+  mq?.removeEventListener('change', onMq)
+  window.removeEventListener('hashchange', onHashChange)
+  document.removeEventListener('keydown', onKeyDown)
+})
 </script>
 
 <template>
-  <div v-if="store.loading" class="flex items-center justify-center py-20">
-    <span :style="{ color: 'var(--pb-text-dim)' }">Henter patchbay …</span>
+  <div v-if="store.loading" class="view__loading">
+    Henter patchbay …
   </div>
-  <template v-else-if="store.layout">
-    <PatchbayTopbar />
-    <PatchbayLegend />
-    <div class="flex flex-col gap-2 select-none" @mousedown="onBaysMousedown">
-      <PatchbayBay
-        v-for="(bay, bi) in store.layout.bays"
-        :key="bay.id"
-        :bay="bay"
-        :bi="bi"
-      />
+  <div v-else-if="store.layout" class="view">
+    <PatchbayTopbar class="no-print" />
+
+    <nav class="view__tabs no-print" role="tablist" aria-label="Visning">
+      <button
+        v-for="t in tabs"
+        :key="t.value"
+        type="button"
+        role="tab"
+        class="view__tab"
+        :aria-selected="store.view === t.value"
+        @click="store.view = t.value"
+      >
+        {{ t.label }}
+        <span v-if="t.value === 'devices'" class="view__count">{{ store.layout.devices.length }}</span>
+      </button>
+    </nav>
+
+    <div v-if="store.view === 'panel'" class="view__panel">
+      <div class="view__bays">
+        <PatchbayBay
+          v-for="(bay, bi) in store.layout.bays"
+          :key="bay.id"
+          :bay="bay"
+          :bi="bi"
+          :narrow="narrow"
+        />
+        <button type="button" class="view__add no-print" @click="store.addBay">
+          + Tilføj bay
+        </button>
+      </div>
+      <div class="view__aside" :class="{ 'view__aside--sheet': narrow, 'view__aside--open': narrow && store.selection }">
+        <PatchbayDetails />
+      </div>
     </div>
-    <PatchbaySelectionBar />
-    <PatchbayHoverCard />
-    <PatchbayEditModal />
-  </template>
+
+    <PatchbayDevices v-else-if="store.view === 'devices'" />
+    <PatchbayPrint v-else />
+  </div>
 </template>
+
+<style scoped>
+.view__loading {
+  min-height: 60vh;
+  color: var(--pb-text-dim);
+}
+
+.view__tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--pb-border);
+}
+
+.view__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  margin-bottom: -1px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--pb-text-dim);
+  font-family: 'Staatliches', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.view__tab:hover,
+.view__tab:focus-visible {
+  color: var(--pb-text);
+}
+
+.view__tab[aria-selected='true'] {
+  color: var(--pb-text);
+  border-bottom-color: var(--pb-full);
+}
+
+.view__count {
+  color: var(--pb-text-dim);
+  font-family: 'Alata', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.view__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+.view__bays {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+.view__add {
+  align-self: flex-start;
+  min-height: 38px;
+  padding: 0 14px;
+  background: transparent;
+  border: 1px dashed var(--pb-border-strong);
+  color: var(--pb-text-dim);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.view__add:hover,
+.view__add:focus-visible {
+  color: var(--pb-text);
+  border-color: var(--pb-full);
+}
+
+.view__aside {
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+@media (max-width: 900px) {
+  .view__panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On a phone the details slide up from the bottom when a jack is chosen */
+  .view__aside--sheet {
+    position: fixed;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 200;
+    max-height: 62vh;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.6);
+    transform: translateY(105%);
+    transition: transform 0.18s ease;
+  }
+
+  .view__aside--open {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view__aside--sheet {
+    transition: none;
+  }
+}
+</style>

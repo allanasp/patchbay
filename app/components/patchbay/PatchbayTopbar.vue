@@ -26,15 +26,11 @@ async function handleImport(e: Event) {
 }
 
 const menuItems: OverflowMenuItem[] = [
-  { label: 'Eksportér som JSON', value: 'export' },
-  { label: 'Importér JSON', value: 'import' },
   { label: 'Start forfra med eksemplet', value: 'reset', danger: true },
 ]
 
 function onMenuSelect(item: OverflowMenuItem) {
-  if (item.value === 'export') store.exportJson()
-  else if (item.value === 'import') fileInputRef.value?.click()
-  else if (item.value === 'reset') confirmReset.value = true
+  if (item.value === 'reset') confirmReset.value = true
 }
 
 async function doReset() {
@@ -61,16 +57,16 @@ const saveStatus = computed(() => {
         spellcheck="false"
         @input="onNameInput"
       >
-      <span class="topbar__count">{{ store.totalPoints }} stik</span>
+      <span class="topbar__count">{{ store.usedPoints }} af {{ store.totalPoints }} stik i brug</span>
     </div>
 
     <div class="topbar__search">
-      <label for="jack-search" class="sr-only">Søg i stik</label>
+      <label for="jack-search" class="sr-only">Søg efter stik eller udstyr</label>
       <input
         id="jack-search"
         v-model="store.searchQuery"
         type="search"
-        placeholder="Søg i stik …"
+        placeholder="Søg efter stik eller udstyr …"
         class="topbar__search-input"
       >
     </div>
@@ -83,10 +79,13 @@ const saveStatus = computed(() => {
       >
         {{ saveStatus }}
       </span>
-      <GTButton variant="outlined" size="sm" @click="store.addBay">
-        + Bay
+      <GTButton variant="outlined" size="sm" @click="store.exportJson">
+        Gem fil
       </GTButton>
-      <GTOverflowMenu :items="menuItems" aria-label="Filer og nulstilling" @select="onMenuSelect" />
+      <GTButton variant="outlined" size="sm" @click="fileInputRef?.click()">
+        Åbn fil
+      </GTButton>
+      <GTOverflowMenu :items="menuItems" aria-label="Flere valg" @select="onMenuSelect" />
     </div>
 
     <input
@@ -102,7 +101,7 @@ const saveStatus = computed(() => {
     </p>
 
     <GTModal :open="confirmReset" title="Start forfra?" @update:open="(v: boolean) => (confirmReset = v)">
-      <p>Dine ændringer bliver erstattet af eksempel-studiet. Eksportér først, hvis du vil gemme dem.</p>
+      <p>Dine ændringer bliver erstattet af eksempel-studiet. Gem en fil først, hvis du vil beholde dem.</p>
       <template #footer>
         <GTButton variant="outlined" size="sm" @click="confirmReset = false">
           Fortryd
