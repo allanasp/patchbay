@@ -1,5 +1,5 @@
-import type { PatchPoint, PatchGroup, PatchbayLayout, PatchBay, PatchRow, SelectionKey, DragSource } from '~/types/patchbay'
-import { MID_DIVIDER, GROUP_PALETTE } from '~/types/patchbay'
+import type { Device, NormalType, PatchPoint, PatchbayLayout, PatchBay, PatchRow, PortDir, SelectionKey, StripSettings, ViewMode } from '~/types/patchbay'
+import { DEFAULT_STRIP, DEVICE_PALETTE, MAX_POINTS } from '~/types/patchbay'
 
 let _uid = 0
 function uid() {
@@ -10,14 +10,48 @@ function sparePoint(): PatchPoint {
   return { id: uid(), label: '', shorthand: 'SPARE', sig: 'none', norm: 'free', notes: '' }
 }
 
+function sparePoints(n: number): PatchPoint[] {
+  return Array.from({ length: n }, () => sparePoint())
+}
+
 /* Selection keys are "bay-row-point" indexes */
 export function parseKey(key: SelectionKey): [number, number, number] {
   const [bi = 0, ri = 0, pi = 0] = key.split('-').map(Number)
   return [bi, ri, pi]
 }
 
-function sparePoints(n: number): PatchPoint[] {
-  return Array.from({ length: n }, () => sparePoint())
+export function pointKey(bi: number, ri: number, pi: number): SelectionKey {
+  return `${bi}-${ri}-${pi}`
+}
+
+export function isSpare(pt: PatchPoint) {
+  return !pt.deviceId && (!pt.shorthand || pt.shorthand === 'SPARE')
+}
+
+/* The text printed on the strip when nobody has written one by hand */
+export function autoShorthand(device: Device | undefined, port: string | undefined) {
+  if (!device) return 'SPARE'
+  return [device.short, port].filter(Boolean).join(' ').toUpperCase()
+}
+
+/* Guess the direction from the port name: IN 1, RTN and LINE feed the device, OUT, SEND and WET come from it */
+export function inferDir(port: string): PortDir | undefined {
+  const tokens = port.toUpperCase().split(/[\s\d]+/).filter(Boolean)
+  if (tokens.some(t => ['IN', 'RTN', 'RETURN', 'LINE', 'MIC'].includes(t))) return 'in'
+  if (tokens.some(t => ['OUT', 'SND', 'SEND', 'WET', 'MIX'].includes(t))) return 'out'
+  return undefined
+}
+
+export function posLabel(bi: number, ri: number, pi: number) {
+  return `Bay ${bi + 1} · ${ri === 0 ? 'top' : 'bund'} · ${pi + 1}`
+}
+
+export interface PointLoc {
+  bi: number
+  ri: number
+  pi: number
+  key: SelectionKey
+  point: PatchPoint
 }
 
 export const usePatchbayStore = defineStore('patchbay', () => {
@@ -25,44 +59,70 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   const loading = ref(false)
   const saving = ref(false)
   const dirty = ref(false)
-  const selected = ref<Set<SelectionKey>>(new Set())
-  const brushing = ref(false)
-  const dragSource = ref<DragSource | null>(null)
-  const editTarget = ref<{ bi: number; ri: number; pi: number } | null>(null)
-  const editModalOpen = ref(false)
-
-  // Hover state (task 1: highlight mapping)
-  const hoveredJack = ref<string | null>(null)
-
-  function setHoveredJack(key: string | null) {
-    hoveredJack.value = key
-  }
-
-  const hoveredPartnerKey = computed(() => {
-    if (!hoveredJack.value || !layout.value) return null
-    const [bi, ri, pi] = parseKey(hoveredJack.value)
-    const partnerRi = ri === 0 ? 1 : 0
-    if (!layout.value.bays[bi]?.rows[partnerRi]?.points[pi]) return null
-    return `${bi}-${partnerRi}-${pi}`
-  })
-
-  // Search/filter (task 4)
+  const saveError = ref(false)
+  const view = ref<ViewMode>('panel')
+  const selectedKey = ref<SelectionKey | null>(null)
   const searchQuery = ref('')
+  const dragKey = ref<SelectionKey | null>(null)
 
   let saveDebounce: ReturnType<typeof setTimeout> | null = null
   const SAVE_DELAY = 500
   const STORAGE_KEY = 'patchbay-layout'
-  const saveError = ref(false)
-  const LAYOUT_VERSION = 20
+  const LAYOUT_VERSION = 21
 
-  const totalPoints = computed(() => {
-    if (!layout.value) return 0
-    return layout.value.bays.reduce((sum, bay) => {
-      return sum + bay.rows.reduce((s, row) => s + row.points.length, 0)
-    }, 0)
+  const allPoints = computed<PointLoc[]>(() => {
+    if (!layout.value) return []
+    return layout.value.bays.flatMap((bay, bi) => bay.rows.flatMap((row, ri) =>
+      row.points.map((point, pi) => ({ bi, ri, pi, key: pointKey(bi, ri, pi), point })),
+    ))
   })
 
-  const selectionCount = computed(() => selected.value.size)
+  const totalPoints = computed(() => allPoints.value.length)
+  const usedPoints = computed(() => allPoints.value.filter(l => !isSpare(l.point)).length)
+
+  const deviceById = computed(() => new Map((layout.value?.devices ?? []).map(d => [d.id, d])))
+
+  const devicePoints = computed(() => {
+    const map = new Map<string, PointLoc[]>()
+    allPoints.value.forEach((loc) => {
+      const id = loc.point.deviceId
+      if (!id) return
+      const list = map.get(id) ?? []
+      list.push(loc)
+      map.set(id, list)
+    })
+    return map
+  })
+
+  const strip = computed<StripSettings>(() => ({ ...DEFAULT_STRIP, ...layout.value?.strip }))
+
+  /* Keys of the points that match the search, or null when there is no search */
+  const searchHits = computed<Set<SelectionKey> | null>(() => {
+    const q = searchQuery.value.trim().toLowerCase()
+    if (!q) return null
+    const hits = new Set<SelectionKey>()
+    allPoints.value.forEach(({ key, point }) => {
+      const device = point.deviceId ? deviceById.value.get(point.deviceId) : undefined
+      const hay = [point.shorthand, point.label, point.notes, point.port, device?.name, device?.short]
+        .filter(Boolean).join(' ').toLowerCase()
+      if (hay.includes(q)) hits.add(key)
+    })
+    return hits
+  })
+
+  const selection = computed(() => {
+    if (!selectedKey.value || !layout.value) return null
+    const [bi, ri, pi] = parseKey(selectedKey.value)
+    const bay = layout.value.bays[bi]
+    const point = bay?.rows[ri]?.points[pi]
+    if (!bay || !point) return null
+    const partnerRi = ri === 0 ? 1 : 0
+    const partner = bay.rows[partnerRi]?.points[pi] ?? null
+    /* The normal belongs to the column and is stored on the top jack */
+    const norm: NormalType = bay.rows[0].points[pi]?.norm ?? 'free'
+    const device = point.deviceId ? deviceById.value.get(point.deviceId) : undefined
+    return { bi, ri, pi, key: selectedKey.value, point, partner, partnerRi, norm, device, bay }
+  })
 
   async function fetchDefaultLayout(): Promise<PatchbayLayout> {
     const res = await fetch('/default-layout.json')
@@ -122,14 +182,19 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     }
   }
 
+  function getRow(bi: number, ri: number): PatchRow | undefined {
+    return layout.value?.bays[bi]?.rows[ri]
+  }
+
+  function getPoint(key: SelectionKey): PatchPoint | undefined {
+    const [bi, ri, pi] = parseKey(key)
+    return getRow(bi, ri)?.points[pi]
+  }
+
   function updateLayoutName(name: string) {
     if (!layout.value) return
     layout.value.name = name
     scheduleSave()
-  }
-
-  function getRow(bi: number, ri: number): PatchRow | undefined {
-    return layout.value?.bays[bi]?.rows[ri]
   }
 
   function updateBayName(bi: number, name: string) {
@@ -139,112 +204,87 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     scheduleSave()
   }
 
-  function updateRowSection(bi: number, ri: number, patch: { sec1?: string, sec2?: string }) {
-    const row = getRow(bi, ri)
-    if (!row) return
-    if (patch.sec1 !== undefined) row.sec1 = patch.sec1
-    if (patch.sec2 !== undefined) row.sec2 = patch.sec2
-    scheduleSave()
-  }
-
-  function updatePoint(bi: number, ri: number, pi: number, patch: Partial<PatchPoint>) {
-    const pt = getRow(bi, ri)?.points[pi]
+  /* Changing device or port also rewrites the strip text, unless someone has written their own */
+  function updatePoint(key: SelectionKey, patch: Partial<PatchPoint>) {
+    const pt = getPoint(key)
     if (!pt) return
+    const oldAuto = autoShorthand(pt.deviceId ? deviceById.value.get(pt.deviceId) : undefined, pt.port)
+    const followsAuto = pt.shorthand === oldAuto || pt.shorthand === 'SPARE' || !pt.shorthand
     Object.assign(pt, patch)
-    if (patch.shorthand !== undefined && !patch.shorthand) pt.shorthand = 'SPARE'
-    scheduleSave()
-  }
-
-  function swapPoints(
-    abi: number, ari: number, api: number,
-    dbi: number, dri: number, dpi: number,
-  ) {
-    const s = getRow(abi, ari)?.points
-    const d = getRow(dbi, dri)?.points
-    const a = s?.[api]
-    const b = d?.[dpi]
-    if (!s || !d || !a || !b) return
-    s[api] = b
-    d[dpi] = a
-    scheduleSave()
-  }
-
-  function compareKeys(a: SelectionKey, b: SelectionKey) {
-    const [ab, ar, ap] = parseKey(a)
-    const [bb, br, bp] = parseKey(b)
-    return ab !== bb ? ab - bb : ar !== br ? ar - br : ap - bp
-  }
-
-  function swapSelectionTo(dbi: number, dri: number, dpi: number) {
-    const dstRow = getRow(dbi, dri)?.points
-    if (!dstRow) return
-    const selItems = Array.from(selected.value).sort(compareKeys).flatMap((k) => {
-      const [bi, ri, pi] = parseKey(k)
-      const pt = getRow(bi, ri)?.points[pi]
-      return pt ? [{ bi, ri, pi, pt }] : []
-    })
-    const dstItems: { bi: number, ri: number, pi: number, pt: PatchPoint }[] = []
-    for (let i = 0; i < selItems.length; i++) {
-      const dp = dpi + i
-      const pt = dstRow[dp]
-      if (pt) dstItems.push({ bi: dbi, ri: dri, pi: dp, pt })
+    if (patch.shorthand === undefined && ('deviceId' in patch || 'port' in patch) && followsAuto) {
+      pt.shorthand = autoShorthand(pt.deviceId ? deviceById.value.get(pt.deviceId) : undefined, pt.port)
     }
-    const selPts = selItems.map(x => x.pt)
-    const dstPts = dstItems.map(x => x.pt)
-    selItems.forEach((loc, i) => {
-      const row = getRow(loc.bi, loc.ri)
-      if (row) row.points[loc.pi] = dstPts[i] ?? sparePoint()
-    })
-    dstItems.forEach((loc, i) => {
-      const row = getRow(loc.bi, loc.ri)
-      const pt = selPts[i]
-      if (row && pt) row.points[loc.pi] = pt
-    })
-    selected.value = new Set()
+    if (!pt.deviceId) {
+      delete pt.deviceId
+      delete pt.port
+      delete pt.dir
+    }
+    if (!pt.shorthand) pt.shorthand = 'SPARE'
     scheduleSave()
   }
 
-  /* Move every selected jack one column, and keep it selected at its new place */
-  function moveSelection(step: -1 | 1) {
-    if (!layout.value) return
-    const keys = Array.from(selected.value)
-      .sort((a, b) => step * (parseKey(b)[2] - parseKey(a)[2]))
-    const next = new Set<SelectionKey>()
-    keys.forEach((k) => {
-      const [bi, ri, pi] = parseKey(k)
-      const r = getRow(bi, ri)?.points
-      const to = pi + step
-      const a = r?.[pi]
-      const b = r?.[to]
-      if (r && a && b && !next.has(`${bi}-${ri}-${to}`)) {
-        r[pi] = b
-        r[to] = a
-        next.add(`${bi}-${ri}-${to}`)
-      }
-      else {
-        next.add(k)
-      }
-    })
-    selected.value = next
+  function setNormal(bi: number, pi: number, norm: NormalType) {
+    const top = getRow(bi, 0)?.points[pi]
+    if (!top) return
+    top.norm = norm
     scheduleSave()
   }
 
-  function moveSelectionLeft() {
-    moveSelection(-1)
+  function clearPoint(key: SelectionKey) {
+    const [bi, ri, pi] = parseKey(key)
+    const row = getRow(bi, ri)
+    const old = row?.points[pi]
+    if (!row || !old) return
+    row.points[pi] = { ...sparePoint(), norm: old.norm }
+    scheduleSave()
   }
 
-  function moveSelectionRight() {
-    moveSelection(1)
+  /* Swap two jacks. The normal is wired into the bay, so it stays with the column */
+  function swapPoints(a: SelectionKey, b: SelectionKey) {
+    if (a === b) return
+    const [abi, ari, api] = parseKey(a)
+    const [bbi, bri, bpi] = parseKey(b)
+    const ra = getRow(abi, ari)
+    const rb = getRow(bbi, bri)
+    const pa = ra?.points[api]
+    const pb = rb?.points[bpi]
+    if (!ra || !rb || !pa || !pb) return
+    const normA = pa.norm
+    const normB = pb.norm
+    ra.points[api] = { ...pb, norm: normA }
+    rb.points[bpi] = { ...pa, norm: normB }
+    scheduleSave()
+  }
+
+  function moveSelected(step: -1 | 1) {
+    const key = selectedKey.value
+    if (!key) return
+    const [bi, ri, pi] = parseKey(key)
+    const to = pi + step
+    if (!getRow(bi, ri)?.points[to]) return
+    const target = pointKey(bi, ri, to)
+    swapPoints(key, target)
+    selectedKey.value = target
+  }
+
+  function select(key: SelectionKey | null) {
+    selectedKey.value = key
+  }
+
+  /* Jump from another view to a jack on the panel */
+  function showPoint(key: SelectionKey) {
+    view.value = 'panel'
+    selectedKey.value = key
   }
 
   function addBay() {
     if (!layout.value) return
     const newBay: PatchBay = {
       id: uid(),
-      name: 'NEW BAY',
+      name: 'NY BAY',
       rows: [
-        { id: uid(), desc: 'TOP ROW', points: sparePoints(24) },
-        { id: uid(), desc: 'BOTTOM ROW', points: sparePoints(24) },
+        { id: uid(), points: sparePoints(MAX_POINTS) },
+        { id: uid(), points: sparePoints(MAX_POINTS) },
       ],
     }
     layout.value.bays.push(newBay)
@@ -254,35 +294,74 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   function removeBay(bi: number) {
     if (!layout.value) return
     layout.value.bays.splice(bi, 1)
+    selectedKey.value = null
     scheduleSave()
   }
 
-  function clearSelection() {
-    selected.value = new Set()
+  function nextColor() {
+    const n = layout.value?.devices.length ?? 0
+    return DEVICE_PALETTE[n % DEVICE_PALETTE.length] ?? '#6b99ff'
   }
 
-  function addSelection(key: SelectionKey) {
-    selected.value = new Set([...selected.value, key])
+  function addDevice(patch: Partial<Omit<Device, 'id'>> = {}): Device | null {
+    if (!layout.value) return null
+    const device: Device = {
+      id: uid(),
+      name: 'Nyt udstyr',
+      short: 'NY',
+      kind: '',
+      color: nextColor(),
+      notes: '',
+      ...patch,
+    }
+    layout.value.devices.push(device)
+    scheduleSave()
+    return device
   }
 
-  function toggleSelection(key: SelectionKey) {
-    const s = new Set(selected.value)
-    if (s.has(key)) s.delete(key)
-    else s.add(key)
-    selected.value = s
+  function updateDevice(id: string, patch: Partial<Omit<Device, 'id'>>) {
+    const device = deviceById.value.get(id)
+    if (!device) return
+    const oldShort = device.short
+    Object.assign(device, patch)
+    /* A new short name follows through to the strips that still use the generated text */
+    if (patch.short !== undefined && patch.short !== oldShort) {
+      devicePoints.value.get(id)?.forEach(({ point }) => {
+        if (point.shorthand === autoShorthand({ ...device, short: oldShort }, point.port)) {
+          point.shorthand = autoShorthand(device, point.port)
+        }
+      })
+    }
+    scheduleSave()
   }
 
-  function isSelected(key: SelectionKey) {
-    return selected.value.has(key)
+  /* Removing a device keeps its jacks and their strip text, it only drops the link */
+  function removeDevice(id: string) {
+    if (!layout.value) return
+    devicePoints.value.get(id)?.forEach(({ point }) => {
+      delete point.deviceId
+      delete point.port
+      delete point.dir
+    })
+    layout.value.devices = layout.value.devices.filter(d => d.id !== id)
+    scheduleSave()
+  }
+
+  function updateStrip(patch: Partial<StripSettings>) {
+    if (!layout.value) return
+    layout.value.strip = { ...strip.value, ...patch }
+    scheduleSave()
   }
 
   function exportJson() {
     if (!layout.value) return
     const blob = new Blob([JSON.stringify(layout.value, null, 2)], { type: 'application/json' })
+    const name = (layout.value.name || 'patchbay').toLowerCase().replace(/[^a-z0-9æøå]+/g, '-').replace(/^-|-$/g, '')
     const a = document.createElement('a')
     a.href = URL.createObjectURL(blob)
-    a.download = 'patchbay_layout.json'
+    a.download = `${name || 'patchbay'}.json`
     a.click()
+    URL.revokeObjectURL(a.href)
   }
 
   async function importJson(file: File) {
@@ -290,85 +369,65 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     if (!parsed.bays || !Array.isArray(parsed.bays)) throw new Error('Invalid structure')
     migrateLayout(parsed)
     layout.value = parsed
-    clearSelection()
+    selectedKey.value = null
     scheduleSave()
   }
 
   async function resetToDefault() {
     layout.value = await fetchDefaultLayout()
-    clearSelection()
+    selectedKey.value = null
     scheduleSave()
   }
 
-  // Migrate old sec1/sec2 to groups
-  function migrateRowGroups(row: PatchRow) {
-    if (row.groups && row.groups.length > 0) return
-    row.groups = []
-    const mid = Math.min(MID_DIVIDER, row.points.length)
-    if (row.sec1) {
-      row.groups.push({ id: uid(), from: 0, to: mid - 1, label: row.sec1, color: GROUP_PALETTE[0] ?? '#6b99ff' })
-    }
-    if (row.sec2 && row.points.length > mid) {
-      row.groups.push({ id: uid(), from: mid, to: row.points.length - 1, label: row.sec2, color: GROUP_PALETTE[1] ?? '#e0820a' })
-    }
+  /* Older layouts have no devices. Make one per name prefix (JOE 1 IN, JOE 2 OUT → JOE) */
+  function inferDevices(l: PatchbayLayout) {
+    const byShort = new Map<string, Device>()
+    l.devices = []
+    l.bays.forEach(bay => bay.rows.forEach(row => row.points.forEach((pt) => {
+      if (!pt.shorthand || pt.shorthand === 'SPARE') return
+      const [prefix = '', ...rest] = pt.shorthand.trim().split(/\s+/)
+      if (!prefix) return
+      let device = byShort.get(prefix)
+      if (!device) {
+        device = {
+          id: uid(),
+          name: prefix,
+          short: prefix,
+          kind: '',
+          color: DEVICE_PALETTE[l.devices.length % DEVICE_PALETTE.length] ?? '#6b99ff',
+          notes: '',
+        }
+        byShort.set(prefix, device)
+        l.devices.push(device)
+      }
+      pt.deviceId = device.id
+      pt.port = rest.join(' ')
+      const dir = inferDir(pt.port)
+      if (dir) pt.dir = dir
+    })))
   }
 
   function migrateLayout(l: PatchbayLayout) {
-    l.bays.forEach(bay => {
-      bay.rows.forEach(row => {
-        // Migrate label → shorthand for v19 data
+    l.bays.forEach((bay) => {
+      bay.rows.forEach((row) => {
+        /* Groups and section labels are gone: devices show what belongs together */
+        const legacy = row as PatchRow & { groups?: unknown, sec1?: unknown, sec2?: unknown }
+        delete legacy.groups
+        delete legacy.sec1
+        delete legacy.sec2
         row.points.forEach((pt: Partial<PatchPoint>) => {
+          /* v19 data had only a label */
           if (!pt.shorthand) {
             pt.shorthand = pt.label || 'SPARE'
             if (!pt.label || pt.label === pt.shorthand) pt.label = ''
           }
+          pt.notes ??= ''
+          pt.label ??= ''
         })
-        migrateRowGroups(row)
       })
     })
+    if (!Array.isArray(l.devices)) inferDevices(l)
   }
-
-  // Group management
-  function addGroup(bi: number, ri: number, group: Omit<PatchGroup, 'id'>) {
-    const row = getRow(bi, ri)
-    if (!row) return
-    if (!row.groups) row.groups = []
-    row.groups.push({ ...group, id: uid() })
-    row.groups.sort((a, b) => a.from - b.from)
-    scheduleSave()
-  }
-
-  function updateGroup(bi: number, ri: number, groupId: string, patch: Partial<Omit<PatchGroup, 'id'>>) {
-    const row = getRow(bi, ri)
-    if (!row) return
-    const g = row.groups?.find(g => g.id === groupId)
-    if (!g) return
-    Object.assign(g, patch)
-    row.groups?.sort((a, b) => a.from - b.from)
-    scheduleSave()
-  }
-
-  function removeGroup(bi: number, ri: number, groupId: string) {
-    const row = getRow(bi, ri)
-    if (!row) return
-    if (!row.groups) return
-    row.groups = row.groups.filter(g => g.id !== groupId)
-    scheduleSave()
-  }
-
-  // Get the single selected point (for inline edit / trace)
-  const singleSelectedPoint = computed(() => {
-    if (selected.value.size !== 1 || !layout.value) return null
-    const key = Array.from(selected.value)[0]
-    if (!key) return null
-    const [bi, ri, pi] = parseKey(key)
-    const bay = layout.value.bays[bi]
-    const point = bay?.rows[ri]?.points[pi]
-    if (!bay || !point) return null
-    const partnerRi = ri === 0 ? 1 : 0
-    const partner = bay.rows[partnerRi]?.points[pi] ?? null
-    return { bi, ri, pi, point, partner, partnerRi, bayName: bay.name }
-  })
 
   return {
     layout,
@@ -376,41 +435,38 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     saving,
     saveError,
     dirty,
-    selected,
-    brushing,
-    dragSource,
-    editTarget,
-    editModalOpen,
-    hoveredJack,
-    hoveredPartnerKey,
+    view,
+    selectedKey,
     searchQuery,
+    dragKey,
+    allPoints,
     totalPoints,
-    selectionCount,
-    singleSelectedPoint,
+    usedPoints,
+    deviceById,
+    devicePoints,
+    strip,
+    searchHits,
+    selection,
     loadLayout,
     saveLayout,
-    setHoveredJack,
+    getPoint,
     updateLayoutName,
     updateBayName,
-    updateRowSection,
-    addGroup,
-    updateGroup,
-    removeGroup,
     updatePoint,
+    setNormal,
+    clearPoint,
     swapPoints,
-    swapSelectionTo,
-    moveSelectionLeft,
-    moveSelectionRight,
+    moveSelected,
+    select,
+    showPoint,
     addBay,
     removeBay,
-    clearSelection,
-    addSelection,
-    toggleSelection,
-    isSelected,
+    addDevice,
+    updateDevice,
+    removeDevice,
+    updateStrip,
     exportJson,
     importJson,
     resetToDefault,
-    sparePoint,
-    uid,
   }
 })

@@ -1,0 +1,456 @@
+<script setup lang="ts">
+import type { NormalType, PortDir, SignalType } from '~/types/patchbay'
+import { autoShorthand, isSpare, pointKey, posLabel } from '~/stores/patchbay'
+
+const store = usePatchbayStore()
+const sel = computed(() => store.selection)
+
+const sigOptions: { value: SignalType, label: string }[] = [
+  { value: 'mic', label: 'Mic' },
+  { value: 'line', label: 'Line' },
+  { value: 'inst', label: 'Inst' },
+  { value: 'cv', label: 'CV' },
+  { value: 'none', label: 'Ingen' },
+]
+
+const normOptions: { value: NormalType, label: string }[] = [
+  { value: 'full', label: 'Full' },
+  { value: 'half', label: 'Half' },
+  { value: 'free', label: 'Ingen' },
+]
+
+const dirOptions: { value: PortDir, label: string }[] = [
+  { value: 'out', label: 'Udgang' },
+  { value: 'in', label: 'Indgang' },
+]
+
+const normHelp: Record<NormalType, string> = {
+  full: 'Signalet går fra top til bund. Et kabel i et af stikkene bryder forbindelsen.',
+  half: 'Et kabel i toppen tager en kopi. Kun et kabel i bunden bryder forbindelsen.',
+  free: 'Top og bund har intet med hinanden at gøre.',
+}
+
+const devices = computed(() =>
+  [...(store.layout?.devices ?? [])].sort((a, b) => a.name.localeCompare(b.name, 'da')),
+)
+
+/* New device, typed right here so you do not have to leave the jack */
+const creating = ref(false)
+const newName = ref('')
+const newShort = ref('')
+
+function startCreate() {
+  creating.value = true
+  newName.value = ''
+  newShort.value = ''
+}
+
+function suggestShort() {
+  if (newShort.value) return
+  newShort.value = newName.value.split(/\s+/)[0]?.slice(0, 6).toUpperCase() ?? ''
+}
+
+function createDevice() {
+  if (!sel.value || !newName.value.trim()) return
+  const device = store.addDevice({
+    name: newName.value.trim(),
+    short: (newShort.value || newName.value).trim().toUpperCase().slice(0, 8),
+  })
+  if (device) store.updatePoint(sel.value.key, { deviceId: device.id })
+  creating.value = false
+}
+
+function onDevice(e: Event) {
+  if (!sel.value) return
+  const value = (e.target as HTMLSelectElement).value
+  if (value === '__new') {
+    startCreate()
+    return
+  }
+  store.updatePoint(sel.value.key, { deviceId: value || undefined })
+}
+
+function update(field: 'port' | 'label' | 'notes' | 'shorthand', e: Event) {
+  if (!sel.value) return
+  const value = (e.target as HTMLInputElement | HTMLTextAreaElement).value
+  store.updatePoint(sel.value.key, { [field]: field === 'shorthand' ? value.toUpperCase() : value })
+}
+
+const autoText = computed(() => sel.value ? autoShorthand(sel.value.device, sel.value.point.port) : '')
+
+const partnerText = computed(() => {
+  const p = sel.value?.partner
+  if (!p || isSpare(p)) return 'et ledigt stik'
+  return p.shorthand
+})
+
+const partnerKey = computed(() => sel.value ? pointKey(sel.value.bi, sel.value.partnerRi, sel.value.pi) : '')
+
+const confirmClear = ref(false)
+
+function clearJack() {
+  confirmClear.value = false
+  if (sel.value) store.clearPoint(sel.value.key)
+}
+</script>
+
+<template>
+  <aside class="details" aria-label="Detaljer om det valgte stik">
+    <template v-if="sel">
+      <header class="details__head">
+        <div>
+          <p class="details__pos">{{ posLabel(sel.bi, sel.ri, sel.pi) }}</p>
+          <p class="details__strip">{{ isSpare(sel.point) ? 'Ledigt stik' : sel.point.shorthand }}</p>
+        </div>
+        <button type="button" class="details__close" aria-label="Luk" @click="store.select(null)">
+          ✕
+        </button>
+      </header>
+
+      <div class="details__body">
+        <div class="details__field">
+          <label class="pb-label" for="d-device">Udstyr</label>
+          <select
+            id="d-device"
+            class="pb-field"
+            :value="sel.point.deviceId ?? ''"
+            @change="onDevice"
+          >
+            <option value="">Intet udstyr</option>
+            <option v-for="d in devices" :key="d.id" :value="d.id">
+              {{ d.name }} ({{ d.short }})
+            </option>
+            <option value="__new">+ Nyt udstyr …</option>
+          </select>
+        </div>
+
+        <form v-if="creating" class="details__new" @submit.prevent="createDevice">
+          <div class="details__field">
+            <label class="pb-label" for="d-new-name">Navn</label>
+            <input id="d-new-name" v-model="newName" class="pb-field" placeholder="Fx Neve 1073" @blur="suggestShort">
+          </div>
+          <div class="details__field">
+            <label class="pb-label" for="d-new-short">Kort navn til strimlen</label>
+            <input id="d-new-short" v-model="newShort" class="pb-field" maxlength="8" placeholder="Fx NEVE">
+          </div>
+          <div class="details__row">
+            <GTButton type="submit" size="sm">Tilføj</GTButton>
+            <GTButton variant="outlined" size="sm" @click="creating = false">Fortryd</GTButton>
+          </div>
+        </form>
+
+        <template v-if="sel.device">
+          <div class="details__pair">
+            <div class="details__field">
+              <label class="pb-label" for="d-port">Port</label>
+              <input
+                id="d-port"
+                class="pb-field"
+                :value="sel.point.port ?? ''"
+                placeholder="Fx IN 1"
+                spellcheck="false"
+                @input="(e) => update('port', e)"
+              >
+            </div>
+            <div class="details__field">
+              <span class="pb-label">Retning</span>
+              <div class="pb-seg" role="group" aria-label="Retning">
+                <button
+                  v-for="d in dirOptions"
+                  :key="d.value"
+                  type="button"
+                  :aria-pressed="sel.point.dir === d.value"
+                  @click="store.updatePoint(sel.key, { dir: sel.point.dir === d.value ? undefined : d.value })"
+                >
+                  {{ d.label }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <div class="details__field">
+          <label class="pb-label" for="d-short">Tekst på strimlen</label>
+          <input
+            id="d-short"
+            class="pb-field details__mono"
+            :value="isSpare(sel.point) ? '' : sel.point.shorthand"
+            placeholder="SPARE"
+            maxlength="14"
+            spellcheck="false"
+            @input="(e) => update('shorthand', e)"
+          >
+          <p v-if="sel.device && sel.point.shorthand !== autoText" class="details__hint">
+            Skrevet i hånden.
+            <button type="button" class="pb-link" @click="store.updatePoint(sel.key, { shorthand: autoText })">
+              Brug {{ autoText }}
+            </button>
+          </p>
+        </div>
+
+        <div class="details__field">
+          <label class="pb-label" for="d-label">Fulde navn</label>
+          <input
+            id="d-label"
+            class="pb-field"
+            :value="sel.point.label"
+            placeholder="Valgfrit"
+            @input="(e) => update('label', e)"
+          >
+        </div>
+
+        <div class="details__field">
+          <span class="pb-label">Signal</span>
+          <div class="pb-seg" role="group" aria-label="Signal">
+            <button
+              v-for="s in sigOptions"
+              :key="s.value"
+              type="button"
+              :aria-pressed="sel.point.sig === s.value"
+              @click="store.updatePoint(sel.key, { sig: s.value })"
+            >
+              <span v-if="s.value !== 'none'" class="pb-dot" :style="{ background: `var(--pb-${s.value}-dot)` }" />
+              {{ s.label }}
+            </button>
+          </div>
+        </div>
+
+        <div class="details__field">
+          <span class="pb-label">Normaling i kolonne {{ sel.pi + 1 }}</span>
+          <div class="pb-seg" role="group" aria-label="Normaling">
+            <button
+              v-for="n in normOptions"
+              :key="n.value"
+              type="button"
+              :aria-pressed="sel.norm === n.value"
+              @click="store.setNormal(sel.bi, sel.pi, n.value)"
+            >
+              {{ n.label }}
+            </button>
+          </div>
+          <p class="details__hint">
+            {{ normHelp[sel.norm] }}
+            <template v-if="sel.norm !== 'free'">
+              {{ sel.ri === 0 ? 'Går til' : 'Kommer fra' }}
+              <button type="button" class="pb-link" @click="store.select(partnerKey)">{{ partnerText }}</button>.
+            </template>
+          </p>
+        </div>
+
+        <div class="details__field">
+          <label class="pb-label" for="d-notes">Noter</label>
+          <textarea
+            id="d-notes"
+            class="pb-field"
+            :value="sel.point.notes"
+            rows="3"
+            @input="(e) => update('notes', e)"
+          />
+        </div>
+
+        <div class="details__actions">
+          <div class="pb-seg" role="group" aria-label="Flyt stikket">
+            <button type="button" :disabled="sel.pi === 0" @click="store.moveSelected(-1)">◀ Flyt</button>
+            <button type="button" @click="store.moveSelected(1)">Flyt ▶</button>
+          </div>
+          <button
+            v-if="!isSpare(sel.point)"
+            type="button"
+            class="details__clear"
+            @click="confirmClear = true"
+          >
+            Ryd stikket
+          </button>
+        </div>
+      </div>
+
+      <GTModal :open="confirmClear" title="Ryd stikket?" @update:open="(v: boolean) => (confirmClear = v)">
+        <p>{{ sel.point.shorthand }} bliver til et ledigt stik. Udstyret bliver ikke slettet.</p>
+        <template #footer>
+          <GTButton variant="outlined" size="sm" @click="confirmClear = false">Fortryd</GTButton>
+          <GTButton variant="negative" size="sm" @click="clearJack">Ryd</GTButton>
+        </template>
+      </GTModal>
+    </template>
+
+    <div v-else class="details__empty">
+      <p class="details__title">Vælg et stik</p>
+      <p>
+        Klik på et stik for at se og rette det. Træk et stik oven på et andet for at bytte dem.
+        Farven øverst viser udstyret, prikken signalet.
+      </p>
+      <ul class="details__legend" aria-label="Signaltyper">
+        <li v-for="s in sigOptions.slice(0, 4)" :key="s.value">
+          <span class="pb-dot" :style="{ background: `var(--pb-${s.value}-dot)` }" /> {{ s.label }}
+        </li>
+      </ul>
+      <ul class="details__legend" aria-label="Normaling">
+        <li><span class="details__line" /> Full normal</li>
+        <li><span class="details__line details__line--half" /> Half normal</li>
+      </ul>
+      <p class="details__stats">
+        {{ store.usedPoints }} af {{ store.totalPoints }} stik er i brug, fordelt på
+        {{ store.layout?.devices.length ?? 0 }} stykker udstyr.
+      </p>
+    </div>
+  </aside>
+</template>
+
+<style scoped>
+.details {
+  background: var(--pb-panel);
+  border: 1px solid var(--pb-border-strong);
+  color: var(--pb-text);
+  font-size: 15px;
+}
+
+.details__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--pb-border);
+}
+
+.details__pos {
+  margin: 0 0 4px;
+  color: var(--pb-text-dim);
+  font-size: 13px;
+}
+
+.details__strip {
+  margin: 0;
+  font-family: 'Staatliches', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+.details__close {
+  min-width: 34px;
+  min-height: 34px;
+  background: transparent;
+  border: 1px solid var(--pb-border-strong);
+  color: var(--pb-text-dim);
+  cursor: pointer;
+}
+
+.details__close:hover,
+.details__close:focus-visible {
+  color: var(--pb-text);
+}
+
+.details__body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px 16px 16px;
+}
+
+.details__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+.details__new {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px dashed var(--pb-border-strong);
+}
+
+.details__row {
+  display: flex;
+  gap: 8px;
+}
+
+.details__mono {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.details__hint {
+  margin: 6px 0 0;
+  color: var(--pb-text-dim);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.details__actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.details__clear {
+  background: transparent;
+  border: 0;
+  color: var(--pb-text-dim);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.details__clear:hover,
+.details__clear:focus-visible {
+  color: var(--pb-red);
+}
+
+.details__empty {
+  padding: 16px;
+  color: var(--pb-text-mid);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.details__empty p {
+  margin: 0 0 12px;
+}
+
+.details__title {
+  color: var(--pb-text);
+  font-family: 'Staatliches', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+}
+
+.details__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.details__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.details__line {
+  width: 0;
+  height: 14px;
+  border-left: 2px solid var(--pb-full);
+}
+
+.details__line--half {
+  border-left: 2px dashed var(--pb-half);
+}
+
+.details__stats {
+  color: var(--pb-text-dim);
+}
+</style>
