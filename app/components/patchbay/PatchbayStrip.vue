@@ -58,6 +58,7 @@ const length = computed(() => {
           width: `${settings.pitch}mm`,
           fontSize: c.scale < 1 ? `${(settings.fontSize * c.scale).toFixed(2)}pt` : undefined,
           borderTopColor: colors && c.color ? c.color : 'transparent',
+          background: colors && c.color ? `color-mix(in srgb, ${c.color} 40%, #fff)` : undefined,
         }"
       >
         <span v-for="(line, li) in c.lines" :key="li" class="strip__line">{{ line }}</span>
@@ -81,6 +82,8 @@ const length = computed(() => {
 }
 
 .strip__cell {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
   display: flex;
   flex: none;
   flex-direction: column;

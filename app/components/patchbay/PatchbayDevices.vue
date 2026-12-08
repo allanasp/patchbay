@@ -66,7 +66,7 @@ function doRemove() {
     </div>
 
     <p v-if="!devices.length" class="devs__none">
-      {{ store.searchQuery ? 'Intet udstyr passer til søgningen.' : 'Ingen udstyr endnu.' }}
+      {{ store.searchQuery ? 'Intet udstyr passer til søgningen' : 'Intet udstyr endnu' }}
     </p>
 
     <ul class="devs__list">
@@ -75,7 +75,8 @@ function doRemove() {
           <div class="dev__titles">
             <h3 class="dev__name">{{ d.name }}</h3>
             <p class="dev__meta">
-              {{ d.short }}<template v-if="d.kind"> · {{ d.kind }}</template>
+              <span class="pb-tag">{{ d.short }}</span>
+              <span v-if="d.kind">{{ d.kind }}</span>
             </p>
           </div>
           <button
@@ -102,10 +103,14 @@ function doRemove() {
               <label class="pb-label" :for="`dk-${d.id}`">Type</label>
               <input :id="`dk-${d.id}`" class="pb-field" :value="d.kind" placeholder="Fx preamp" @input="(e) => field(d, 'kind', e)">
             </div>
-            <div>
-              <label class="pb-label" :for="`dc-${d.id}`">Farve</label>
-              <input :id="`dc-${d.id}`" type="color" class="dev__color" :value="d.color" @input="(e) => field(d, 'color', e)">
-            </div>
+          </div>
+          <div>
+            <span class="pb-label">Farve</span>
+            <PatchbayColorPicker
+              :model-value="d.color"
+              :label="`Farve for ${d.name}`"
+              @update:model-value="(c: string) => store.updateDevice(d.id, { color: c })"
+            />
           </div>
           <div>
             <label class="pb-label" :for="`dt-${d.id}`">Noter</label>
@@ -124,14 +129,14 @@ function doRemove() {
             <ul class="dev__plist">
               <li v-for="l in col.list" :key="l.key">
                 <button type="button" class="dev__port" @click="store.showPoint(l.key)">
-                  <span class="dev__pname">{{ l.point.port || l.point.shorthand }}</span>
+                  <span class="dev__pname"><PatchbayDirMark v-if="l.point.dir" :dir="l.point.dir" /> {{ l.point.port || l.point.shorthand }}</span>
                   <span class="dev__ppos">{{ posLabel(l.bi, l.ri, l.pi) }}</span>
                 </button>
               </li>
             </ul>
           </div>
           <p v-if="!store.devicePoints.get(d.id)?.length" class="dev__empty">
-            Ikke koblet til nogen stik endnu.
+            Ikke koblet til nogen stik endnu
           </p>
         </div>
       </li>
@@ -184,23 +189,23 @@ function doRemove() {
 .devs__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .dev {
-  padding: 14px 16px 16px;
+  padding: 16px;
   background: var(--pb-panel);
   border: 1px solid var(--pb-border);
-  border-top: 3px solid var(--dev);
+  border-top: 4px solid var(--dev);
 }
 
 .dev__head {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 12px;
 }
 
 .dev__titles {
@@ -210,21 +215,24 @@ function doRemove() {
 
 .dev__name {
   margin: 0;
+  font-family: 'Alata', sans-serif;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.25;
 }
 
 .dev__meta {
-  margin: 2px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
   color: var(--pb-text-dim);
   font-size: 13px;
-  letter-spacing: 0.04em;
 }
 
 .dev__edit {
-  min-height: 30px;
-  padding: 0 10px;
+  min-height: 32px;
+  padding: 0 12px;
   background: transparent;
   border: 1px solid var(--pb-border-strong);
   color: var(--pb-text-dim);
@@ -242,7 +250,7 @@ function doRemove() {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .dev__grid {
@@ -253,15 +261,6 @@ function doRemove() {
 
 .dev__upper {
   text-transform: uppercase;
-}
-
-.dev__color {
-  width: 100%;
-  height: 36px;
-  padding: 2px;
-  background: var(--pb-bg);
-  border: 1px solid var(--pb-border-strong);
-  cursor: pointer;
 }
 
 .dev__hint,
@@ -277,7 +276,7 @@ function doRemove() {
 }
 
 .dev__remove {
-  margin-left: 6px;
+  margin-left: 8px;
   padding: 0;
   background: none;
   border: 0;
@@ -290,16 +289,15 @@ function doRemove() {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .dev__ptitle {
-  margin: 0 0 6px;
+  margin: 0 0 8px;
+  font-family: 'Alata', sans-serif;
   color: var(--pb-text-dim);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .dev__plist {
@@ -313,16 +311,16 @@ function doRemove() {
 
 .dev__plist--wrap {
   flex-flow: row wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .dev__port {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   width: 100%;
-  padding: 3px 8px;
+  padding: 4px 8px;
   background: transparent;
   border: 1px solid transparent;
   border-left: 2px solid var(--dev, var(--pb-border-strong));
@@ -338,6 +336,9 @@ function doRemove() {
 }
 
 .dev__pname {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
 }
 
@@ -358,7 +359,7 @@ function doRemove() {
 }
 
 .devs__ltitle {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: 'Staatliches', sans-serif;
   font-size: 20px;
   font-weight: 400;

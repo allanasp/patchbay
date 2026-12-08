@@ -100,10 +100,16 @@ function clearJack() {
       <header class="details__head">
         <div>
           <p class="details__pos">{{ posLabel(sel.bi, sel.ri, sel.pi) }}</p>
-          <p class="details__strip">{{ isSpare(sel.point) ? 'Ledigt stik' : sel.point.shorthand }}</p>
+          <p v-if="isSpare(sel.point)" class="details__strip">Ledigt stik</p>
+          <template v-else>
+            <span class="pb-tag details__tag">{{ sel.point.shorthand }}</span>
+            <p v-if="sel.device" class="details__strip">
+              {{ sel.device.name }}<template v-if="sel.point.port"> · {{ sel.point.port }}</template>
+            </p>
+          </template>
         </div>
         <button type="button" class="details__close" aria-label="Luk" @click="store.select(null)">
-          ✕
+          <PatchbayIcon name="x" />
         </button>
       </header>
 
@@ -140,6 +146,14 @@ function clearJack() {
         </form>
 
         <template v-if="sel.device">
+          <div class="details__field">
+            <span class="pb-label">Farve for {{ sel.device.name }}</span>
+            <PatchbayColorPicker
+              :model-value="sel.device.color"
+              :label="`Farve for ${sel.device.name}`"
+              @update:model-value="(c: string) => sel && sel.device && store.updateDevice(sel.device.id, { color: c })"
+            />
+          </div>
           <div class="details__pair">
             <div class="details__field">
               <label class="pb-label" for="d-port">Port</label>
@@ -181,7 +195,7 @@ function clearJack() {
             @input="(e) => update('shorthand', e)"
           >
           <p v-if="sel.device && sel.point.shorthand !== autoText" class="details__hint">
-            Skrevet i hånden.
+            Skrevet i hånden ·
             <button type="button" class="pb-link" @click="store.updatePoint(sel.key, { shorthand: autoText })">
               Brug {{ autoText }}
             </button>
@@ -250,8 +264,12 @@ function clearJack() {
 
         <div class="details__actions">
           <div class="pb-seg" role="group" aria-label="Flyt stikket">
-            <button type="button" :disabled="sel.pi === 0" @click="store.moveSelected(-1)">◀ Flyt</button>
-            <button type="button" @click="store.moveSelected(1)">Flyt ▶</button>
+            <button type="button" :disabled="sel.pi === 0" @click="store.moveSelected(-1)">
+              <PatchbayIcon name="chevron-left" /> Flyt
+            </button>
+            <button type="button" @click="store.moveSelected(1)">
+              Flyt <PatchbayIcon name="chevron-right" />
+            </button>
           </div>
           <button
             v-if="!isSpare(sel.point)"
@@ -309,7 +327,7 @@ function clearJack() {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 16px 12px;
+  padding: 16px;
   border-bottom: 1px solid var(--pb-border);
 }
 
@@ -319,17 +337,24 @@ function clearJack() {
   font-size: 13px;
 }
 
+.details__tag {
+  font-size: 16px;
+  line-height: 24px;
+  padding: 0 8px;
+}
+
 .details__strip {
-  margin: 0;
-  font-family: 'Staatliches', sans-serif;
-  font-size: 26px;
-  letter-spacing: 0.04em;
-  line-height: 1;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
 }
 
 .details__close {
-  min-width: 34px;
-  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
   background: transparent;
   border: 1px solid var(--pb-border-strong);
   color: var(--pb-text-dim);
@@ -344,8 +369,8 @@ function clearJack() {
 .details__body {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 14px 16px 16px;
+  gap: 16px;
+  padding: 16px;
 }
 
 .details__pair {
@@ -357,7 +382,7 @@ function clearJack() {
 .details__new {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   padding: 12px;
   border: 1px dashed var(--pb-border-strong);
 }
@@ -373,7 +398,7 @@ function clearJack() {
 }
 
 .details__hint {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   color: var(--pb-text-dim);
   font-size: 13px;
   line-height: 1.45;
@@ -384,7 +409,7 @@ function clearJack() {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   padding-top: 4px;
 }
 
@@ -428,8 +453,8 @@ function clearJack() {
 .details__legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 16px;
-  margin: 0 0 10px;
+  gap: 8px 16px;
+  margin: 0 0 12px;
   padding: 0;
   list-style: none;
 }
@@ -437,12 +462,12 @@ function clearJack() {
 .details__legend li {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .details__line {
   width: 0;
-  height: 14px;
+  height: 16px;
   border-left: 2px solid var(--pb-full);
 }
 

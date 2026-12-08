@@ -106,6 +106,7 @@ onUnmounted(() => {
 
     <div v-if="store.view === 'panel'" class="view__panel">
       <div class="view__bays">
+        <PatchbayKey />
         <PatchbayBay
           v-for="(bay, bi) in store.layout.bays"
           :key="bay.id"
@@ -144,7 +145,7 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 42px;
+  min-height: 44px;
   padding: 0 16px;
   margin-bottom: -1px;
   background: transparent;
@@ -164,7 +165,7 @@ onUnmounted(() => {
 
 .view__tab[aria-selected='true'] {
   color: var(--pb-text);
-  border-bottom-color: var(--pb-full);
+  border-bottom-color: var(--pb-accent);
 }
 
 .view__count {
@@ -190,8 +191,8 @@ onUnmounted(() => {
 
 .view__add {
   align-self: flex-start;
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 16px;
   background: transparent;
   border: 1px dashed var(--pb-border-strong);
   color: var(--pb-text-dim);
@@ -203,7 +204,7 @@ onUnmounted(() => {
 .view__add:hover,
 .view__add:focus-visible {
   color: var(--pb-text);
-  border-color: var(--pb-full);
+  border-color: var(--pb-accent);
 }
 
 .view__aside {

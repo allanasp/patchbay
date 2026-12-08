@@ -22,11 +22,15 @@ const isPartner = computed(() => {
   return sel.bi === bi && sel.pi === pi && sel.ri !== ri
 })
 
-const dimmed = computed(() => store.searchHits !== null && !store.searchHits.has(props.pointKey))
+const dimmed = computed(() => {
+  if (store.searchHits !== null && !store.searchHits.has(props.pointKey)) return true
+  return store.focusDevice !== null && props.point.deviceId !== store.focusDevice
+})
 
 const title = computed(() => {
   const [bi, ri, pi] = parseKey(props.pointKey)
-  const name = device.value ? `${device.value.name} ${props.point.port ?? ''}`.trim() : props.point.label
+  const dir = props.point.dir === 'out' ? 'udgang' : props.point.dir === 'in' ? 'indgang' : ''
+  const name = device.value ? [`${device.value.name} ${props.point.port ?? ''}`.trim(), dir].filter(Boolean).join(', ') : props.point.label
   return [posLabel(bi, ri, pi), props.point.shorthand, name].filter(Boolean).join('\n')
 })
 
@@ -63,7 +67,7 @@ function onDrop() {
       'cell--dim': dimmed,
       'cell--over': dragOver,
     }"
-    :style="{ '--dev': device?.color ?? 'transparent' }"
+    :style="{ '--dev': device?.color ?? 'var(--pb-faceplate)' }"
     :title="title"
     :aria-label="title.replace(/\n/g, ', ')"
     :aria-pressed="selected"
@@ -76,6 +80,7 @@ function onDrop() {
     @drop.prevent="onDrop"
   >
     <span class="cell__text">{{ spare ? '' : point.shorthand }}</span>
+    <PatchbayDirMark v-if="point.dir && !spare" :dir="point.dir" class="cell__dir" />
     <span
       v-if="point.sig !== 'none'"
       class="cell__sig"
@@ -92,9 +97,10 @@ function onDrop() {
   align-items: center;
   justify-content: flex-end;
   min-width: 0;
-  height: 92px;
-  padding: 5px 0 4px;
-  background: var(--pb-faceplate);
+  height: 108px;
+  padding: 4px 0;
+  /* The device colour tints the whole label, like coloured tape on the strip */
+  background: color-mix(in srgb, var(--dev) 55%, var(--pb-faceplate));
   border: 0;
   border-top: 4px solid var(--dev);
   outline: 0 solid transparent;
@@ -105,11 +111,11 @@ function onDrop() {
 }
 
 .cell:hover {
-  background: #ece6d6;
+  background: color-mix(in srgb, var(--dev) 40%, #fff);
 }
 
 .cell:focus-visible {
-  outline: 2px solid var(--pb-full);
+  outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
   z-index: 1;
 }
@@ -126,6 +132,11 @@ function onDrop() {
   line-height: 1.1;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+.cell__dir {
+  margin-top: 4px;
+  color: var(--pb-label);
 }
 
 .cell__sig {
@@ -146,14 +157,13 @@ function onDrop() {
 }
 
 .cell--selected {
-  outline: 2px solid var(--pb-full);
+  outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
-  background: #fff;
   z-index: 1;
 }
 
 .cell--partner {
-  outline: 2px dashed var(--pb-half);
+  outline: 2px dashed var(--pb-text-mid);
   outline-offset: 1px;
 }
 
@@ -162,6 +172,6 @@ function onDrop() {
 }
 
 .cell--over {
-  outline: 2px solid var(--pb-full);
+  outline: 2px solid var(--pb-accent);
 }
 </style>
