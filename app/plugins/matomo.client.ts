@@ -8,10 +8,14 @@
  */
 const MATOMO_URL = 'https://matomo.30blackbirds.com/'
 
-/* [MANGLER] Site ID for patchbay.allanasp.dk. Allan creates the site in Matomo; until then nothing is sent */
-const SITE_ID = ''
+/* The same site as allanasp.dk. Titles carry the domain, so pages with the same path on different subdomains stay apart */
+const SITE_ID = '3'
 
 type MatomoCommand = [string, ...unknown[]]
+
+function titleWithDomain() {
+  return `${location.hostname}/ ${document.title}`
+}
 
 declare global {
   interface Window {
@@ -20,7 +24,7 @@ declare global {
 }
 
 export default defineNuxtPlugin(() => {
-  if (!import.meta.env.PROD || !SITE_ID) return
+  if (!import.meta.env.PROD) return
 
   /* matomo.js swaps window._paq for its own object, so always look it up */
   window._paq = window._paq || []
@@ -30,6 +34,7 @@ export default defineNuxtPlugin(() => {
   paq(['enableLinkTracking'])
   paq(['setTrackerUrl', `${MATOMO_URL}matomo.php`])
   paq(['setSiteId', SITE_ID])
+  paq(['setDocumentTitle', titleWithDomain()])
   paq(['trackPageView'])
 
   const script = document.createElement('script')
@@ -46,7 +51,7 @@ export default defineNuxtPlugin(() => {
       if (current === previous) return
       paq(['setReferrerUrl', previous])
       paq(['setCustomUrl', current])
-      paq(['setDocumentTitle', document.title])
+      paq(['setDocumentTitle', titleWithDomain()])
       paq(['trackPageView'])
       previous = current
     }, 0)
