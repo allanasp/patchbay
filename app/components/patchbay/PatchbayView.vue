@@ -106,6 +106,7 @@ onUnmounted(() => {
 
     <div v-if="store.view === 'panel'" class="view__panel">
       <div class="view__bays">
+        <PatchbayKey />
         <PatchbayBay
           v-for="(bay, bi) in store.layout.bays"
           :key="bay.id"

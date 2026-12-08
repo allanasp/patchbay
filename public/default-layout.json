@@ -2748,7 +2748,7 @@
       "name": "Stagebox",
       "short": "STGBX",
       "kind": "Stagebox",
-      "color": "#e8d27a",
+      "color": "#e8c547",
       "notes": ""
     },
     {
@@ -2756,7 +2756,7 @@
       "name": "Passiv summer (DIY)",
       "short": "SUM",
       "kind": "Utility",
-      "color": "#e0a030",
+      "color": "#e8893a",
       "notes": ""
     },
     {
@@ -2764,7 +2764,7 @@
       "name": "Pad-boks (DIY)",
       "short": "PAD",
       "kind": "Utility",
-      "color": "#d4524a",
+      "color": "#d9534a",
       "notes": ""
     },
     {
@@ -2772,7 +2772,7 @@
       "name": "Joe Meek VC1",
       "short": "JOE",
       "kind": "Preamp",
-      "color": "#5bb57a",
+      "color": "#e86fa8",
       "notes": ""
     },
     {
@@ -2780,7 +2780,7 @@
       "name": "SPL Gold Mike 9844",
       "short": "SPL",
       "kind": "Preamp",
-      "color": "#c88cff",
+      "color": "#b07ce0",
       "notes": ""
     },
     {
@@ -2788,7 +2788,7 @@
       "name": "Apollo Twin",
       "short": "TWIN",
       "kind": "Lydkort",
-      "color": "#3fb8c9",
+      "color": "#5f7fa8",
       "notes": ""
     },
     {
@@ -2796,7 +2796,7 @@
       "name": "API 4-710D",
       "short": "710D",
       "kind": "Preamp",
-      "color": "#e07a4a",
+      "color": "#3fb8c9",
       "notes": ""
     },
     {
@@ -2804,7 +2804,7 @@
       "name": "Shure FP32",
       "short": "FP32",
       "kind": "Mixer",
-      "color": "#b8c94a",
+      "color": "#4cb87a",
       "notes": ""
     },
     {
@@ -2812,7 +2812,7 @@
       "name": "Revox B77",
       "short": "REVOX",
       "kind": "Båndmaskine",
-      "color": "#e06a9a",
+      "color": "#a3c14a",
       "notes": ""
     },
     {
@@ -2820,7 +2820,7 @@
       "name": "Fostex",
       "short": "FSTX",
       "kind": "Båndmaskine",
-      "color": "#f0a8c0",
+      "color": "#b08a5a",
       "notes": ""
     },
     {
@@ -2828,7 +2828,7 @@
       "name": "Roland Juno-106",
       "short": "JUNO",
       "kind": "Synth",
-      "color": "#4ac9a0",
+      "color": "#8c9099",
       "notes": ""
     },
     {
@@ -2836,7 +2836,7 @@
       "name": "Roland rack-synth",
       "short": "RACK",
       "kind": "Synth",
-      "color": "#c9a07a",
+      "color": "#2f8f8a",
       "notes": ""
     },
     {
@@ -2844,7 +2844,7 @@
       "name": "Dynacord",
       "short": "DYNACD",
       "kind": "Effekt",
-      "color": "#e8d27a",
+      "color": "#e8c547",
       "notes": ""
     },
     {
@@ -2852,7 +2852,7 @@
       "name": "Ekdahl Moisturizer",
       "short": "EKDAHL",
       "kind": "Effekt",
-      "color": "#e0a030",
+      "color": "#e8893a",
       "notes": ""
     },
     {
@@ -2860,7 +2860,7 @@
       "name": "Kaoss Pad 1",
       "short": "KP1",
       "kind": "Effekt",
-      "color": "#d4524a",
+      "color": "#d9534a",
       "notes": ""
     },
     {
@@ -2868,7 +2868,7 @@
       "name": "Kaoss Pad 2",
       "short": "KP2",
       "kind": "Effekt",
-      "color": "#5bb57a",
+      "color": "#e86fa8",
       "notes": ""
     },
     {
@@ -2876,7 +2876,7 @@
       "name": "Apollo 16",
       "short": "A16",
       "kind": "Lydkort",
-      "color": "#c88cff",
+      "color": "#b07ce0",
       "notes": ""
     },
     {
@@ -2884,7 +2884,7 @@
       "name": "ADR Vocal Stresser",
       "short": "ADR",
       "kind": "Effekt",
-      "color": "#3fb8c9",
+      "color": "#5f7fa8",
       "notes": ""
     },
     {
@@ -2892,7 +2892,7 @@
       "name": "Pedalkæde",
       "short": "PDL",
       "kind": "Effekt",
-      "color": "#e07a4a",
+      "color": "#3fb8c9",
       "notes": ""
     },
     {
@@ -2900,7 +2900,7 @@
       "name": "Rumklang i opgangen",
       "short": "HALL",
       "kind": "Effekt",
-      "color": "#b8c94a",
+      "color": "#4cb87a",
       "notes": ""
     }
   ]

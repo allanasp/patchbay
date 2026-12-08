@@ -151,7 +151,7 @@ function print() {
           Del hver række i to halvdele (1 til 24 og 25 til 48)
         </label>
         <label class="print__check">
-          <input v-model="colors" type="checkbox"> Farvekant med udstyrets farve
+          <input v-model="colors" type="checkbox"> Farv felterne med udstyrets farve
         </label>
         <p class="print__info" :class="{ 'print__info--warn': tooLong }">
           En strimmel bliver {{ stripLength }} mm lang.

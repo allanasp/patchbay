@@ -64,6 +64,8 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   const selectedKey = ref<SelectionKey | null>(null)
   const searchQuery = ref('')
   const dragKey = ref<SelectionKey | null>(null)
+  /* A device picked in the colour key: its jacks stay lit, the rest fade */
+  const focusDevice = ref<string | null>(null)
 
   let saveDebounce: ReturnType<typeof setTimeout> | null = null
   const SAVE_DELAY = 500
@@ -344,6 +346,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
       delete point.dir
     })
     layout.value.devices = layout.value.devices.filter(d => d.id !== id)
+    if (focusDevice.value === id) focusDevice.value = null
     scheduleSave()
   }
 
@@ -439,6 +442,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     selectedKey,
     searchQuery,
     dragKey,
+    focusDevice,
     allPoints,
     totalPoints,
     usedPoints,

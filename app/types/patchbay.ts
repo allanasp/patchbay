@@ -44,9 +44,20 @@ export interface PatchPoint {
   dir?: PortDir
 }
 
+/* Clearly different hues, so a device can be told apart at a glance. They tint the light strip */
 export const DEVICE_PALETTE = [
-  '#e8d27a', '#e0a030', '#d4524a', '#5bb57a', '#c88cff', '#3fb8c9',
-  '#e07a4a', '#b8c94a', '#e06a9a', '#f0a8c0', '#4ac9a0', '#c9a07a',
+  '#e8c547', // gul
+  '#e8893a', // orange
+  '#d9534a', // rød
+  '#e86fa8', // pink
+  '#b07ce0', // lilla
+  '#5f7fa8', // skiferblå, dæmpet så den ikke ligner markeringen
+  '#3fb8c9', // turkis
+  '#4cb87a', // grøn
+  '#a3c14a', // lime
+  '#b08a5a', // brun
+  '#8c9099', // grå
+  '#2f8f8a', // petrol
 ]
 
 export interface PatchRow {

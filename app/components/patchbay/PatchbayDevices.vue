@@ -103,10 +103,14 @@ function doRemove() {
               <label class="pb-label" :for="`dk-${d.id}`">Type</label>
               <input :id="`dk-${d.id}`" class="pb-field" :value="d.kind" placeholder="Fx preamp" @input="(e) => field(d, 'kind', e)">
             </div>
-            <div>
-              <label class="pb-label" :for="`dc-${d.id}`">Farve</label>
-              <input :id="`dc-${d.id}`" type="color" class="dev__color" :value="d.color" @input="(e) => field(d, 'color', e)">
-            </div>
+          </div>
+          <div>
+            <span class="pb-label">Farve</span>
+            <PatchbayColorPicker
+              :model-value="d.color"
+              :label="`Farve for ${d.name}`"
+              @update:model-value="(c: string) => store.updateDevice(d.id, { color: c })"
+            />
           </div>
           <div>
             <label class="pb-label" :for="`dt-${d.id}`">Noter</label>
@@ -125,7 +129,7 @@ function doRemove() {
             <ul class="dev__plist">
               <li v-for="l in col.list" :key="l.key">
                 <button type="button" class="dev__port" @click="store.showPoint(l.key)">
-                  <span class="dev__pname">{{ l.point.port || l.point.shorthand }}</span>
+                  <span class="dev__pname"><PatchbayDirMark v-if="l.point.dir" :dir="l.point.dir" /> {{ l.point.port || l.point.shorthand }}</span>
                   <span class="dev__ppos">{{ posLabel(l.bi, l.ri, l.pi) }}</span>
                 </button>
               </li>
@@ -259,15 +263,6 @@ function doRemove() {
   text-transform: uppercase;
 }
 
-.dev__color {
-  width: 100%;
-  height: 36px;
-  padding: 2px;
-  background: var(--pb-bg);
-  border: 1px solid var(--pb-border-strong);
-  cursor: pointer;
-}
-
 .dev__hint,
 .dev__notes {
   margin: 0;
@@ -341,6 +336,9 @@ function doRemove() {
 }
 
 .dev__pname {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
 }
 

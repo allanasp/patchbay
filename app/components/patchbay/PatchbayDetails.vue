@@ -146,6 +146,14 @@ function clearJack() {
         </form>
 
         <template v-if="sel.device">
+          <div class="details__field">
+            <span class="pb-label">Farve for {{ sel.device.name }}</span>
+            <PatchbayColorPicker
+              :model-value="sel.device.color"
+              :label="`Farve for ${sel.device.name}`"
+              @update:model-value="(c: string) => sel && sel.device && store.updateDevice(sel.device.id, { color: c })"
+            />
+          </div>
           <div class="details__pair">
             <div class="details__field">
               <label class="pb-label" for="d-port">Port</label>
