@@ -45,8 +45,8 @@ export interface PatchPoint {
 }
 
 export const DEVICE_PALETTE = [
-  '#6b99ff', '#e0a030', '#d4524a', '#5bb57a', '#c88cff', '#3fb8c9',
-  '#e07a4a', '#b8c94a', '#e06a9a', '#8a9aff', '#4ac9a0', '#c9a07a',
+  '#e8d27a', '#e0a030', '#d4524a', '#5bb57a', '#c88cff', '#3fb8c9',
+  '#e07a4a', '#b8c94a', '#e06a9a', '#f0a8c0', '#4ac9a0', '#c9a07a',
 ]
 
 export interface PatchRow {

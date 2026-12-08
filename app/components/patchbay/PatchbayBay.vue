@@ -123,7 +123,7 @@ function removeBay() {
 }
 
 .bay__num {
-  color: var(--pb-full);
+  color: var(--pb-text);
   font-family: 'Staatliches', sans-serif;
   font-size: 20px;
   letter-spacing: 0.06em;
@@ -163,13 +163,13 @@ function removeBay() {
 }
 
 .bay__face {
-  padding: 6px;
+  padding: 8px;
   background: var(--pb-chassis);
   border: 1px solid var(--pb-border);
 }
 
 .bay__face + .bay__face {
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .bay__grid {
@@ -178,7 +178,7 @@ function removeBay() {
 }
 
 .bay__nums {
-  margin-bottom: 3px;
+  margin-bottom: 4px;
   color: var(--pb-text-dim);
   font-size: 9px;
   line-height: 1;
@@ -187,7 +187,7 @@ function removeBay() {
 }
 
 .bay__norms {
-  height: 14px;
+  height: 16px;
 }
 
 .bay__norm {

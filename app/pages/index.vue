@@ -94,7 +94,7 @@ onMounted(() => {
 
 <style scoped>
 .page {
-  max-width: 2700px;
+  max-width: 1600px;
   margin: 0 auto;
 }
 
@@ -159,7 +159,7 @@ onMounted(() => {
 }
 
 .about__sub {
-  margin: 28px 0 10px;
+  margin: 32px 0 12px;
   color: var(--pb-text);
   font-family: 'Staatliches', sans-serif;
   font-size: 22px;
@@ -172,11 +172,11 @@ onMounted(() => {
 }
 
 .about p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
 .about a {
-  color: var(--pb-full);
+  color: var(--pb-accent);
 }
 
 .about__list {

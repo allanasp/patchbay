@@ -2748,7 +2748,7 @@
       "name": "Stagebox",
       "short": "STGBX",
       "kind": "Stagebox",
-      "color": "#6b99ff",
+      "color": "#e8d27a",
       "notes": ""
     },
     {
@@ -2820,7 +2820,7 @@
       "name": "Fostex",
       "short": "FSTX",
       "kind": "Båndmaskine",
-      "color": "#8a9aff",
+      "color": "#f0a8c0",
       "notes": ""
     },
     {
@@ -2844,7 +2844,7 @@
       "name": "Dynacord",
       "short": "DYNACD",
       "kind": "Effekt",
-      "color": "#6b99ff",
+      "color": "#e8d27a",
       "notes": ""
     },
     {

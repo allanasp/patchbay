@@ -300,7 +300,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
 
   function nextColor() {
     const n = layout.value?.devices.length ?? 0
-    return DEVICE_PALETTE[n % DEVICE_PALETTE.length] ?? '#6b99ff'
+    return DEVICE_PALETTE[n % DEVICE_PALETTE.length] ?? '#e8d27a'
   }
 
   function addDevice(patch: Partial<Omit<Device, 'id'>> = {}): Device | null {
@@ -394,7 +394,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
           name: prefix,
           short: prefix,
           kind: '',
-          color: DEVICE_PALETTE[l.devices.length % DEVICE_PALETTE.length] ?? '#6b99ff',
+          color: DEVICE_PALETTE[l.devices.length % DEVICE_PALETTE.length] ?? '#e8d27a',
           notes: '',
         }
         byShort.set(prefix, device)

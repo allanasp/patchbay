@@ -10,7 +10,8 @@
   --pb-text-mid: #c9c3b4;
   --pb-text-dim: #9a9486;
   --pb-label: #181816;
-  --pb-full: #6b99ff;
+  --pb-accent: #6b99ff;
+  --pb-full: #c9c3b4;
   --pb-half: #e0a030;
   --pb-mic-dot: #d4524a;
   --pb-line-dot: #3fb8c9;
@@ -23,7 +24,7 @@
 /* Shared form parts for the side panel, the device list and the print settings */
 .pb-label {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
   color: var(--pb-text-dim);
   font-size: 13px;
 }
@@ -31,7 +32,7 @@
 .pb-field {
   width: 100%;
   min-height: 36px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   background: var(--pb-bg);
   border: 1px solid var(--pb-border-strong);
   border-radius: 0;
@@ -42,7 +43,7 @@
 }
 
 .pb-field:focus {
-  border-color: var(--pb-full);
+  border-color: var(--pb-accent);
 }
 
 textarea.pb-field {
@@ -59,9 +60,9 @@ textarea.pb-field {
 .pb-seg button {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 11px;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
   background: transparent;
   border: 1px solid var(--pb-border-strong);
   color: var(--pb-text-dim);
@@ -77,7 +78,7 @@ textarea.pb-field {
 
 .pb-seg button[aria-pressed='true'] {
   color: var(--pb-text);
-  border-color: var(--pb-full);
+  border-color: var(--pb-accent);
   background: rgba(107, 153, 255, 0.14);
 }
 
@@ -93,7 +94,7 @@ textarea.pb-field {
   padding: 0;
   background: none;
   border: 0;
-  color: var(--pb-full);
+  color: var(--pb-accent);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -102,6 +103,18 @@ textarea.pb-field {
 .pb-link:hover,
 .pb-link:focus-visible {
   text-decoration: underline;
+}
+
+.pb-tag {
+  display: inline-block;
+  padding: 0 4px;
+  background: var(--pb-faceplate);
+  color: var(--pb-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 18px;
+  white-space: nowrap;
 }
 
 .print-only {
@@ -130,7 +143,19 @@ textarea.pb-field {
     display: none !important;
   }
 
-  .print-only {
+  .pb-tag {
+  display: inline-block;
+  padding: 0 4px;
+  background: var(--pb-faceplate);
+  color: var(--pb-label);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.print-only {
     display: block;
   }
 }

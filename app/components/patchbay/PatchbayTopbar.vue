@@ -66,7 +66,7 @@ const saveStatus = computed(() => {
         id="jack-search"
         v-model="store.searchQuery"
         type="search"
-        placeholder="Søg efter stik eller udstyr …"
+        placeholder="Søg"
         class="topbar__search-input"
       >
     </div>
@@ -120,8 +120,8 @@ const saveStatus = computed(() => {
   flex-wrap: wrap;
   align-items: center;
   gap: 12px 20px;
-  padding-bottom: 14px;
-  margin-bottom: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
   border-bottom: 1px solid var(--pb-border);
 }
 
@@ -138,7 +138,7 @@ const saveStatus = computed(() => {
   background: transparent;
   border: 0;
   border-bottom: 1px solid transparent;
-  color: var(--pb-full);
+  color: var(--pb-text);
   font-family: 'Staatliches', sans-serif;
   font-size: 28px;
   letter-spacing: 0.06em;
@@ -148,7 +148,7 @@ const saveStatus = computed(() => {
 
 .topbar__name-input:hover,
 .topbar__name-input:focus {
-  border-bottom-color: var(--pb-full);
+  border-bottom-color: var(--pb-accent);
 }
 
 .topbar__count {
@@ -164,8 +164,8 @@ const saveStatus = computed(() => {
 
 .topbar__search-input {
   width: 100%;
-  height: 34px;
-  padding: 0 10px;
+  height: 36px;
+  padding: 0 12px;
   background: transparent;
   border: 1px solid var(--pb-border);
   color: var(--pb-text);
@@ -175,13 +175,13 @@ const saveStatus = computed(() => {
 }
 
 .topbar__search-input:focus {
-  border-color: var(--pb-full);
+  border-color: var(--pb-accent);
 }
 
 .topbar__actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-left: auto;
 }
 

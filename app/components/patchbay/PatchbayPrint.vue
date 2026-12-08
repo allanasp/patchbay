@@ -270,7 +270,7 @@ function print() {
         <p class="sheet__text">
           Full: et kabel i top eller bund bryder forbindelsen. Half: et kabel i toppen tager en kopi, kun bunden bryder.
         </p>
-        <p v-if="!normalRows.length" class="sheet__text">Ingen normaler i de valgte bays.</p>
+        <p v-if="!normalRows.length" class="sheet__text">Ingen normaler i de valgte bays</p>
         <table v-else class="sheet__table sheet__table--loose">
           <thead>
             <tr>
@@ -329,7 +329,7 @@ function print() {
   top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .print__group {
@@ -350,7 +350,7 @@ function print() {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  margin: 6px 0;
+  margin: 8px 0;
   color: var(--pb-text-mid);
   font-size: 15px;
   line-height: 1.4;
@@ -359,13 +359,13 @@ function print() {
 
 .print__check input {
   margin-top: 4px;
-  accent-color: var(--pb-full);
+  accent-color: var(--pb-accent);
 }
 
 .print__nums {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 12px;
   margin-bottom: 8px;
 }
 
@@ -445,10 +445,8 @@ function print() {
 .sheet__table th {
   padding: 1mm 1.5mm;
   border-bottom: 0.4mm solid #000;
-  font-weight: 400;
+  font-weight: 600;
   text-align: left;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   font-size: 7pt;
 }
 

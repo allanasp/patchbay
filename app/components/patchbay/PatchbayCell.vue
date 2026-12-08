@@ -93,7 +93,7 @@ function onDrop() {
   justify-content: flex-end;
   min-width: 0;
   height: 92px;
-  padding: 5px 0 4px;
+  padding: 4px 0;
   background: var(--pb-faceplate);
   border: 0;
   border-top: 4px solid var(--dev);
@@ -109,7 +109,7 @@ function onDrop() {
 }
 
 .cell:focus-visible {
-  outline: 2px solid var(--pb-full);
+  outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
   z-index: 1;
 }
@@ -146,14 +146,14 @@ function onDrop() {
 }
 
 .cell--selected {
-  outline: 2px solid var(--pb-full);
+  outline: 2px solid var(--pb-accent);
   outline-offset: 1px;
   background: #fff;
   z-index: 1;
 }
 
 .cell--partner {
-  outline: 2px dashed var(--pb-half);
+  outline: 2px dashed var(--pb-text-mid);
   outline-offset: 1px;
 }
 
@@ -162,6 +162,6 @@ function onDrop() {
 }
 
 .cell--over {
-  outline: 2px solid var(--pb-full);
+  outline: 2px solid var(--pb-accent);
 }
 </style>
