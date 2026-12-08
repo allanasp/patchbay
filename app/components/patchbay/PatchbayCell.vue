@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import type { PatchPoint, SelectionKey } from '~/types/patchbay'
+import { SIG_LETTER } from '~/types/patchbay'
 import { isSpare, parseKey, posLabel } from '~/stores/patchbay'
 
 const props = defineProps<{
   point: PatchPoint
   pointKey: SelectionKey
+  /* First jack of a new device next to another device: marked with a dark edge, so groups never rest on colour alone */
+  groupStart: boolean
 }>()
 
 const store = usePatchbayStore()
@@ -12,6 +15,7 @@ const dragOver = ref(false)
 
 const device = computed(() => props.point.deviceId ? store.deviceById.get(props.point.deviceId) : undefined)
 const spare = computed(() => isSpare(props.point))
+const tint = computed(() => deviceTint(device.value?.color))
 const selected = computed(() => store.selectedKey === props.pointKey)
 
 /* The jack in the other row of the same column, which the normal connects to */
@@ -29,9 +33,10 @@ const dimmed = computed(() => {
 
 const title = computed(() => {
   const [bi, ri, pi] = parseKey(props.pointKey)
+  const sig = { mic: 'mic', line: 'line', inst: 'instrument', cv: 'CV', none: '' }[props.point.sig]
   const dir = props.point.dir === 'out' ? 'udgang' : props.point.dir === 'in' ? 'indgang' : ''
   const name = device.value ? [`${device.value.name} ${props.point.port ?? ''}`.trim(), dir].filter(Boolean).join(', ') : props.point.label
-  return [posLabel(bi, ri, pi), props.point.shorthand, name].filter(Boolean).join('\n')
+  return [posLabel(bi, ri, pi), props.point.shorthand, name, sig].filter(Boolean).join('\n')
 })
 
 function onClick() {
@@ -66,8 +71,9 @@ function onDrop() {
       'cell--partner': isPartner,
       'cell--dim': dimmed,
       'cell--over': dragOver,
+      'cell--start': groupStart,
     }"
-    :style="{ '--dev': device?.color ?? 'var(--pb-faceplate)' }"
+    :style="{ '--dev': device?.color ?? 'var(--pb-faceplate)', '--tint': tint.bg, '--ink': tint.ink }"
     :title="title"
     :aria-label="title.replace(/\n/g, ', ')"
     :aria-pressed="selected"
@@ -81,15 +87,13 @@ function onDrop() {
   >
     <span class="cell__text">{{ spare ? '' : point.shorthand }}</span>
     <PatchbayDirMark v-if="point.dir && !spare" :dir="point.dir" class="cell__dir" />
-    <span
-      v-if="point.sig !== 'none'"
-      class="cell__sig"
-      :style="{ background: `var(--pb-${point.sig}-dot)` }"
-    />
+    <span v-if="point.sig !== 'none' && !spare" class="cell__sig" aria-hidden="true">{{ SIG_LETTER[point.sig] }}</span>
   </button>
 </template>
 
 <style scoped>
+/* Contrast (WCAG 2.2 AA): dark ink on the tint is 6.8:1 or more for the palette and at least 4.5:1
+   for any custom colour (see deviceTint). Marks and the signal letter use the same ink. Dimmed jacks keep 4.7:1 */
 .cell {
   position: relative;
   display: flex;
@@ -100,18 +104,19 @@ function onDrop() {
   height: 108px;
   padding: 4px 0;
   /* The device colour tints the whole label, like coloured tape on the strip */
-  background: color-mix(in srgb, var(--dev) 55%, var(--pb-faceplate));
+  background: var(--tint);
   border: 0;
   border-top: 4px solid var(--dev);
   outline: 0 solid transparent;
-  color: var(--pb-label);
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
   overflow: hidden;
 }
 
 .cell:hover {
-  background: color-mix(in srgb, var(--dev) 40%, #fff);
+  outline: 1px solid var(--pb-text-mid);
+  outline-offset: 1px;
 }
 
 .cell:focus-visible {
@@ -136,20 +141,27 @@ function onDrop() {
 
 .cell__dir {
   margin-top: 4px;
-  color: var(--pb-label);
+  color: var(--ink);
 }
 
 .cell__sig {
   flex: none;
-  width: 6px;
-  height: 6px;
   margin-top: 4px;
-  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
 }
 
+.cell--start {
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+/* An empty jack: dark, with an edge at 3:1 against the chassis so it still reads as a button */
 .cell--spare {
   background: #2a2a25;
   border-top-color: transparent;
+  box-shadow: inset 0 0 0 1px #6e6b62;
 }
 
 .cell--spare:hover {
@@ -167,8 +179,16 @@ function onDrop() {
   outline-offset: 1px;
 }
 
+/* Faded by search or the colour key: neutral and darker, but the text stays at 4.7:1 */
 .cell--dim {
-  opacity: 0.2;
+  background: #2a2a25;
+  border-top-color: #3a3a33;
+  box-shadow: none;
+  color: #9a9486;
+}
+
+.cell--dim .cell__dir {
+  color: #9a9486;
 }
 
 .cell--over {

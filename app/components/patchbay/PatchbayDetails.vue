@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NormalType, PortDir, SignalType } from '~/types/patchbay'
+import { SIG_LETTER } from '~/types/patchbay'
 import { autoShorthand, isSpare, pointKey, posLabel } from '~/stores/patchbay'
 
 const store = usePatchbayStore()
@@ -223,7 +224,7 @@ function clearJack() {
               :aria-pressed="sel.point.sig === s.value"
               @click="store.updatePoint(sel.key, { sig: s.value })"
             >
-              <span v-if="s.value !== 'none'" class="pb-dot" :style="{ background: `var(--pb-${s.value}-dot)` }" />
+              <span v-if="s.value !== 'none'" class="details__sig" aria-hidden="true">{{ SIG_LETTER[s.value] }}</span>
               {{ s.label }}
             </button>
           </div>
@@ -295,11 +296,11 @@ function clearJack() {
       <p class="details__title">Vælg et stik</p>
       <p>
         Klik på et stik for at se og rette det. Træk et stik oven på et andet for at bytte dem.
-        Farven øverst viser udstyret, prikken signalet.
+        Farven og teksten viser udstyret, en mørk kant hvor et nyt stykke udstyr begynder, og bogstavet nederst signalet.
       </p>
       <ul class="details__legend" aria-label="Signaltyper">
         <li v-for="s in sigOptions.slice(0, 4)" :key="s.value">
-          <span class="pb-dot" :style="{ background: `var(--pb-${s.value}-dot)` }" /> {{ s.label }}
+          <span class="details__sig">{{ SIG_LETTER[s.value] }}</span> {{ s.label }}
         </li>
       </ul>
       <ul class="details__legend" aria-label="Normaling">
@@ -473,6 +474,19 @@ function clearJack() {
 
 .details__line--half {
   border-left: 2px dashed var(--pb-half);
+}
+
+.details__sig {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 18px;
+  padding: 0 4px;
+  background: var(--pb-faceplate);
+  color: var(--pb-label);
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .details__stats {

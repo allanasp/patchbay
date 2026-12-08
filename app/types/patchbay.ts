@@ -60,6 +60,25 @@ export const DEVICE_PALETTE = [
   '#2f8f8a', // petrol
 ]
 
+/* Names for the swatches, so the picker does not read out hex codes */
+export const DEVICE_COLOR_NAMES: Record<string, string> = {
+  '#e8c547': 'Gul',
+  '#e8893a': 'Orange',
+  '#d9534a': 'Rød',
+  '#e86fa8': 'Pink',
+  '#b07ce0': 'Lilla',
+  '#5f7fa8': 'Skiferblå',
+  '#3fb8c9': 'Turkis',
+  '#4cb87a': 'Grøn',
+  '#a3c14a': 'Lime',
+  '#b08a5a': 'Brun',
+  '#8c9099': 'Grå',
+  '#2f8f8a': 'Petrol',
+}
+
+/* Signal type as a letter on the jack, so it never rests on colour alone (WCAG 1.4.1) */
+export const SIG_LETTER: Record<SignalType, string> = { mic: 'M', line: 'L', inst: 'I', cv: 'CV', none: '' }
+
 export interface PatchRow {
   id: string
   desc?: string

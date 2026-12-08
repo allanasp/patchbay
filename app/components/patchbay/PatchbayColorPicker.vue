@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DEVICE_PALETTE } from '~/types/patchbay'
+import { DEVICE_COLOR_NAMES, DEVICE_PALETTE } from '~/types/patchbay'
 
 /* The palette as swatches, plus the browser's own picker for any other colour */
 const props = defineProps<{
@@ -22,7 +22,8 @@ const custom = computed(() => !DEVICE_PALETTE.includes(props.modelValue))
       type="button"
       class="picker__swatch"
       :style="{ background: c }"
-      :aria-label="c"
+      :aria-label="DEVICE_COLOR_NAMES[c] ?? c"
+      :title="DEVICE_COLOR_NAMES[c] ?? c"
       :aria-pressed="modelValue === c"
       @click="emit('update:modelValue', c)"
     />
@@ -51,14 +52,15 @@ const custom = computed(() => !DEVICE_PALETTE.includes(props.modelValue))
   height: 28px;
   padding: 0;
   border: 2px solid transparent;
-  outline: 1px solid rgba(242, 237, 224, 0.12);
-  outline-offset: -1px;
+  /* Edge at 3:1 or more on the dark panel, so even a dark custom colour reads as a swatch */
+  box-shadow: inset 0 0 0 1px #6e6b62;
   cursor: pointer;
 }
 
 .picker__swatch[aria-pressed='true'],
 .picker__custom--on {
   border-color: var(--pb-text);
+  box-shadow: inset 0 0 0 2px var(--pb-bg);
 }
 
 .picker__swatch:focus-visible,
