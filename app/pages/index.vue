@@ -89,6 +89,49 @@ onMounted(() => {
         </div>
       </div>
     </section>
+
+    <section class="about no-print" aria-labelledby="theory-title">
+      <h2 id="theory-title" class="about__title">Sådan virker en patchbay</h2>
+      <div class="theory">
+        <div>
+          <h3 class="about__sub">Kend retningen</h3>
+          <p>
+            Hvert stik er enten en udgang, hvor signalet kommer ud af noget, eller en indgang, hvor det skal ind.
+            Ofte sidder udgangene foroven og indgangene forneden, men det er ikke en regel. Kig efter, før du
+            patcher.
+          </p>
+          <p class="theory__marks">
+            <span><PatchbayDirMark dir="out" /> Udgang</span>
+            <span><PatchbayDirMark dir="in" /> Indgang</span>
+          </p>
+          <p>
+            Patch altid fra en udgang til en indgang. To indgange sammen giver stilhed, og to udgange sammen
+            kan i værste fald belaste udstyret.
+          </p>
+        </div>
+        <div>
+          <h3 class="about__sub">Serie og parallel</h3>
+          <p>
+            Et kabel i bunden af en full eller half normal bryder den faste vej, så du kan sætte en kompressor
+            eller en EQ ind i kæden. Patch flere enheder efter hinanden for at koble dem i serie.
+          </p>
+          <p>
+            Et kabel i toppen af en half normal tager en kopi uden at bryde noget. Så går originalen sin vante vej,
+            mens kopien kan bruges til parallel kompression eller en ekstra optagelse. En mult, en række stik
+            der alle er forbundet, deler et signal ud til flere steder på én gang.
+          </p>
+        </div>
+        <div>
+          <h3 class="about__sub">Når lyden forsvinder</h3>
+          <ol class="about__list">
+            <li>Sidder der et kabel, der har brudt en normal, du regnede med?</li>
+            <li>Er kablet sat i en udgang i den ene ende og en indgang i den anden?</li>
+            <li>Er enheden, du har patchet ind, tændt, og står dens gain og output oppe?</li>
+            <li>Er det det rigtige stik? Vælg det her, så ser du, hvad det er normalt forbundet med.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
   </main>
 </template>
 
@@ -196,10 +239,37 @@ onMounted(() => {
   margin: 0 0 12px;
 }
 
+.theory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.theory .about__sub {
+  margin-top: 0;
+}
+
+.theory__marks {
+  display: flex;
+  gap: 24px;
+  color: var(--pb-text);
+}
+
+.theory__marks span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 @media (max-width: 800px) {
-  .about__cols {
+  .about__cols,
+  .theory {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+
+  .theory > div + div {
+    margin-top: 24px;
   }
 }
 </style>
