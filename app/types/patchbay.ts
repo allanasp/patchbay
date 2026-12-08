@@ -1,6 +1,5 @@
 export type SignalType = 'mic' | 'line' | 'inst' | 'cv' | 'none'
 export type NormalType = 'full' | 'half' | 'free'
-export type PatchbayTheme = '' | 't-green' | 't-blue' | 't-tape' | 't-paper'
 
 export interface PatchPoint {
   id: string
@@ -20,8 +19,8 @@ export interface PatchGroup {
 }
 
 export const GROUP_PALETTE = [
+  '#6b99ff', // blue
   '#e0820a', // amber
-  '#2a8ab8', // blue
   '#cc4444', // red
   '#88cc44', // green
   '#cc88ff', // purple
@@ -57,17 +56,6 @@ export interface DragSource {
   bi: number
   ri: number
   pi: number
-}
-
-export interface LayoutRow {
-  id: string
-  user_id: string
-  name: string
-  version: number
-  data: PatchbayLayout
-  theme: PatchbayTheme
-  created_at?: string
-  updated_at?: string
 }
 
 export const MAX_POINTS = 48

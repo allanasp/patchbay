@@ -1,49 +1,98 @@
-// https://nuxt.com/docs/api/configuration/nuxt-config
-import { config as loadEnv } from 'dotenv'
+import tailwindcss from '@tailwindcss/vite'
+import { createTheme } from '@grundtone/core'
 
-// Load .env before config is evaluated (ensures SUPABASE_* are available)
-loadEnv()
+const siteUrl = 'https://patchbay.allanasp.dk'
+const description = 'Tegn dit studies patchbay: navngiv hvert stik, vis signaltype og normaling, og flyt rundt med træk og slip. Gemmes i din browser.'
+
+/* Same night, ink and one blue as the other Lab projects. Always dark, so light gets the same tokens */
+const labTokens = {
+  typography: {
+    fontFamily: {
+      base: '\'Alata\', system-ui, sans-serif',
+      heading: '\'Staatliches\', sans-serif',
+      mono: '\'Alata\', system-ui, sans-serif',
+    },
+  },
+  radius: {
+    none: '0', xs: '0', sm: '0', md: '0', lg: '0',
+    xl: '0', '2xl': '0', '3xl': '0', full: '9999px',
+  },
+  colors: {
+    primary: '#6b99ff',
+    primaryLight: '#93b5ff',
+    primaryDark: '#4a78e0',
+    onPrimary: '#0a0a09',
+    secondary: '#c9c3b4',
+    secondaryLight: '#f2ede0',
+    secondaryDark: '#9a9486',
+    background: '#0a0a09',
+    backgroundAlt: '#121210',
+    surface: '#141412',
+    surfaceAlt: '#1b1b18',
+    surfaceRaised: '#20201d',
+    text: '#f2ede0',
+    textSecondary: '#c9c3b4',
+    textTertiary: '#9a9486',
+    borderLight: '#24241f',
+    borderMedium: '#3a3a33',
+    focus: '#6b99ff',
+    focusRing: 'rgba(107, 153, 255, 0.35)',
+  },
+}
+
+const labTheme = createTheme({ light: labTokens, dark: labTokens })
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
-  devtools: { enabled: true },
-  ssr: false,
+  devtools: { enabled: false },
+  /* Static prerender of the page; the editor itself renders on the client (ClientOnly) */
+  nitro: { prerender: { routes: ['/'] } },
 
-  modules: [
-    '@nuxt/ui',
-    '@nuxtjs/supabase',
-    '@pinia/nuxt',
-    '@nuxtjs/google-fonts',
+  modules: ['@grundtone/nuxt', '@pinia/nuxt', '@nuxt/eslint'],
+
+  grundtone: {
+    /* Spread into plain objects to match the module's option type */
+    theme: { light: { ...labTheme.light }, dark: { ...labTheme.dark } },
+  },
+
+  css: [
+    '@fontsource/alata/400.css',
+    '@fontsource/staatliches/400.css',
+    '~/assets/css/main.css',
   ],
 
-  supabase: {
-    url: process.env.SUPABASE_URL ?? process.env.NUXT_PUBLIC_SUPABASE_URL,
-    key: process.env.SUPABASE_KEY ?? process.env.SUPABASE_PUBLISHABLE_KEY ?? process.env.NUXT_PUBLIC_SUPABASE_KEY ?? process.env.NUXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
-    redirectOptions: {
-      login: '/login',
-      callback: '/auth/callback',
-      exclude: ['/login', '/auth/callback'],
-    },
+  vite: {
+    plugins: [tailwindcss()],
   },
 
-  googleFonts: {
-    families: {
-      'IBM Plex Mono': [300, 400, 500, 600],
-    },
-    display: 'swap',
-    preload: true,
-  },
-
-  css: ['~/assets/css/main.css'],
+  runtimeConfig: { public: { siteUrl } },
 
   app: {
     head: {
+      htmlAttrs: { lang: 'da' },
       title: 'Patchbay',
+      meta: [
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'description', content: description },
+        { name: 'theme-color', content: '#0a0a09' },
+        { name: 'color-scheme', content: 'dark' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:title', content: 'Patchbay' },
+        { property: 'og:description', content: description },
+        { property: 'og:url', content: siteUrl },
+        { property: 'og:image', content: `${siteUrl}/og.png` },
+        { name: 'twitter:card', content: 'summary_large_image' },
+      ],
       link: [
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
+        { rel: 'canonical', href: siteUrl },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
       ],
     },
   },
 
-  // pb-* colors are defined in patchbay.css; use bg-[var(--pb-chassis)] etc in templates
+  eslint: {
+    config: { stylistic: false },
+  },
 })

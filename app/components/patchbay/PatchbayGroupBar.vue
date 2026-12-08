@@ -88,12 +88,12 @@ function addGroupAtGap(e: MouseEvent) {
   }
 
   const usedColors = new Set(props.groups.map(g => g.color))
-  const nextColor = GROUP_PALETTE.find(c => !usedColors.has(c)) ?? GROUP_PALETTE[props.groups.length % GROUP_PALETTE.length]
+  const nextColor = GROUP_PALETTE.find(c => !usedColors.has(c)) ?? GROUP_PALETTE[props.groups.length % GROUP_PALETTE.length] ?? '#6b99ff'
 
   store.addGroup(props.bi, props.ri, {
     from: gapFrom,
     to: gapTo,
-    label: 'NEW GROUP',
+    label: 'NY GRUPPE',
     color: nextColor,
   })
 }
@@ -150,20 +150,20 @@ function onLabelKey(e: KeyboardEvent) {
             v-model="editLabel"
             type="text"
             maxlength="48"
-            class="h-6 w-56 rounded border bg-transparent px-2 text-[10px] font-semibold uppercase tracking-wider outline-none focus:border-[var(--pb-full)]"
+            class="h-8 w-64 rounded border bg-transparent px-2 text-[13px] font-semibold uppercase tracking-wider outline-none focus:border-[var(--pb-full)]"
             :style="{ borderColor: '#444', color: 'var(--pb-text)' }"
             @keydown="onLabelKey"
           >
 
           <!-- Range -->
           <div class="flex items-center gap-2">
-            <span class="text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">Pin</span>
+            <span class="text-[12px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">Stik</span>
             <input
               v-model.number="editFrom"
               type="number"
               :min="0"
               :max="pointCount - 1"
-              class="h-5 w-12 rounded border bg-transparent px-1 text-center text-[9px] outline-none focus:border-[var(--pb-full)]"
+              class="h-7 w-14 rounded border bg-transparent px-1 text-center text-[12px] outline-none focus:border-[var(--pb-full)]"
               :style="{ borderColor: '#444', color: 'var(--pb-text)' }"
             >
             <span class="text-[8px]" :style="{ color: 'var(--pb-text-dim)' }">–</span>
@@ -172,19 +172,19 @@ function onLabelKey(e: KeyboardEvent) {
               type="number"
               :min="0"
               :max="pointCount - 1"
-              class="h-5 w-12 rounded border bg-transparent px-1 text-center text-[9px] outline-none focus:border-[var(--pb-full)]"
+              class="h-7 w-14 rounded border bg-transparent px-1 text-center text-[12px] outline-none focus:border-[var(--pb-full)]"
               :style="{ borderColor: '#444', color: 'var(--pb-text)' }"
             >
-            <span class="text-[8px]" :style="{ color: 'var(--pb-text-dim)' }">({{ editTo - editFrom + 1 }} pins)</span>
+            <span class="text-[8px]" :style="{ color: 'var(--pb-text-dim)' }">({{ editTo - editFrom + 1 }} stik)</span>
           </div>
 
           <!-- Colors -->
           <div class="flex items-center gap-1.5">
-            <span class="text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">Color</span>
+            <span class="text-[12px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">Farve</span>
             <button
               v-for="c in GROUP_PALETTE"
               :key="c"
-              class="h-4 w-4 rounded-full border-2 transition-transform hover:scale-110"
+              class="h-6 w-6 rounded-full border-2 transition-transform hover:scale-110"
               :style="{
                 background: c,
                 borderColor: editColor === c ? 'white' : 'transparent',
@@ -196,25 +196,25 @@ function onLabelKey(e: KeyboardEvent) {
           <!-- Actions -->
           <div class="flex items-center gap-1.5">
             <button
-              class="rounded px-2 py-0.5 text-[8px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/10"
+              class="rounded px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wider text-white transition-colors hover:bg-white/10"
               :style="{ background: editColor || 'var(--pb-full)' }"
               @click="saveEdit"
             >
-              Save
+              Gem
             </button>
             <button
               class="rounded px-2 py-0.5 text-[8px] uppercase tracking-wider transition-colors hover:bg-white/10"
               :style="{ color: 'var(--pb-text-dim)' }"
               @click="cancelEdit"
             >
-              Cancel
+              Fortryd
             </button>
             <div class="ml-auto">
               <button
-                class="rounded px-2 py-0.5 text-[8px] uppercase tracking-wider text-red-400 transition-colors hover:bg-red-400/10"
+                class="rounded px-2 py-0.5 text-[12px] uppercase tracking-wider text-red-400 transition-colors hover:bg-red-400/10"
                 @click="deleteGroup(editingGroup!)"
               >
-                Delete
+                Slet gruppe
               </button>
             </div>
           </div>

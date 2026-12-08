@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { parseKey } from '~/stores/patchbay'
+
 const store = usePatchbayStore()
 
 const visible = ref(false)
@@ -7,7 +9,7 @@ let showTimeout: ReturnType<typeof setTimeout> | null = null
 
 const hoveredPoint = computed(() => {
   if (!store.hoveredJack || !store.layout) return null
-  const [bi, ri, pi] = store.hoveredJack.split('-').map(Number)
+  const [bi, ri, pi] = parseKey(store.hoveredJack)
   const bay = store.layout.bays[bi]
   if (!bay) return null
   const point = bay.rows[ri]?.points[pi]
@@ -27,7 +29,7 @@ watch(
     }
     showTimeout = setTimeout(() => {
       if (store.hoveredJack !== key) return
-      const [bi, ri, pi] = key.split('-').map(Number)
+      const [bi, ri, pi] = parseKey(key)
       const el = document.querySelector(`[data-bi="${bi}"][data-ri="${ri}"][data-pi="${pi}"]`) as HTMLElement
       if (!el) return
       const rect = el.getBoundingClientRect()
@@ -51,7 +53,7 @@ watch(
 const normLabel = computed(() => {
   if (!hoveredPoint.value) return ''
   const n = hoveredPoint.value.norm
-  return n === 'full' ? 'Full normal' : n === 'half' ? 'Half normal' : 'Free (no normal)'
+  return n === 'full' ? 'Full normal' : n === 'half' ? 'Half normal' : 'Ingen normaling'
 })
 
 const sigColor = computed(() => {
@@ -74,7 +76,7 @@ const cardAbove = computed(() => {
     <Transition name="hovercard">
       <div
         v-if="visible && hoveredPoint"
-        class="pointer-events-none fixed z-[300] min-w-[180px] max-w-[260px] rounded border px-2.5 py-2 shadow-xl"
+        class="pointer-events-none fixed z-[300] min-w-[180px] max-w-[320px] rounded border px-2.5 py-2 shadow-xl"
         :style="{
           left: pos.x + 'px',
           top: pos.y + 'px',
@@ -87,21 +89,21 @@ const cardAbove = computed(() => {
         <!-- Full label (primary) -->
         <div
           v-if="hoveredPoint.point.label"
-          class="mb-0.5 text-[10px] font-semibold leading-snug"
+          class="mb-0.5 text-[14px] font-semibold leading-snug"
         >
           {{ hoveredPoint.point.label }}
         </div>
 
         <!-- Shorthand (secondary) -->
         <div
-          class="mb-1 text-[8px] font-bold uppercase tracking-wider"
+          class="mb-1 text-[12px] font-bold uppercase tracking-wider"
           :style="{ color: hoveredPoint.point.label ? 'var(--pb-text-dim)' : 'var(--pb-text)' }"
         >
           {{ hoveredPoint.point.shorthand }}
         </div>
 
         <!-- Signal + Normal -->
-        <div class="mb-1 flex items-center gap-2 text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
+        <div class="mb-1 flex items-center gap-2 text-[12px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
           <span v-if="hoveredPoint.point.sig !== 'none'" class="flex items-center gap-1">
             <span class="inline-block h-1.5 w-1.5 rounded-full" :style="{ background: sigColor }" />
             {{ hoveredPoint.point.sig }}
@@ -112,7 +114,7 @@ const cardAbove = computed(() => {
         <!-- Partner mapping -->
         <div
           v-if="hoveredPoint.partner && hoveredPoint.norm !== 'free'"
-          class="mb-1 flex items-center gap-1 text-[8px]"
+          class="mb-1 flex items-center gap-1 text-[12px]"
           :style="{ color: 'var(--pb-half)' }"
         >
           <span>&darr;</span>
@@ -125,7 +127,7 @@ const cardAbove = computed(() => {
         <!-- Notes -->
         <div
           v-if="hoveredPoint.point.notes"
-          class="border-t pt-1 text-[8px] italic"
+          class="border-t pt-1 text-[12px] italic"
           :style="{ borderColor: 'var(--pb-border)', color: 'var(--pb-text-dim)' }"
         >
           {{ hoveredPoint.point.notes }}

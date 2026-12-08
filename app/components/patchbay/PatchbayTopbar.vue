@@ -1,20 +1,14 @@
 <script setup lang="ts">
+interface OverflowMenuItem { label: string, value?: string, danger?: boolean }
+
 const store = usePatchbayStore()
 
-const isEditing = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)
+const confirmReset = ref(false)
+const importError = ref(false)
 
-function startEdit() {
-  isEditing.value = true
-}
-
-function commitEdit() {
-  isEditing.value = false
-  if (store.layout) store.updateLayoutName(store.layout.name)
-}
-
-function openImport() {
-  fileInputRef.value?.click()
+function onNameInput(e: Event) {
+  store.updateLayoutName((e.target as HTMLInputElement).value)
 }
 
 async function handleImport(e: Event) {
@@ -23,129 +17,201 @@ async function handleImport(e: Event) {
   if (!file) return
   try {
     await store.importJson(file)
+    importError.value = false
   }
   catch {
-    alert('Invalid JSON.')
+    importError.value = true
   }
   input.value = ''
 }
 
-const menuItems = computed(() => [
-  [
-    { label: 'Export JSON', icon: 'i-heroicons-arrow-down-tray', click: () => store.exportJson() },
-    { label: 'Import JSON', icon: 'i-heroicons-arrow-up-tray', click: openImport },
-  ],
-  [
-    { label: 'Reset to default', icon: 'i-heroicons-arrow-path', color: 'error' as const, click: () => store.resetToDefault() },
-  ],
-])
+const menuItems: OverflowMenuItem[] = [
+  { label: 'Eksportér som JSON', value: 'export' },
+  { label: 'Importér JSON', value: 'import' },
+  { label: 'Start forfra med eksemplet', value: 'reset', danger: true },
+]
+
+function onMenuSelect(item: OverflowMenuItem) {
+  if (item.value === 'export') store.exportJson()
+  else if (item.value === 'import') fileInputRef.value?.click()
+  else if (item.value === 'reset') confirmReset.value = true
+}
+
+async function doReset() {
+  confirmReset.value = false
+  await store.resetToDefault()
+}
+
+const saveStatus = computed(() => {
+  if (store.saveError) return 'Kunne ikke gemme i browseren'
+  if (store.saving || store.dirty) return 'Gemmer …'
+  return 'Gemt i din browser'
+})
 </script>
 
 <template>
-  <div
-    class="mb-4 flex items-center gap-3 border-b pb-3"
-    :style="{ borderColor: 'var(--pb-border)' }"
-  >
-    <!-- Layout name -->
-    <div
-      v-if="!isEditing"
-      class="cursor-pointer text-sm font-semibold uppercase tracking-[0.18em] hover:opacity-75"
-      :style="{ color: 'var(--pb-full)' }"
-      @click="startEdit"
-    >
-      {{ store.layout?.name ?? 'STUDIO' }}
-    </div>
-    <input
-      v-else
-      v-model="store.layout!.name"
-      type="text"
-      class="bg-transparent text-sm font-semibold uppercase tracking-[0.18em] outline-none"
-      :style="{ color: 'var(--pb-full)' }"
-      @blur="commitEdit"
-      @keydown.enter="commitEdit"
-    >
-
-    <!-- Point count -->
-    <span
-      class="text-[9px] tracking-[0.12em]"
-      :style="{ color: 'var(--pb-text-dim)' }"
-    >
-      {{ store.totalPoints }} POINTS
-    </span>
-
-    <!-- Search (task 4) -->
-    <div class="relative ml-2">
+  <div class="topbar">
+    <div class="topbar__name">
+      <label for="layout-name" class="sr-only">Navn på studiet</label>
       <input
-        v-model="store.searchQuery"
+        id="layout-name"
+        :value="store.layout?.name ?? ''"
         type="text"
-        placeholder="Search..."
-        class="h-6 w-36 rounded border bg-transparent px-2 text-[9px] uppercase tracking-wider outline-none transition-all placeholder:normal-case placeholder:tracking-normal focus:w-48 focus:border-[var(--pb-full)]"
-        :style="{ borderColor: 'var(--pb-border)', color: 'var(--pb-text)' }"
+        class="topbar__name-input"
+        spellcheck="false"
+        @input="onNameInput"
       >
-      <button
-        v-if="store.searchQuery"
-        class="absolute right-1 top-1/2 -translate-y-1/2 text-[9px] opacity-50 hover:opacity-100"
-        :style="{ color: 'var(--pb-text)' }"
-        @click="store.searchQuery = ''"
-      >
-        &times;
-      </button>
+      <span class="topbar__count">{{ store.totalPoints }} stik</span>
     </div>
 
-    <!-- Spacer -->
-    <div class="ml-auto flex items-center gap-1.5">
-      <PatchbayThemeSwitcher />
+    <div class="topbar__search">
+      <label for="jack-search" class="sr-only">Søg i stik</label>
+      <input
+        id="jack-search"
+        v-model="store.searchQuery"
+        type="search"
+        placeholder="Søg i stik …"
+        class="topbar__search-input"
+      >
     </div>
 
-    <!-- Add bay -->
-    <UButton
-      variant="outline"
-      size="xs"
-      class="uppercase tracking-wider"
-      @click="store.addBay"
-    >
-      + BAY
-    </UButton>
+    <div class="topbar__actions">
+      <span
+        class="topbar__status"
+        :class="{ 'topbar__status--error': store.saveError }"
+        aria-live="polite"
+      >
+        {{ saveStatus }}
+      </span>
+      <GTButton variant="outlined" size="sm" @click="store.addBay">
+        + Bay
+      </GTButton>
+      <GTOverflowMenu :items="menuItems" aria-label="Filer og nulstilling" @select="onMenuSelect" />
+    </div>
 
-    <!-- Overflow menu -->
-    <UDropdownMenu :items="menuItems">
-      <UButton
-        variant="outline"
-        size="xs"
-        icon="i-heroicons-ellipsis-horizontal"
-      />
-    </UDropdownMenu>
-
-    <!-- Hidden file input for import -->
     <input
       ref="fileInputRef"
       type="file"
-      accept=".json"
+      accept=".json,application/json"
       class="hidden"
       @change="handleImport"
     >
 
-    <!-- Save status -->
-    <span
-      v-if="store.saving"
-      class="text-[9px]"
-      :style="{ color: 'var(--pb-text-dim)' }"
-    >
-      Saving...
-    </span>
-    <span
-      v-else-if="store.dirty"
-      class="text-[9px]"
-      :style="{ color: 'var(--pb-text-dim)' }"
-    >
-      Unsaved
-    </span>
-    <span
-      v-else-if="store.layout"
-      class="text-[9px]"
-      :style="{ color: 'var(--pb-ok)' }"
-    >
-      Saved
-    </span>
+    <p v-if="importError" class="topbar__error" role="alert">
+      Filen kunne ikke læses som et patchbay-layout.
+    </p>
+
+    <GTModal :open="confirmReset" title="Start forfra?" @update:open="(v: boolean) => (confirmReset = v)">
+      <p>Dine ændringer bliver erstattet af eksempel-studiet. Eksportér først, hvis du vil gemme dem.</p>
+      <template #footer>
+        <GTButton variant="outlined" size="sm" @click="confirmReset = false">
+          Fortryd
+        </GTButton>
+        <GTButton variant="negative" size="sm" @click="doReset">
+          Start forfra
+        </GTButton>
+      </template>
+    </GTModal>
   </div>
 </template>
+
+<style scoped>
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--pb-border);
+}
+
+.topbar__name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.topbar__name-input {
+  min-width: 0;
+  width: 12ch;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  color: var(--pb-full);
+  font-family: 'Staatliches', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  outline: none;
+}
+
+.topbar__name-input:hover,
+.topbar__name-input:focus {
+  border-bottom-color: var(--pb-full);
+}
+
+.topbar__count {
+  color: var(--pb-text-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.topbar__search {
+  flex: 1 1 200px;
+  max-width: 320px;
+}
+
+.topbar__search-input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid var(--pb-border);
+  color: var(--pb-text);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.topbar__search-input:focus {
+  border-color: var(--pb-full);
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.topbar__status {
+  color: var(--pb-text-dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.topbar__status--error,
+.topbar__error {
+  color: var(--pb-red);
+}
+
+.topbar__error {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .topbar__search {
+    flex-basis: 100%;
+    max-width: none;
+    order: 3;
+  }
+
+  .topbar__status {
+    display: none;
+  }
+}
+</style>

@@ -1,0 +1,14 @@
+{
+  "name": "Patchbay",
+  "short_name": "Patchbay",
+  "description": "Et kort over studiets patchbays: stik, signaler og normaling.",
+  "lang": "da",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a09",
+  "theme_color": "#0a0a09",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}

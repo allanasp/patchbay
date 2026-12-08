@@ -21,7 +21,6 @@ logs
 # Local env files
 .env
 .env.*
-!.env.example
 
-# Bun
-bun.lock
+# Local Claude Code preview config
+.claude/

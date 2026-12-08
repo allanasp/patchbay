@@ -3,12 +3,6 @@ import type { SignalType, NormalType } from '~/types/patchbay'
 
 const store = usePatchbayStore()
 
-const target = computed(() => {
-  const t = store.editTarget
-  if (!t || !store.layout) return null
-  return { ...t, point: store.layout.bays[t.bi].rows[t.ri].points[t.pi] }
-})
-
 const label = ref('')
 const shorthand = ref('')
 const sig = ref<SignalType>('none')
@@ -19,7 +13,8 @@ watch(
   () => store.editTarget,
   (t) => {
     if (!t || !store.layout) return
-    const pt = store.layout.bays[t.bi].rows[t.ri].points[t.pi]
+    const pt = store.layout.bays[t.bi]?.rows[t.ri]?.points[t.pi]
+    if (!pt) return
     label.value = pt.label
     shorthand.value = pt.shorthand
     sig.value = pt.sig
@@ -39,7 +34,7 @@ function save() {
   if (!t) return
   store.updatePoint(t.bi, t.ri, t.pi, {
     label: label.value,
-    shorthand: shorthand.value.toUpperCase() || 'SPARE',
+    shorthand: shorthand.value.toUpperCase().trim() || 'SPARE',
     sig: sig.value,
     norm: norm.value,
     notes: notes.value,
@@ -47,100 +42,158 @@ function save() {
   close()
 }
 
-onMounted(() => {
-  document.addEventListener('patchbay-modal-save', save)
-})
-onUnmounted(() => {
-  document.removeEventListener('patchbay-modal-save', save)
-})
+function onKeydown(e: KeyboardEvent) {
+  if (e.key === 'Enter' && (e.target as HTMLElement)?.tagName !== 'TEXTAREA') {
+    e.preventDefault()
+    save()
+  }
+}
 
-const sigOptions: SignalType[] = ['mic', 'line', 'inst', 'cv', 'none']
-const normOptions: NormalType[] = ['full', 'half', 'free']
+const sigOptions: { value: SignalType, label: string }[] = [
+  { value: 'mic', label: 'Mic' },
+  { value: 'line', label: 'Line' },
+  { value: 'inst', label: 'Inst' },
+  { value: 'cv', label: 'CV' },
+  { value: 'none', label: 'Ingen' },
+]
+const normOptions: { value: NormalType, label: string }[] = [
+  { value: 'full', label: 'Full' },
+  { value: 'half', label: 'Half' },
+  { value: 'free', label: 'Ingen' },
+]
 
 const modalTitle = computed(() => {
-  if (!target.value) return 'EDIT POINT'
-  const { bi, ri, pi, point } = target.value
-  return `B${bi + 1} · ${ri === 0 ? 'TOP' : 'BTM'} · COL ${pi + 1} — ${point.shorthand}`
+  const t = store.editTarget
+  if (!t) return 'Redigér stik'
+  return `Bay ${t.bi + 1} · ${t.ri === 0 ? 'top' : 'bund'} · stik ${t.pi + 1}`
 })
 </script>
 
 <template>
-  <UModal :open="store.editModalOpen" @update:open="(v: boolean) => { if (!v) close() }">
-    <template #content>
-      <UCard>
-        <template #header>
-          <div class="flex items-center justify-between">
-            <span class="text-[8px] uppercase tracking-[0.18em]" :style="{ color: 'var(--pb-text-dim)' }">
-              {{ modalTitle }}
-            </span>
-            <UButton variant="ghost" size="xs" icon="i-heroicons-x-mark" @click="close" />
-          </div>
-        </template>
+  <GTModal
+    :open="store.editModalOpen"
+    :title="modalTitle"
+    @update:open="(v: boolean) => { if (!v) close() }"
+  >
+    <div class="edit" @keydown="onKeydown">
+      <GTInput
+        v-model="shorthand"
+        label="Kortnavn"
+        help-text="Står på stikket. Højst 8 tegn."
+        :maxlength="8"
+        placeholder="STGBX 01"
+        block
+      />
+      <GTInput
+        v-model="label"
+        label="Fulde navn"
+        placeholder="Stagebox kanal 1"
+        block
+      />
 
-        <div class="flex flex-col gap-3">
-          <UFormField label="Label (full name)">
-            <UInput
-              v-model="label"
-              placeholder="e.g. Stagebox Channel 01"
+      <fieldset class="edit__group">
+        <legend>Signal</legend>
+        <div class="edit__chips">
+          <button
+            v-for="s in sigOptions"
+            :key="s.value"
+            type="button"
+            class="edit__chip"
+            :aria-pressed="sig === s.value"
+            @click="sig = s.value"
+          >
+            <span
+              v-if="s.value !== 'none'"
+              class="edit__dot"
+              :style="{ background: `var(--pb-${s.value}-dot)` }"
             />
-          </UFormField>
-          <UFormField label="Shorthand (max 8 chars)">
-            <UInput
-              v-model="shorthand"
-              maxlength="8"
-              class="uppercase"
-              placeholder="e.g. STGBX 01"
-            />
-          </UFormField>
-          <UFormField label="Signal Type">
-            <div class="flex flex-wrap gap-1">
-              <UButton
-                v-for="s in sigOptions"
-                :key="s"
-                :variant="sig === s ? 'solid' : 'outline'"
-                size="xs"
-                class="uppercase"
-                :class="sig === s ? `on-${s}` : ''"
-                @click="sig = s"
-              >
-                {{ s === 'none' ? '—' : s.toUpperCase() }}
-              </UButton>
-            </div>
-          </UFormField>
-          <UFormField label="Normal">
-            <div class="flex flex-wrap gap-1">
-              <UButton
-                v-for="n in normOptions"
-                :key="n"
-                :variant="norm === n ? 'solid' : 'outline'"
-                size="xs"
-                class="uppercase"
-                @click="norm = n"
-              >
-                {{ n.toUpperCase() }}
-              </UButton>
-            </div>
-          </UFormField>
-          <UFormField label="Notes">
-            <UTextarea
-              v-model="notes"
-              placeholder="signal path notes..."
-              :rows="3"
-            />
-          </UFormField>
+            {{ s.label }}
+          </button>
         </div>
+      </fieldset>
 
-        <template #footer>
-          <div class="flex justify-end gap-1">
-            <UButton variant="outline" size="sm" @click="close">
-              CANCEL
-            </UButton>
-            <UButton size="sm" @click="save">
-              SAVE
-            </UButton>
-          </div>
-        </template>
-      </UCard>
+      <fieldset class="edit__group">
+        <legend>Normaling til stikket ovenover/nedenunder</legend>
+        <div class="edit__chips">
+          <button
+            v-for="n in normOptions"
+            :key="n.value"
+            type="button"
+            class="edit__chip"
+            :aria-pressed="norm === n.value"
+            @click="norm = n.value"
+          >
+            {{ n.label }}
+          </button>
+        </div>
+      </fieldset>
+
+      <GTTextarea
+        v-model="notes"
+        label="Noter"
+        placeholder="Hvor kommer signalet fra, og hvor skal det hen?"
+        :rows="3"
+        block
+      />
+    </div>
+
+    <template #footer>
+      <GTButton variant="outlined" size="sm" @click="close">
+        Fortryd
+      </GTButton>
+      <GTButton variant="primary" size="sm" @click="save">
+        Gem
+      </GTButton>
     </template>
-  </UModal>
+  </GTModal>
 </template>
+
+<style scoped>
+.edit {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edit__group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.edit__group legend {
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.edit__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.edit__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--gt-color-border-medium, #3a3a33);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.edit__chip[aria-pressed='true'] {
+  border-color: var(--pb-full);
+  background: rgba(107, 153, 255, 0.14);
+}
+
+.edit__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+</style>

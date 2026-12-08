@@ -1,8 +1,8 @@
 {
-  "buildCommand": "bun run build",
-  "installCommand": "bun install",
   "framework": "nuxtjs",
-  "regions": ["cdg1"],
+  "installCommand": "bun install",
+  "buildCommand": "bun run generate",
+  "outputDirectory": ".output/public",
   "headers": [
     {
       "source": "/(.*)",

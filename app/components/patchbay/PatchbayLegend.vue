@@ -1,37 +1,93 @@
+<script setup lang="ts">
+const signals = [
+  { key: 'mic', label: 'Mic' },
+  { key: 'line', label: 'Line' },
+  { key: 'inst', label: 'Inst' },
+  { key: 'cv', label: 'CV' },
+]
+</script>
+
 <template>
-  <div class="mb-3.5 flex flex-wrap items-center gap-3.5">
-    <div class="flex items-center gap-1.5 text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
-      <div class="h-1.5 w-1.5 shrink-0 rounded-full" :style="{ background: 'var(--pb-mic-dot)' }" />
-      MIC
-    </div>
-    <div class="flex items-center gap-1.5 text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
-      <div class="h-1.5 w-1.5 shrink-0 rounded-full" :style="{ background: 'var(--pb-line-dot)' }" />
-      LINE
-    </div>
-    <div class="flex items-center gap-1.5 text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
-      <div class="h-1.5 w-1.5 shrink-0 rounded-full" :style="{ background: 'var(--pb-inst-dot)' }" />
-      INST
-    </div>
-    <div class="flex items-center gap-1.5 text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
-      <div class="h-1.5 w-1.5 shrink-0 rounded-full" :style="{ background: 'var(--pb-cv-dot)' }" />
-      CV
-    </div>
-    <div class="mx-0.5 h-3 w-px" :style="{ background: 'var(--pb-border)' }" />
-    <div class="flex items-center gap-1.5 text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
-      <div class="h-0.5 w-[18px]" :style="{ background: 'var(--pb-full)' }" />
-      FULL NORMAL
-    </div>
-    <div class="flex items-center gap-1.5 text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
-      <div class="h-px w-[18px] border-t-2 border-dashed" :style="{ borderColor: 'var(--pb-half)' }" />
-      HALF NORMAL
-    </div>
-    <div class="mx-0.5 h-3 w-px" :style="{ background: 'var(--pb-border)' }" />
-    <div class="text-[8px] uppercase" :style="{ color: 'var(--pb-ok)' }">■ FULL</div>
-    <div class="text-[8px] uppercase" :style="{ color: 'var(--pb-warn)' }">■ HAS SPARES</div>
-    <div class="text-[8px] uppercase" :style="{ color: 'var(--pb-red)' }">■ OVER 24</div>
-    <div class="mx-0.5 h-3 w-px" :style="{ background: 'var(--pb-border)' }" />
-    <div class="text-[8px] uppercase tracking-wider" :style="{ color: 'var(--pb-text-dim)' }">
-      CLICK=SELECT · DBLCLICK=EDIT · DRAG=SWAP
-    </div>
+  <div class="legend">
+    <ul class="legend__group" aria-label="Signaltyper">
+      <li v-for="s in signals" :key="s.key">
+        <span class="legend__dot" :style="{ background: `var(--pb-${s.key}-dot)` }" />
+        {{ s.label }}
+      </li>
+    </ul>
+    <ul class="legend__group" aria-label="Normaling">
+      <li><span class="legend__line" /> Full normal</li>
+      <li><span class="legend__line legend__line--half" /> Half normal</li>
+    </ul>
+    <ul class="legend__group" aria-label="Pladsmærker">
+      <li><span class="legend__sq" :style="{ background: 'var(--pb-ok)' }" /> Fuld række</li>
+      <li><span class="legend__sq" :style="{ background: 'var(--pb-warn)' }" /> Ledige stik</li>
+      <li><span class="legend__sq" :style="{ background: 'var(--pb-red)' }" /> Over 24</li>
+    </ul>
+    <p class="legend__help">
+      <span class="legend__desk">Klik vælger, shift-klik eller træk vælger flere, dobbeltklik redigerer, træk og slip bytter.</span>
+      <span class="legend__touch">Tryk på et stik for at vælge og redigere det.</span>
+    </p>
   </div>
 </template>
+
+<style scoped>
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  margin-bottom: 16px;
+  color: var(--pb-text-dim);
+  font-size: 13px;
+}
+
+.legend__group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend__group li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend__line {
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--pb-full);
+}
+
+.legend__line--half {
+  border-top: 2px dashed var(--pb-half);
+}
+
+.legend__sq {
+  width: 8px;
+  height: 8px;
+}
+
+.legend__help {
+  margin: 0;
+}
+
+.legend__touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .legend__desk { display: none; }
+  .legend__touch { display: inline; }
+}
+</style>

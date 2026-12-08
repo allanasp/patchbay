@@ -1,35 +1,35 @@
-/* Patchbay theme variables - prefix --pb- to avoid collisions */
+/* Patchbay colours, prefixed --pb-. Night, paper ink and one blue, like the other Lab projects */
 :root {
-  --pb-bg: #1a1a1a;
-  --pb-chassis: #2a2a2a;
-  --pb-faceplate: #d4cfc6;
-  --pb-jack-bg: #1c1c1c;
+  --pb-bg: #0a0a09;
+  --pb-chassis: #1b1b18;
+  --pb-faceplate: #d9d3c4;
+  --pb-jack-bg: #1c1c1a;
   --pb-jack-hole: #080808;
-  --pb-jack-ring: #3a3a3a;
-  --pb-border: #3a3a3a;
-  --pb-text: #e8e4dc;
-  --pb-text-dim: #888880;
+  --pb-jack-ring: #3a3a35;
+  --pb-border: #2a2a25;
+  --pb-text: #f2ede0;
+  --pb-text-dim: #9a9486;
   --pb-label: #181816;
   --pb-label-dim: #5a5652;
-  --pb-full: #e0820a;
-  --pb-half: #2a8ab8;
-  --pb-mic-dot: #cc4444;
-  --pb-line-dot: #44aacc;
-  --pb-inst-dot: #88cc44;
-  --pb-cv-dot: #cc88ff;
-  --pb-red: #cc3030;
-  --pb-ok: #44aa66;
-  --pb-warn: #cc8822;
+  --pb-full: #6b99ff;
+  --pb-half: #e0a030;
+  --pb-mic-dot: #d4524a;
+  --pb-line-dot: #3fb8c9;
+  --pb-inst-dot: #8cc84b;
+  --pb-cv-dot: #c88cff;
+  --pb-red: #e0564e;
+  --pb-ok: #5bb57a;
+  --pb-warn: #e0a030;
 }
-
-body.t-green { --pb-bg: #0a0f0a; --pb-chassis: #0f1a0f; --pb-faceplate: #1a2a1a; --pb-jack-bg: #0c120c; --pb-jack-hole: #040804; --pb-jack-ring: #1e3a1e; --pb-border: #1e3a1e; --pb-text: #7fff7f; --pb-text-dim: #3a7a3a; --pb-label: #3fff3f; --pb-label-dim: #2a5a2a; --pb-full: #00ff88; --pb-half: #00ccff; --pb-mic-dot: #ff4444; --pb-line-dot: #00ff88; --pb-inst-dot: #ffff00; --pb-cv-dot: #ff88ff; --pb-red: #ff3030; --pb-ok: #00ff66; --pb-warn: #aaff00; }
-body.t-blue { --pb-bg: #0d1117; --pb-chassis: #161b22; --pb-faceplate: #c8d6e8; --pb-jack-bg: #0d1117; --pb-jack-hole: #060a10; --pb-jack-ring: #2a3a4a; --pb-border: #2a3a4a; --pb-text: #cdd9e5; --pb-text-dim: #6a8aa8; --pb-label: #1a2a3a; --pb-label-dim: #4a6a8a; --pb-full: #4da6ff; --pb-half: #ff9f43; --pb-mic-dot: #ff6b6b; --pb-line-dot: #4da6ff; --pb-inst-dot: #55efc4; --pb-cv-dot: #cc88ff; --pb-red: #ff4444; --pb-ok: #55efc4; --pb-warn: #ffd166; }
-body.t-tape { --pb-bg: #1c1208; --pb-chassis: #2a1e0e; --pb-faceplate: #c8a87a; --pb-jack-bg: #1a1008; --pb-jack-hole: #080402; --pb-jack-ring: #3a2a14; --pb-border: #3a2a14; --pb-text: #f0d8a8; --pb-text-dim: #8a6a3a; --pb-label: #2a1808; --pb-label-dim: #6a4a20; --pb-full: #ff8c00; --pb-half: #e05a00; --pb-mic-dot: #cc3322; --pb-line-dot: #d4a030; --pb-inst-dot: #88cc44; --pb-cv-dot: #cc88ff; --pb-red: #cc2200; --pb-ok: #88aa44; --pb-warn: #cc7700; }
-body.t-paper { --pb-bg: #f0ece4; --pb-chassis: #e0dbd0; --pb-faceplate: #faf8f4; --pb-jack-bg: #2a2520; --pb-jack-hole: #080604; --pb-jack-ring: #3a3530; --pb-border: #c8c0b0; --pb-text: #2a2520; --pb-text-dim: #8a8070; --pb-label: #1a1510; --pb-label-dim: #6a6050; --pb-full: #c05a00; --pb-half: #1a6a9a; --pb-mic-dot: #bb3322; --pb-line-dot: #1a6a9a; --pb-inst-dot: #4a8a2a; --pb-cv-dot: #8844bb; --pb-red: #bb2200; --pb-ok: #3a8a4a; --pb-warn: #aa6600; }
 
 @keyframes march-full { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -12; } }
 @keyframes march-half { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -24; } }
-.norm-full { stroke: rgba(224, 130, 10, 0.85); stroke-width: 1.5; stroke-dasharray: 4 2; fill: none; animation: march-full 0.4s linear infinite; }
-.norm-half { stroke: rgba(42, 138, 184, 0.75); stroke-width: 1.2; stroke-dasharray: 7 5; fill: none; animation: march-half 0.8s linear infinite; }
+.norm-full { stroke: rgba(74, 120, 224, 0.9); stroke-width: 1.5; stroke-dasharray: 4 2; fill: none; animation: march-full 0.4s linear infinite; }
+.norm-half { stroke: rgba(200, 140, 30, 0.85); stroke-width: 1.2; stroke-dasharray: 7 5; fill: none; animation: march-half 0.8s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .norm-full,
+  .norm-half { animation: none; }
+}
 
 .drag-over .jack-inner { border-color: var(--pb-full) !important; box-shadow: 0 0 0 2px var(--pb-full), inset 0 2px 5px rgba(0, 0, 0, 0.9) !important; }

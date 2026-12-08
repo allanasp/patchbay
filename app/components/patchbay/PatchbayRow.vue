@@ -2,7 +2,7 @@
 import type { PatchRow } from '~/types/patchbay'
 import { MID_DIVIDER } from '~/types/patchbay'
 
-const props = defineProps<{
+defineProps<{
   row: PatchRow
   bi: number
   ri: number
