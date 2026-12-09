@@ -60,7 +60,7 @@
     "clear": "Ryd",
     "empty": {
       "title": "Vælg et stik",
-      "body": "Klik på et stik for at se og rette det. Træk et stik oven på et andet for at bytte dem. Farven og teksten viser udstyret, en mørk kant hvor et nyt stykke udstyr begynder, og bogstavet nederst signalet.",
+      "body": "Klik på et stik for at rette det, eller træk det oven på et andet for at bytte. En mørk kant viser, hvor et nyt stykke udstyr begynder.",
       "signalTypes": "Signaltyper",
       "fullNormal": "Full normal",
       "halfNormal": "Half normal",

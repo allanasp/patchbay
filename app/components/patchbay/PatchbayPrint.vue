@@ -353,7 +353,7 @@ function print() {
   gap: 8px;
   margin: 8px 0;
   color: var(--pb-text-mid);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.4;
   cursor: pointer;
 }

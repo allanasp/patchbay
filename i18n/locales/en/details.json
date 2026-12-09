@@ -60,7 +60,7 @@
     "clear": "Clear",
     "empty": {
       "title": "Pick a jack",
-      "body": "Click a jack to view and edit it. Drag one jack onto another to swap them. Colour and text show the device, a dark edge marks where a new device begins, and the letter at the bottom shows the signal.",
+      "body": "Click a jack to edit it, or drag it onto another to swap them. A dark edge marks where a new device begins.",
       "signalTypes": "Signal types",
       "fullNormal": "Full normal",
       "halfNormal": "Half normal",
