@@ -235,7 +235,8 @@ onUnmounted(() => {
     left: 0;
     z-index: 200;
     max-height: 62vh;
-    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.6);
+    border-top: 1px solid var(--pb-border-strong);
+    box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.4);
     transform: translateY(105%);
     transition: transform 0.18s ease;
   }

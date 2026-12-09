@@ -109,9 +109,9 @@ function toggle(id: string) {
 
 /* Faded like the jacks: neutral, text still 4.7:1 */
 .key__chip--off {
-  background: #2a2a25;
-  border-top-color: #3a3a33;
-  color: #9a9486;
+  background: var(--pb-border);
+  border-top-color: var(--pb-border-strong);
+  color: var(--pb-text-dim);
 }
 
 .key__dirs {

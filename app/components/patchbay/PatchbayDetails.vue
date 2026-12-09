@@ -304,7 +304,7 @@ function clearJack() {
   background: var(--pb-panel);
   border: 1px solid var(--pb-border-strong);
   color: var(--pb-text);
-  font-size: 15px;
+  font-size: 14px;
 }
 
 .details__head {
@@ -431,7 +431,7 @@ function clearJack() {
 .details__title {
   color: var(--pb-text);
   font-family: 'Staatliches', sans-serif;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: 0.04em;
 }
 

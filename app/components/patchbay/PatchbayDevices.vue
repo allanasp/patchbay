@@ -183,7 +183,7 @@ function doRemove() {
   max-width: 640px;
   margin: 0;
   color: var(--pb-text-mid);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -221,7 +221,7 @@ function doRemove() {
 .dev__name {
   margin: 0;
   font-family: 'Alata', sans-serif;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.25;
 }

@@ -159,15 +159,15 @@ function onDrop() {
   box-shadow: inset 3px 0 0 var(--ink);
 }
 
-/* An empty jack: dark, with an edge at 3:1 against the chassis so it still reads as a button */
+/* An empty jack: an outline on the chassis, edge at 3:1 so it still reads as a button, with no fill to compete with the jacks in use */
 .cell--spare {
-  background: #2a2a25;
+  background: var(--pb-chassis);
   border-top-color: transparent;
   box-shadow: inset 0 0 0 1px #6e6b62;
 }
 
 .cell--spare:hover {
-  background: #34342e;
+  background: var(--pb-border);
 }
 
 .cell--selected {
@@ -183,14 +183,14 @@ function onDrop() {
 
 /* Faded by search or the colour key: neutral and darker, but the text stays at 4.7:1 */
 .cell--dim {
-  background: #2a2a25;
-  border-top-color: #3a3a33;
+  background: var(--pb-border);
+  border-top-color: var(--pb-border-strong);
   box-shadow: none;
-  color: #9a9486;
+  color: var(--pb-text-dim);
 }
 
 .cell--dim .cell__dir {
-  color: #9a9486;
+  color: var(--pb-text-dim);
 }
 
 .cell--over {
