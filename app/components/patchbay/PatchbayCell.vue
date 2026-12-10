@@ -19,7 +19,8 @@ const spare = computed(() => isSpare(props.point))
 const tint = computed(() => deviceTint(device.value?.color))
 const selected = computed(() => store.selectedKey === props.pointKey)
 const over = computed(() => dragOver.value || (store.dragOverKey === props.pointKey && store.dragKey !== props.pointKey))
-const lifted = computed(() => store.dragKey === props.pointKey && store.dragOverKey !== null)
+/* True from the long press until the finger lets go, even while it is over something that is not a jack */
+const lifted = ref(false)
 
 /* Mouse and pen drag with HTML drag and drop. A finger uses a long press instead (below), so a plain swipe still scrolls */
 const finePointer = ref(true)
@@ -96,6 +97,9 @@ function onTouchStart(e: TouchEvent) {
   holdTimer = setTimeout(() => {
     holdTimer = null
     touchDragging = true
+    lifted.value = true
+    /* Close the details sheet on a phone, so it does not cover the jacks the finger is aiming for */
+    store.select(null)
     store.dragKey = props.pointKey
     store.dragOverKey = props.pointKey
     navigator.vibrate?.(10)
@@ -117,6 +121,7 @@ function onTouchEnd(e: TouchEvent) {
   endTouch()
   if (!touchDragging) return
   touchDragging = false
+  lifted.value = false
   /* Stop the click that follows the touch, so the drop does not also toggle the selection */
   e.preventDefault()
   const from = store.dragKey
@@ -131,6 +136,7 @@ function onTouchEnd(e: TouchEvent) {
 function onTouchCancel() {
   endTouch()
   touchDragging = false
+  lifted.value = false
   store.dragKey = null
   store.dragOverKey = null
 }
