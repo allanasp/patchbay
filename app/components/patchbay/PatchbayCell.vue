@@ -18,6 +18,14 @@ const device = computed(() => props.point.deviceId ? store.deviceById.get(props.
 const spare = computed(() => isSpare(props.point))
 const tint = computed(() => deviceTint(device.value?.color))
 const selected = computed(() => store.selectedKey === props.pointKey)
+const over = computed(() => dragOver.value || (store.dragOverKey === props.pointKey && store.dragKey !== props.pointKey))
+const lifted = computed(() => store.dragKey === props.pointKey && store.dragOverKey !== null)
+
+/* Mouse and pen drag with HTML drag and drop. A finger uses a long press instead (below), so a plain swipe still scrolls */
+const finePointer = ref(true)
+onMounted(() => {
+  finePointer.value = window.matchMedia('(pointer: fine)').matches
+})
 
 /* The jack in the other row of the same column, which the normal connects to */
 const isPartner = computed(() => {
@@ -53,6 +61,82 @@ function onDragStart(e: DragEvent) {
   }
 }
 
+/* Touch: hold a jack for a moment to pick it up, then slide onto another jack and let go to swap.
+   Moving the finger before the hold is up cancels, so the page scrolls as usual */
+const HOLD_MS = 350
+const MOVE_TOLERANCE = 8
+let holdTimer: ReturnType<typeof setTimeout> | null = null
+let startX = 0
+let startY = 0
+let touchDragging = false
+
+function keyAt(x: number, y: number): SelectionKey | null {
+  const el = document.elementFromPoint(x, y)?.closest<HTMLElement>('[data-key]')
+  return (el?.dataset.key as SelectionKey | undefined) ?? null
+}
+
+function endTouch() {
+  if (holdTimer) clearTimeout(holdTimer)
+  holdTimer = null
+  document.removeEventListener('touchmove', onTouchMove)
+  document.removeEventListener('touchend', onTouchEnd)
+  document.removeEventListener('touchcancel', onTouchCancel)
+}
+
+function onTouchStart(e: TouchEvent) {
+  if (spare.value || e.touches.length !== 1) return
+  const touch = e.touches[0]
+  if (!touch) return
+  startX = touch.clientX
+  startY = touch.clientY
+  touchDragging = false
+  document.addEventListener('touchmove', onTouchMove, { passive: false })
+  document.addEventListener('touchend', onTouchEnd)
+  document.addEventListener('touchcancel', onTouchCancel)
+  holdTimer = setTimeout(() => {
+    holdTimer = null
+    touchDragging = true
+    store.dragKey = props.pointKey
+    store.dragOverKey = props.pointKey
+    navigator.vibrate?.(10)
+  }, HOLD_MS)
+}
+
+function onTouchMove(e: TouchEvent) {
+  const touch = e.touches[0]
+  if (!touch) return
+  if (!touchDragging) {
+    if (Math.hypot(touch.clientX - startX, touch.clientY - startY) > MOVE_TOLERANCE) endTouch()
+    return
+  }
+  e.preventDefault()
+  store.dragOverKey = keyAt(touch.clientX, touch.clientY)
+}
+
+function onTouchEnd(e: TouchEvent) {
+  endTouch()
+  if (!touchDragging) return
+  touchDragging = false
+  /* Stop the click that follows the touch, so the drop does not also toggle the selection */
+  e.preventDefault()
+  const from = store.dragKey
+  const to = store.dragOverKey
+  store.dragKey = null
+  store.dragOverKey = null
+  if (!from || !to || from === to) return
+  store.swapPoints(from, to)
+  store.select(to)
+}
+
+function onTouchCancel() {
+  endTouch()
+  touchDragging = false
+  store.dragKey = null
+  store.dragOverKey = null
+}
+
+onBeforeUnmount(endTouch)
+
 function onDrop() {
   dragOver.value = false
   const from = store.dragKey
@@ -72,15 +156,18 @@ function onDrop() {
       'cell--selected': selected,
       'cell--partner': isPartner,
       'cell--dim': dimmed,
-      'cell--over': dragOver,
+      'cell--over': over,
+      'cell--lifted': lifted,
       'cell--start': groupStart,
     }"
     :style="{ '--dev': device?.color ?? 'var(--pb-faceplate)', '--tint': tint.bg, '--ink': tint.ink }"
     :title="title"
     :aria-label="title.replace(/\n/g, ', ')"
     :aria-pressed="selected"
-    :draggable="!spare"
+    :data-key="pointKey"
+    :draggable="!spare && finePointer"
     @click="onClick"
+    @touchstart.passive="onTouchStart"
     @dragstart="onDragStart"
     @dragend="store.dragKey = null"
     @dragover.prevent="dragOver = true"
@@ -114,6 +201,9 @@ function onDrop() {
   font: inherit;
   cursor: pointer;
   overflow: hidden;
+  /* No text selection or callout menu on a long press, which picks the jack up instead */
+  -webkit-touch-callout: none;
+  user-select: none;
 }
 
 .cell:hover {
@@ -195,5 +285,9 @@ function onDrop() {
 
 .cell--over {
   outline: 2px solid var(--pb-accent);
+}
+
+.cell--lifted {
+  opacity: 0.5;
 }
 </style>
