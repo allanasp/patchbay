@@ -60,6 +60,8 @@ export const usePatchbayStore = defineStore('patchbay', () => {
   const selectedKey = ref<SelectionKey | null>(null)
   const searchQuery = ref('')
   const dragKey = ref<SelectionKey | null>(null)
+  /* The jack under the finger while a touch drag is on, lit as the drop target */
+  const dragOverKey = ref<SelectionKey | null>(null)
   /* A device picked in the colour key: its jacks stay lit, the rest fade */
   const focusDevice = ref<string | null>(null)
 
@@ -439,6 +441,7 @@ export const usePatchbayStore = defineStore('patchbay', () => {
     selectedKey,
     searchQuery,
     dragKey,
+    dragOverKey,
     focusDevice,
     allPoints,
     totalPoints,

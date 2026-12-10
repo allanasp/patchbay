@@ -73,34 +73,37 @@ function removeBay() {
       </button>
     </div>
 
-    <div v-for="half in halves" :key="half.from" class="bay__face">
-      <div class="bay__grid bay__nums" :style="gridStyle(half.from, half.to)" aria-hidden="true">
-        <span v-for="pi in columns(half.from, half.to)" :key="pi" :style="gridCol(half.from, pi)">{{ pi + 1 }}</span>
-      </div>
+    <!-- On a phone the jacks keep a size a finger can hit, and the bay scrolls sideways -->
+    <div class="bay__scroll" :class="{ 'bay__scroll--narrow': narrow }">
+      <div v-for="half in halves" :key="half.from" class="bay__face">
+        <div class="bay__grid bay__nums" :style="gridStyle(half.from, half.to)" aria-hidden="true">
+          <span v-for="pi in columns(half.from, half.to)" :key="pi" :style="gridCol(half.from, pi)">{{ pi + 1 }}</span>
+        </div>
 
-      <template v-for="(row, ri) in bay.rows" :key="row.id">
-        <div class="bay__grid bay__row" :style="gridStyle(half.from, half.to)" role="group" :aria-label="ri === 0 ? t('devices.bay.top') : t('devices.bay.bottom')">
-          <template v-for="pi in columns(half.from, half.to)" :key="pi">
-            <PatchbayCell
-              v-if="row.points[pi]"
-              :point="row.points[pi]"
-              :point-key="pointKey(bi, ri, pi)"
-              :group-start="groupStart(ri, pi)"
+        <template v-for="(row, ri) in bay.rows" :key="row.id">
+          <div class="bay__grid bay__row" :style="gridStyle(half.from, half.to)" role="group" :aria-label="ri === 0 ? t('devices.bay.top') : t('devices.bay.bottom')">
+            <template v-for="pi in columns(half.from, half.to)" :key="pi">
+              <PatchbayCell
+                v-if="row.points[pi]"
+                :point="row.points[pi]"
+                :point-key="pointKey(bi, ri, pi)"
+                :group-start="groupStart(ri, pi)"
+                :style="gridCol(half.from, pi)"
+              />
+            </template>
+          </div>
+
+          <div v-if="ri === 0" class="bay__grid bay__norms" :style="gridStyle(half.from, half.to)" aria-hidden="true">
+            <span
+              v-for="pi in columns(half.from, half.to)"
+              :key="pi"
+              class="bay__norm"
+              :class="`bay__norm--${row.points[pi]?.norm ?? 'free'}`"
               :style="gridCol(half.from, pi)"
             />
-          </template>
-        </div>
-
-        <div v-if="ri === 0" class="bay__grid bay__norms" :style="gridStyle(half.from, half.to)" aria-hidden="true">
-          <span
-            v-for="pi in columns(half.from, half.to)"
-            :key="pi"
-            class="bay__norm"
-            :class="`bay__norm--${row.points[pi]?.norm ?? 'free'}`"
-            :style="gridCol(half.from, pi)"
-          />
-        </div>
-      </template>
+          </div>
+        </template>
+      </div>
     </div>
 
     <GTModal
@@ -199,6 +202,16 @@ function removeBay() {
 
 .bay__norms {
   height: 16px;
+}
+
+/* 24 jacks of 28 px, 2 px apart, plus the face padding: every jack is wider than the 24 px target in WCAG 2.2 */
+.bay__scroll--narrow {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.bay__scroll--narrow .bay__face {
+  min-width: calc(24 * 28px + 23 * 2px + 16px);
 }
 
 .bay__norm {
