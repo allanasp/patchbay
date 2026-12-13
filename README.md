@@ -4,7 +4,7 @@ Et kort over et studies patchbays, bygget op om udstyret. Hver preamp, båndmask
 
 Prøv den på **[patchbay.allanasp.dk](https://patchbay.allanasp.dk)** (dansk) eller **[patchbay.allanasp.dk/en](https://patchbay.allanasp.dk/en)** (engelsk). Den starter med mit eget studie som eksempel, og alt du ændrer, bliver gemt i din egen browser.
 
-Et projekt fra [allanasp.dk/lab](https://allanasp.dk/lab).
+Et projekt fra [allanasp.dk/lab](https://allanasp.dk/lab), lavet i samarbejde med [@isak.asp](https://www.instagram.com/isak.asp/).
 
 *[English below](#english)*
 
@@ -61,6 +61,8 @@ Fandt du en fejl eller har du en idé? [Opret et issue](https://github.com/allan
 A map of a studio's patchbays, built around the gear. Every preamp, tape machine and synth has its inputs and outputs on fixed jacks, and you can see at a glance which jacks are normalled. Then print label strips for the panel and an overview for the wall.
 
 Try it at **[patchbay.allanasp.dk/en](https://patchbay.allanasp.dk/en)**. It starts with my own studio as an example, and everything you change is saved in your own browser.
+
+A project from [allanasp.dk/lab](https://allanasp.dk/lab), made in collaboration with [@isak.asp](https://www.instagram.com/isak.asp/).
 
 ### What it does
 
