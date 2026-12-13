@@ -105,6 +105,11 @@
         "power": "Is the unit you patched in switched on, with its gain and output up?",
         "jack": "Is it the right jack? Pick it here to see what it is normalled to."
       }
+    },
+    "credit": {
+      "title": "Isak Rags",
+      "text": "Patchbay was made in collaboration with, and at the suggestion of, Isak Rags.",
+      "link": "Isak Rags on Instagram"
     }
   }
 }

@@ -105,6 +105,11 @@
         "power": "Er enheden, du har patchet ind, tændt, og står dens gain og output oppe?",
         "jack": "Er det det rigtige stik? Vælg det her, så ser du, hvad det er normalt forbundet med."
       }
+    },
+    "credit": {
+      "title": "Isak Rags",
+      "text": "Patchbay er lavet i samarbejde med og på foranledning af Isak Rags.",
+      "link": "Isak Rags på Instagram"
     }
   }
 }

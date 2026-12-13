@@ -65,6 +65,20 @@ useHead(() => ({
 const features = ['devices', 'overview', 'signal', 'move', 'search', 'print', 'share'] as const
 const checks = ['normal', 'direction', 'power', 'jack'] as const
 
+/* The credit block borrows Isak Rags' poster style: each letter in a spiky star, printed slightly off register */
+const creditWords = computed(() => t('page.credit.title').toUpperCase().split(' '))
+const tilts = [-8, 5, -3, 9, -6, 4, -9, 6]
+const starClip = (() => {
+  const spikes = 14
+  const points: string[] = []
+  for (let i = 0; i < spikes * 2; i++) {
+    const r = i % 2 ? 36 : 50
+    const a = (i * Math.PI) / spikes - Math.PI / 2
+    points.push(`${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`)
+  }
+  return `polygon(${points.join(', ')})`
+})()
+
 onMounted(() => {
   store.loadLayout()
 })
@@ -160,6 +174,22 @@ onMounted(() => {
           </ol>
         </div>
       </div>
+    </section>
+
+    <section class="credit no-print" aria-labelledby="credit-title" :style="{ '--star': starClip }">
+      <h2 id="credit-title" class="credit__title">
+        <span class="sr-only">{{ t('page.credit.title') }}</span>
+        <span v-for="(word, wi) in creditWords" :key="wi" class="credit__word" aria-hidden="true">
+          <span
+            v-for="(ch, ci) in word"
+            :key="ci"
+            class="credit__star"
+            :style="{ '--tilt': `${tilts[(wi * 4 + ci) % tilts.length]}deg` }"
+          ><span class="credit__letter">{{ ch }}</span></span>
+        </span>
+      </h2>
+      <p class="credit__text">{{ t('page.credit.text') }}</p>
+      <a class="credit__link" href="https://www.instagram.com/isak.asp/" rel="noopener" target="_blank">{{ t('page.credit.link') }} →</a>
     </section>
   </main>
 </template>
@@ -299,7 +329,102 @@ onMounted(() => {
   gap: 8px;
 }
 
+/* Isak Rags credit: risograph yellow with a halftone grain, blue stars, red ink a little off register */
+.credit {
+  max-width: 1100px;
+  margin-top: 72px;
+  padding: 40px 32px 36px;
+  background-color: #fff200;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1.6px);
+  background-size: 6px 6px;
+  border: 3px solid #111;
+  color: #111;
+}
+
+.credit__title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin: 0 0 24px;
+  font-family: 'Staatliches', sans-serif;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.credit__word {
+  display: flex;
+}
+
+.credit__star {
+  --size: clamp(52px, 9vw, 104px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  margin-right: calc(var(--size) * -0.12);
+  transform: rotate(var(--tilt));
+}
+
+.credit__star::before,
+.credit__star::after {
+  content: '';
+  position: absolute;
+  clip-path: var(--star);
+}
+
+.credit__star::before {
+  inset: 0;
+  background: #111;
+}
+
+.credit__star::after {
+  inset: 8%;
+  background: #1677d9;
+}
+
+.credit__letter {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-size: calc(var(--size) * 0.62);
+  text-shadow: 3px 2px 0 #e3202b;
+}
+
+.credit__text {
+  max-width: 640px;
+  margin: 0 0 24px;
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.credit__link {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #111;
+  color: #fff200;
+  font-family: 'Staatliches', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transform: rotate(-1.5deg);
+}
+
+.credit__link:hover {
+  background: #e3202b;
+  color: #fff;
+}
+
+.credit__link:focus-visible {
+  outline: 3px solid #1677d9;
+  outline-offset: 3px;
+}
+
 @media (max-width: 800px) {
+  .credit {
+    padding: 28px 20px;
+  }
+
   .about__cols,
   .theory {
     grid-template-columns: 1fr;
